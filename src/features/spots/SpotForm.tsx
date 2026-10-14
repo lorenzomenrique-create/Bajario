@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Switch, View } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
+import { OsmMap, type OsmMapHandle } from '../../components/map/OsmMap';
 import { router, useNavigation } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
 import { useSQLiteContext } from 'expo-sqlite';
@@ -34,7 +34,7 @@ export function SpotForm({spot,latitude='',longitude=''}:Props) {
   useEffect(()=>{if(savedId)router.replace(`/olas/${savedId}`);},[savedId]);
   let marker: {latitude:number;longitude:number}|null=null;
   try { marker={latitude:coordinate(lat,'latitude'),longitude:coordinate(lon,'longitude')}; } catch { /* Invalid/incomplete coordinates stay editable. */ }
-  const map=useRef<MapView>(null);
+  const map=useRef<OsmMapHandle>(null);
   async function save() {
     if(saving) return;
     setError('');
@@ -52,13 +52,12 @@ export function SpotForm({spot,latitude='',longitude=''}:Props) {
     <AppText muted>Privada · Coordenadas WGS84 (EPSG:4326)</AppText>
     <AppInput label="Nombre de la ola *" value={name} onChangeText={setName} maxLength={120}/>
     <AppText>Posición de la rompiente *</AppText><AppText muted>Toca el mapa o arrastra el marcador. También puedes escribir las coordenadas.</AppText>
-    <MapView ref={map} style={{height:220,borderRadius:16}} initialRegion={{latitude:marker?.latitude??28.3,longitude:marker?.longitude??-16.4,latitudeDelta:marker?0.04:3,longitudeDelta:marker?0.04:4}}
-      onPress={e=>{setLat(e.nativeEvent.coordinate.latitude.toFixed(6));setLon(e.nativeEvent.coordinate.longitude.toFixed(6));}}>
-      {marker && <Marker coordinate={marker} draggable title="Posición de tu ola" onDragEnd={e=>{setLat(e.nativeEvent.coordinate.latitude.toFixed(6));setLon(e.nativeEvent.coordinate.longitude.toFixed(6));}}/>}
-    </MapView>
+    <OsmMap ref={map} style={{height:260}} initialCenter={marker??undefined} initialZoom={marker?14:7} editable
+      markers={marker?[{...marker,id:'draft',name:'Posición de tu ola'}]:[]}
+      onTap={point=>{setLat(point.latitude.toFixed(6));setLon(point.longitude.toFixed(6));}}/>
     <AppInput label="Latitud *" value={lat} onChangeText={setLat} keyboardType="numbers-and-punctuation" placeholder="28,300000"/>
     <AppInput label="Longitud *" value={lon} onChangeText={setLon} keyboardType="numbers-and-punctuation" placeholder="−16,400000"/>
-    <AppButton secondary label="Ver coordenadas en el mapa" disabled={!marker} onPress={()=>{if(marker)map.current?.animateToRegion({...marker,latitudeDelta:0.04,longitudeDelta:0.04});}}/>
+    <AppButton secondary label="Ver coordenadas en el mapa" disabled={!marker} onPress={()=>{if(marker)map.current?.center(marker);}}/>
     <AppInput label="Descripción" value={description} onChangeText={setDescription} multiline maxLength={4000}/>
     <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><AppText>Favorita</AppText><Switch accessibilityLabel="Marcar ola como favorita" value={favorite} onValueChange={setFavorite} trackColor={{true:colors.action}}/></View>
     <AppText title>Punto marino opcional</AppText><AppText muted>Reservado para futuras consultas de previsión. No cambia la posición de la ola. Introduce las dos coordenadas o deja ambas vacías.</AppText>

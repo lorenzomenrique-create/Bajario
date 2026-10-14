@@ -2,7 +2,9 @@
 
 ## Ejecutado
 
-- `scripts/dev.ps1 check`: TypeScript sin errores, ESLint sin errores ni avisos, 8 pruebas aprobadas.
+Actualización OSM: 11 pruebas, TypeScript y lint aprobados. La misma página Leaflet que utiliza el WebView muestra las islas Canarias y la atribución en la comprobación visual de navegador. Esto no sustituye la validación de gestos y navegación del WebView en Android/iOS.
+
+- `scripts/dev.ps1 check`: TypeScript sin errores, ESLint sin errores ni avisos, 11 pruebas aprobadas tras incorporar OpenStreetMap.
 - `expo-doctor`: 21/21 controles aprobados.
 - `expo install --check` en modo offline: versiones coherentes con el SDK instalado (la herramienta advierte que la comprobación offline es limitada).
 - `expo export --platform android --platform ios`: bundles Hermes generados correctamente para ambas plataformas. El primer intento falló al escribir un temporal dentro del aislamiento; el reintento autorizado terminó correctamente.

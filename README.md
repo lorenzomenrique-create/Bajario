@@ -62,7 +62,7 @@ El archivo `package-lock.json` fija las versiones. En npm 12, los scripts de ins
 
 `check` ejecuta TypeScript estricto, ESLint y pruebas de Node. `export` genera los bundles Hermes Android/iOS en `dist`; **no genera un APK ni demuestra ejecución en un teléfono**. Las pruebas SQLite usan el motor real de Node en archivos temporales, no un mock, pero no sustituyen la validación de `expo-sqlite` en Android/iOS.
 
-Para instalar un APK independiente habrá que preparar una compilación nativa y configurar el proveedor de mapas; esta entrega está orientada a Expo Go. No se ha contratado EAS ni publicado ningún repositorio.
+El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión para cargar la cartografía. Para instalar un APK independiente habrá que preparar una compilación nativa; esta entrega está orientada a Expo Go. No se ha contratado EAS ni publicado ningún repositorio.
 
 ## Documentación
 

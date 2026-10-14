@@ -1,5 +1,13 @@
 # Cambios
 
+## Fondo OpenStreetMap — 2026-10-14
+
+- Sustituido Google/Apple Maps por Leaflet local con teselas OpenStreetMap en pestaña y formulario.
+- Eliminada la dependencia react-native-maps y añadida react-native-webview compatible con Expo Go.
+- Conservados marcadores privados, selección, pulsación larga, arrastre y coordenadas manuales.
+- Atribución visible, caché HTTP, identificación Bajario y aviso de fallo del fondo.
+- Añadidas pruebas del puente y escape de datos. La vista del componente se ha comprobado con cartografía cargada en navegador; la vista nativa sigue pendiente de confirmación visual.
+
 ## Preparación del emulador — 2026-10-14
 
 - Preparado Android Studio Rabbit 1, SDK Android 35, Pixel 7 virtual y Expo Go 57.0.9 dentro de `.tools`.

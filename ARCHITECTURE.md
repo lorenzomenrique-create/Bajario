@@ -28,6 +28,6 @@ Las futuras fotos se copiarán al directorio persistente de la aplicación antes
 
 Expo SDK 57 y sus versiones recomendadas de React / React Native. Los pares de React DOM, Worklets y Reanimated se fijaron para evitar que npm eligiera versiones más nuevas incompatibles. Expo Router 57 incluye sus primitivas de navegación: no se mezcla con otra versión independiente de React Navigation.
 
-`react-native-maps` permite Expo Go y ambas plataformas. `expo-maps` figura como alpha en la documentación consultada; no se elige para esta fase. Véase `docs/MAPS.md`.
+El mapa usa Leaflet 1.9.4 empaquetado localmente en un WebView compatible con Expo Go. Las teselas son OpenStreetMap; no requiere Google Maps ni claves. Solo el mapa utiliza HTML: pantallas, formularios y SQLite permanecen en React Native. El puente valida coordenadas y escapa los datos; los nombres se insertan con textContent. Véase `docs/MAPS.md`.
 
 No se integran cuentas, analytics, sincronización ni servicios de previsión. No se guardan claves ni ubicaciones del usuario en el repositorio. No se afirma cifrado de SQLite: privacidad local no equivale a cifrado de datos en reposo.
