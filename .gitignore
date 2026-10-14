@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+.tools/
+tmp/
+scaffold/
+*.db
+*.db-*
+.env*
+!.env.example
+coverage/
+android/
+ios/
+*.log

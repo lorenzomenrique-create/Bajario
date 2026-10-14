@@ -1,0 +1,27 @@
+# Verificación de la entrega 0.1.0
+
+## Ejecutado
+
+- `scripts/dev.ps1 check`: TypeScript sin errores, ESLint sin errores ni avisos, 8 pruebas aprobadas.
+- `expo-doctor`: 21/21 controles aprobados.
+- `expo install --check` en modo offline: versiones coherentes con el SDK instalado (la herramienta advierte que la comprobación offline es limitada).
+- `expo export --platform android --platform ios`: bundles Hermes generados correctamente para ambas plataformas. El primer intento falló al escribir un temporal dentro del aislamiento; el reintento autorizado terminó correctamente.
+- `npm ls --depth=0`: árbol de dependencias directas válido.
+- `npm audit`: avisos pendientes documentados en DEPENDENCY_AUDIT.md.
+
+Las pruebas cubren migración repetible y rechazo de esquema futuro, 20 olas persistidas tras cerrar/reabrir SQLite, alta/modificación/borrado de datos, registros independientes, claves foráneas y cascadas, coordenadas y punto marino, privacidad, decimales españoles, valores ausentes, periodos, direcciones circulares y horario estacional de Canarias.
+
+## Pendiente en dispositivo
+
+No se ha ejecutado Android ni iOS en esta sesión. Completar y anotar dispositivo/versiones:
+
+1. Abrir Expo Go, recorrer Hoy/Mapa/Mis olas/Ajustes y volver con Atrás y gesto nativo.
+2. Crear 20 olas; editar una, marcar favoritas, buscar y filtrar. Cerrar la aplicación y reabrir: conservar todas.
+3. Seleccionar punto mediante pulsación larga, ajustar marcador, editar coordenadas negativas con coma decimal y rechazar coordenadas fuera de rango.
+4. Cambiar claro/oscuro/sistema, reiniciar y comprobar preferencia persistente.
+5. Denegar ubicación: poder seguir creando puntos manualmente. Cancelar cambios con Atrás y comprobar aviso.
+6. Abrir una vez con conexión y probar biblioteca/edición en modo avión. La disponibilidad offline de Expo Go depende también de su caché de desarrollo; validar finalmente en APK independiente.
+7. Probar 320–360 dp, texto 200 %, TalkBack/VoiceOver, teclado, orientación y zonas seguras.
+8. Eliminar una ola con confirmación y comprobar que las demás permanecen.
+
+La fase de observaciones y copias requiere su propia batería antes de considerar terminado el MVP. Los tests SQL actuales no equivalen a haber probado formularios de condiciones que todavía no existen.

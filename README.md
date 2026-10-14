@@ -1,0 +1,67 @@
+# Bajario
+
+El diario de tus olas. Aplicación móvil React Native + Expo, privada y con almacenamiento local SQLite.
+
+## Estado de esta entrega
+
+Primera fase implementada: navegación Hoy / Mapa / Mis olas, ajustes de tema persistentes, Sora y Manrope, componentes del manual y esquema SQLite versionado. Incluye además creación, edición, eliminación, favoritos, búsqueda y filtros de olas; mapa interactivo, coordenadas manuales y punto marino independiente.
+
+**No es todavía el MVP completo.** El registro de condiciones, historial, fotografías, copias JSON/GeoJSON y restauración quedan pendientes. Las tablas y contratos están preparados; la interfaz no presenta estas funciones como disponibles. No hay previsiones ni datos ficticios.
+
+## Abrir en tu Android (este ordenador)
+
+1. Instala **Expo Go compatible con SDK 57** desde [la página oficial](https://expo.dev/go). Si la tienda ofrece otra versión, utiliza la opción Android de esa página para SDK 57.
+2. Conecta móvil y ordenador a la misma Wi-Fi de confianza.
+3. Abre PowerShell y ejecuta:
+
+```powershell
+cd C:\Users\kikeu\Documents\ChatGPT\Bajario
+.\scripts\dev.ps1 start
+```
+
+4. Mantén esa terminal abierta. Escanea el QR desde Expo Go. En iPhone, usa la cámara y una versión compatible de Expo Go.
+5. Abre «Mis olas» → «Añadir ola», escribe el nombre y elige el punto. Guarda, vuelve al listado y cambia el tema desde el icono de ajustes.
+
+El script utiliza Node y npm locales disponibles en este equipo. No requiere Android Studio. Si PowerShell bloquea scripts por la política de tu equipo, no cambies esa política: ejecuta el equivalente directamente:
+
+```powershell
+& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe" node_modules/expo/bin/cli start --lan
+```
+
+No se ha modificado el cortafuegos. Si el QR no conecta, comprueba que la red no aísla sus dispositivos y que no estás usando una VPN. El teléfono necesita acceder al servidor Metro del ordenador (puerto 8081). Puedes introducir manualmente la URL `exp://IP-DEL-ORDENADOR:8081` mostrada por Expo. No uses redes públicas para desarrollo.
+
+## Reconstruir en otro ordenador
+
+Instala Node.js LTS **24.x** con npm desde [nodejs.org](https://nodejs.org/) y Git. Copia o clona este repositorio privado, abre una terminal en él y ejecuta:
+
+```powershell
+npm ci
+npm run check
+npm start
+```
+
+El archivo `package-lock.json` fija las versiones. En npm 12, los scripts de instalación opcionales pueden requerir revisión; esta entrega se ha comprobado sin habilitarlos globalmente. Si necesitas ejecutarlos para otra plataforma, revisa `npm install-scripts ls` antes de aprobar un paquete concreto.
+
+## Verificaciones
+
+```powershell
+.\scripts\dev.ps1 check
+.\scripts\dev.ps1 export
+```
+
+`check` ejecuta TypeScript estricto, ESLint y pruebas de Node. `export` genera los bundles Hermes Android/iOS en `dist`; **no genera un APK ni demuestra ejecución en un teléfono**. Las pruebas SQLite usan el motor real de Node en archivos temporales, no un mock, pero no sustituyen la validación de `expo-sqlite` en Android/iOS.
+
+Para instalar un APK independiente habrá que preparar una compilación nativa y configurar el proveedor de mapas; esta entrega está orientada a Expo Go. No se ha contratado EAS ni publicado ningún repositorio.
+
+## Documentación
+
+- [Arquitectura](ARCHITECTURE.md)
+- [Sistema de diseño](DESIGN_SYSTEM.md)
+- [Fases y pendientes](ROADMAP.md)
+- [Verificación y prueba en móvil](docs/VERIFICATION.md)
+- [Entorno y dependencias](docs/ENVIRONMENT.md)
+- [Mapas y privacidad](docs/MAPS.md)
+- [Auditoría de seguridad](docs/DEPENDENCY_AUDIT.md)
+- [Registro de cambios](CHANGELOG.md)
+
+No desinstales Expo Go ni borres sus datos si quieres conservar las olas de prueba: la exportación de copias se implementará en la fase 4.
