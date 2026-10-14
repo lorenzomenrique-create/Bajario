@@ -7,6 +7,7 @@
 - `src/design`: tokens semánticos y preferencia de tema, claro por defecto.
 - `src/features/spots`: formulario y carga de biblioteca al recuperar el foco.
 - `src/features/observations`: formulario, validación, selectores, tarjetas y carga de jornadas al recuperar el foco.
+- `src/features/backups`: formato JSON versionado, validación estricta, GeoJSON y controles de copia/restauración.
 - `src/data`: SQL de migración y repositorio parametrizado.
 - `src/types`: entidades independientes Spot, Observation, SwellComponent y BreakProfile.
 - `src/utils`: validaciones numéricas, direcciones y fechas.
@@ -25,7 +26,9 @@ El repositorio de olas utiliza INSERT/UPDATE parametrizado. El borrado de una ol
 
 Registro y swells se guardan en una transacción exclusiva mediante el repositorio parametrizado de observaciones. Editar una fila eliminada devuelve error, sin recrearla. Los filtros se ejecutan en SQL; se ordena por fecha UTC e ID y se carga el historial progresivamente. No se necesita nueva migración: los campos ya existen en el esquema 1.
 
-La foto opcional de una jornada se copia a `Paths.document/observation-photos` antes de guardar. SQLite conserva un nombre relativo para tolerar cambios de ruta del contenedor iOS. Si falla SQL, se elimina la nueva copia; tras guardar se elimina la foto reemplazada. Borrar un registro o una ola elimina las copias asociadas sin tocar originales de galería. Un cierre abrupto entre copia y commit, o un fallo de limpieza, puede dejar un archivo huérfano; no hay recolector automático aún. Las copias JSON/GeoJSON y restauración siguen pendientes.
+La foto opcional de una jornada se copia a `Paths.document/observation-photos` antes de guardar. SQLite conserva un nombre relativo para tolerar cambios de ruta del contenedor iOS. Si falla SQL, se elimina la nueva copia; tras guardar se elimina la foto reemplazada. Borrar un registro o una ola elimina las copias asociadas sin tocar originales de galería. Un cierre abrupto entre copia y commit, o un fallo de limpieza, puede dejar un archivo huérfano; no hay recolector automático aún. El JSON de fase 4 no incluye fotos ni rutas locales; las fotos existentes se conservan al actualizar durante una restauración.
+
+`src/data/backups.ts` lee instantáneas consistentes y restaura todas las tablas dentro de una transacción exclusiva. Valida el token del estado revisado antes de escribir, rechaza IDs reasignados a otro padre y usa columnas SQL fijas. La política conservar añade IDs nuevos; actualizar reemplaza los campos coincidentes y el conjunto de swells de la jornada, sin borrar registros ajenos a la copia. Las preferencias se restauran solo si el usuario lo elige. `src/services/backupFiles.ts` gestiona archivos privados, selector del sistema y menú de compartir, sin envío automático. Se conserva una copia estructurada previa a la importación. No se cambia el esquema SQLite 1; formato de copia y esquema se versionan separadamente.
 
 La entrada de fecha/hora se interpreta en Atlantic/Canary (2000–2099). Las horas inexistentes por cambio estacional se rechazan; las repetidas requieren elegir primera o segunda ocurrencia. Al editar sin cambiar la fecha se conserva el instante original, incluidos sus segundos. No se utilizan la zona ni el horario del ordenador para interpretar jornadas.
 

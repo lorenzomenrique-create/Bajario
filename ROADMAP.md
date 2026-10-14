@@ -20,7 +20,7 @@ Implementada: formulario de observaciones, fecha/hora de Canarias con almacenami
 
 ## Fase 4 — Ajustes y copias
 
-Tema persistente implementado. Pendientes: exportación JSON versionada, GeoJSON, importación transaccional validada, preservación de IDs, conflictos y aviso de coordenadas antes de compartir. Las fotos deberán declararse incluidas o excluidas expresamente.
+Implementada: tema persistente, JSON versionado de todas las tablas estructuradas, GeoJSON, validación estricta, resumen de importación, políticas conservar/actualizar por ID, transacción con rollback y copia previa privada. Guardado en carpeta elegida y menú de compartir con avisos de coordenadas. Fotos excluidas explícitamente y fotos locales existentes conservadas al restaurar. Pruebas de restauración, conflictos y archivos inválidos aprobadas. Pendiente: validación manual de selectores y guardado externo Android/iOS; véase `docs/BACKUPS.md`.
 
 ## Fase 5 — Móvil real
 

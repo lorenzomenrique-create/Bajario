@@ -2,6 +2,10 @@
 
 ## Ejecutado
 
+Fase 4: `scripts/dev.ps1 check` aprobado con 33 pruebas, TypeScript estricto y lint limpio. Se prueban restauración de todas las tablas tras reapertura, IDs/NULL/unidades, políticas de conflictos, ausencia de duplicados, fotos locales conservadas, rollback con fallo inducido, resumen obsoleto, identidades cruzadas, formatos corruptos/incompatibles, JSON sin fotos y GeoJSON [longitud, latitud]. Exportación Android/iOS aprobada (5,6 MB / 5,3 MB). No se han importado fixtures ni exportado coordenadas del usuario para estas pruebas. Selección/guardado de archivos y menú de compartir pendientes de prueba manual en Android/iOS; protocolo en `docs/BACKUPS.md`.
+
+Metro reiniciado con caché limpia tras instalar DocumentPicker y Sharing; bundle de desarrollo Android servido correctamente (3557 módulos). Comprobación de versiones Expo en modo offline aprobada, con la limitación de ese modo. ADB aceptó la apertura de Ajustes y la consulta reciente de errores ReactNativeJS no devolvió entradas. Esto no verifica visualmente las nuevas pantallas.
+
 Revisión de fase 2: 22 pruebas aprobadas, TypeScript estricto y lint limpios. Se ejecuta ahora el repositorio real de olas, además de las pruebas de esquema. Incluye 20 olas tras reapertura, actualización/favoritos, filtros, integridad, borrado en cascada, rollback y rechazo de ediciones obsoletas. Detalles, correcciones y límites en `docs/PHASE_2_CHECKS.md`. Los datos personales del emulador no se utilizan para estas pruebas.
 
 Exportación posterior a las correcciones de fase 2: Android e iOS aprobados. Bundle de desarrollo Android servido correctamente; emulador conectado y Expo Go activo. No se encontraron entradas en la consulta reciente de errores ReactNativeJS. Las comprobaciones de gestos, teclado y permisos permanecen pendientes de interacción nativa.
@@ -38,4 +42,4 @@ La entrega inicial no se había ejecutado en dispositivo. En la preparación pos
 7. Probar 320–360 dp, texto 200 %, TalkBack/VoiceOver, teclado, orientación y zonas seguras.
 8. Eliminar una ola con confirmación y comprobar que las demás permanecen.
 
-La fase de observaciones ya dispone de formularios y pruebas de repositorio; su interfaz, fotos, permisos y persistencia en el dispositivo requieren el protocolo de `docs/OBSERVATIONS.md`. La fase de copias sigue pendiente. El MVP completo aún no se considera terminado.
+La fase de observaciones ya dispone de formularios y pruebas de repositorio; su interfaz, fotos, permisos y persistencia en el dispositivo requieren el protocolo de `docs/OBSERVATIONS.md`. La fase de copias está implementada y sus operaciones SQLite probadas; quedan las pruebas nativas de `docs/BACKUPS.md`. El MVP completo aún no se considera terminado.

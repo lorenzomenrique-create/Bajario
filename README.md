@@ -8,13 +8,21 @@ Primera fase implementada: navegación Hoy / Mapa / Mis olas, ajustes de tema pe
 
 La fase 3 añade jornadas independientes por ola: calidad, oleaje, componentes de swell, viento, marea, procedencia, notas y una foto local opcional. Permite consultar el historial, filtrar, editar y borrar registros; Hoy muestra las últimas jornadas.
 
-**No es todavía el MVP completo.** Quedan pendientes las copias JSON/GeoJSON, restauración, foto de portada de ola y validación completa en móvil. No hay previsiones ni datos ficticios.
+La fase 4 añade copias JSON versionadas, restauración con resolución de conflictos y exportación GeoJSON desde Ajustes. **Las copias no incluyen fotografías.**
+
+**El MVP aún necesita validación completa en móvil.** La foto de portada de ola sigue pendiente. No hay previsiones ni datos ficticios.
 
 ## Probar el registro de condiciones
 
 En **Mis olas → una ola → Registrar condiciones**, completa fecha/hora de Canarias y calidad; el resto es opcional. Abre las secciones de viento, marea, swells o notas/foto cuando las necesites. Guarda dos jornadas diferentes, consulta el historial y edita o elimina una: la otra debe conservarse. Cierra y vuelve a abrir Bajario para comprobar persistencia. No borres los datos de Expo Go ni lo desinstales.
 
-La foto se elige de la galería y se copia al almacenamiento privado al guardar; no se sube a ningún servidor. La foto original permanece en tu galería. Las copias de seguridad todavía no están disponibles.
+La foto se elige de la galería y se copia al almacenamiento privado al guardar; no se sube a ningún servidor. La foto original permanece en tu galería. Conserva las fotos por separado: el JSON solo respalda los datos estructurados.
+
+## Copias y restauración
+
+En **Ajustes → Crear copia JSON**, confirma el aviso y pulsa **Guardar en una carpeta** para conservar el archivo fuera de Bajario. También puedes abrir el menú de compartir, tras otro aviso de privacidad. Crear una copia interna no protege frente a desinstalar.
+
+**Seleccionar copia JSON** valida el archivo y muestra un resumen antes de restaurar. Por defecto se conservan los registros locales con el mismo ID; puedes elegir actualizarlos explícitamente. No se eliminan otras olas o jornadas. GeoJSON exporta las ubicaciones para herramientas cartográficas, pero no restaura el diario. Consulta [formato, límites y pruebas](docs/BACKUPS.md).
 
 ## Ver Bajario en el ordenador
 
@@ -85,4 +93,4 @@ El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión 
 - [Auditoría de seguridad](docs/DEPENDENCY_AUDIT.md)
 - [Registro de cambios](CHANGELOG.md)
 
-No desinstales Expo Go ni borres sus datos si quieres conservar las olas de prueba: la exportación de copias se implementará en la fase 4.
+Antes de desinstalar Expo Go o borrar sus datos, guarda y comprueba una copia JSON fuera de la aplicación. Conserva las fotografías por separado: no están incluidas en el archivo.

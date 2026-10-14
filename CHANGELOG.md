@@ -1,5 +1,15 @@
 # Cambios
 
+## Fase 4 — Ajustes y copias — 2026-10-14
+
+- JSON versionado de olas, jornadas, swells, perfiles y preferencias; fotos explícitamente excluidas.
+- GeoJSON Point WGS84 y guardado mediante selector de carpetas o menú de compartir, con avisos de privacidad.
+- Validación de estructura, versiones, tipos, UUID, fechas, rangos, límites y relaciones antes de importar.
+- Resumen de IDs nuevos/existentes, conservar local por defecto o actualizar con confirmación; apariencia opcional.
+- Restauración transaccional, rechazo de resumen obsoleto e identidades cruzadas, copia previa privada y conservación de fotos locales.
+- Once nuevas pruebas de copia/restauración, preferencias y conflictos; 33 pruebas aprobadas en total.
+- Añadidos expo-document-picker y expo-sharing compatibles con SDK 57. Selectores nativos pendientes de aceptación manual.
+
 ## Revisión de fase 2 — 2026-10-14
 
 - Añadida batería sobre el repositorio real de olas: persistencia de 20 olas, edición/favoritos, filtros, integridad y borrado aislado con cascadas.
