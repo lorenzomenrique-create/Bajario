@@ -1,5 +1,13 @@
 # Cambios
 
+## Preparación del emulador — 2026-10-14
+
+- Preparado Android Studio Rabbit 1, SDK Android 35, Pixel 7 virtual y Expo Go 57.0.9 dentro de `.tools`.
+- Verificada la aceleración WHPX sin cambiar la configuración de Windows.
+- Añadidos `android-env.ps1` y `open-android.ps1` para abrir Bajario en el ordenador.
+- Corregidas la resolución IPv6 de localhost y la detección de paquetes ausentes en PowerShell.
+- Arranque técnico de Bajario en el emulador; inspección visual pendiente por falta de permiso del control de aplicaciones.
+
 ## 0.1.0 — 2026-10-14
 
 - Creado proyecto móvil Expo 57 / React Native 0.86 / TypeScript estricto.

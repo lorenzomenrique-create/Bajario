@@ -13,7 +13,7 @@ Las pruebas cubren migración repetible y rechazo de esquema futuro, 20 olas per
 
 ## Pendiente en dispositivo
 
-No se ha ejecutado Android ni iOS en esta sesión. Completar y anotar dispositivo/versiones:
+La entrega inicial no se había ejecutado en dispositivo. En la preparación posterior se arrancó un emulador Pixel 7 con Android 15 / API 35 y Expo Go 57.0.9; ADB confirmó la actividad de Expo y el registro de React Native confirmó la ejecución de Bajario. El control visual de Codex no obtuvo permiso para inspeccionar la ventana del emulador, por lo que no se considera validada la interfaz ni los flujos completos. iOS y el teléfono físico siguen pendientes. Completar y anotar dispositivo/versiones:
 
 1. Abrir Expo Go, recorrer Hoy/Mapa/Mis olas/Ajustes y volver con Atrás y gesto nativo.
 2. Crear 20 olas; editar una, marcar favoritas, buscar y filtrar. Cerrar la aplicación y reabrir: conservar todas.

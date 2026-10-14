@@ -9,3 +9,7 @@ Dependencias principales instaladas: Expo 57.0.28, React 19.2.3, React Native 0.
 Las descargas requirieron permiso de red fuera del aislamiento. El compilador Hermes requirió permiso para escribir su temporal. No se instalaron herramientas globales, no se utilizó administrador y no se cambiaron protecciones.
 
 El ordenador está preparado para desarrollo y generación de bundles. El usuario debe instalar Expo Go compatible con SDK 57 en su teléfono y realizar la prueba manual. Para un entorno independiente de Codex, instalar Node.js LTS 24 desde nodejs.org; después usar `npm ci`.
+
+## Ampliación: emulador Android
+
+Por petición posterior del usuario se preparó Android Studio Rabbit 1 como distribución ZIP local, SDK Android 35, emulador acelerado mediante WHPX y Expo Go 57.0.9. No se necesita teléfono para esta vista de desarrollo. Véase `ANDROID_EMULATOR.md`. No se han cambiado permisos de administrador, características de Windows ni políticas de seguridad.

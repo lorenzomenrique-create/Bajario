@@ -8,7 +8,18 @@ Primera fase implementada: navegación Hoy / Mapa / Mis olas, ajustes de tema pe
 
 **No es todavía el MVP completo.** El registro de condiciones, historial, fotografías, copias JSON/GeoJSON y restauración quedan pendientes. Las tablas y contratos están preparados; la interfaz no presenta estas funciones como disponibles. No hay previsiones ni datos ficticios.
 
-## Abrir en tu Android (este ordenador)
+## Ver Bajario en el ordenador
+
+Se ha preparado un emulador Android local. Desde PowerShell:
+
+```powershell
+cd C:\Users\kikeu\Documents\ChatGPT\Bajario
+.\scripts\open-android.ps1
+```
+
+Abre un Pixel virtual y carga Bajario en Expo Go. Consulta [la instalación del emulador](docs/ANDROID_EMULATOR.md). Las herramientas se conservan en `.tools/` y no se incluyen en Git.
+
+## Abrir en tu Android (teléfono real)
 
 1. Instala **Expo Go compatible con SDK 57** desde [la página oficial](https://expo.dev/go). Si la tienda ofrece otra versión, utiliza la opción Android de esa página para SDK 57.
 2. Conecta móvil y ordenador a la misma Wi-Fi de confianza.

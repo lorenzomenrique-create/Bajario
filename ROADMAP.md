@@ -22,7 +22,7 @@ Tema persistente implementado. Pendientes: exportación JSON versionada, GeoJSON
 
 ## Fase 5 — Móvil real
 
-Pendiente: pruebas Android/iOS, reinicio real, navegación, permisos denegados, modo avión, accesibilidad, teclado, fotos, copias y APK de desarrollo. No hay teléfono ni emulador conectado validado en esta sesión.
+Preparado y arrancado un Pixel 7 virtual con Android 15 / API 35 y Expo Go 57.0.9. El arranque de Bajario está confirmado mediante actividad Android y registros de React Native. Pendiente: validación visual, pruebas completas Android/iOS, reinicio con datos, navegación, permisos denegados, modo avión, accesibilidad, teclado, fotos, copias y APK de desarrollo. No se ha probado un teléfono físico.
 
 ## Fase 6 — Previsiones
 
