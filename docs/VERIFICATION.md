@@ -4,6 +4,8 @@
 
 Actualización OSM: 11 pruebas, TypeScript y lint aprobados. La misma página Leaflet que utiliza el WebView muestra las islas Canarias y la atribución en la comprobación visual de navegador. Esto no sustituye la validación de gestos y navegación del WebView en Android/iOS.
 
+Tras instalar WebView, el Metro que ya estaba abierto devolvió HTTP 500 con `UnableToResolveError`. Se reinició con `expo start --localhost --port 8081 --clear`: la solicitud del bundle Android terminó correctamente (3508 módulos) y se reabrió Expo Go en el emulador, conservando sus datos. Instalar dependencias puede requerir reiniciar Metro; recargar la pantalla por sí solo no limpia esa caché.
+
 - `scripts/dev.ps1 check`: TypeScript sin errores, ESLint sin errores ni avisos, 11 pruebas aprobadas tras incorporar OpenStreetMap.
 - `expo-doctor`: 21/21 controles aprobados.
 - `expo install --check` en modo offline: versiones coherentes con el SDK instalado (la herramienta advierte que la comprobación offline es limitada).
