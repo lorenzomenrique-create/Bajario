@@ -2,6 +2,10 @@
 
 ## Ejecutado
 
+Revisión de fase 2: 22 pruebas aprobadas, TypeScript estricto y lint limpios. Se ejecuta ahora el repositorio real de olas, además de las pruebas de esquema. Incluye 20 olas tras reapertura, actualización/favoritos, filtros, integridad, borrado en cascada, rollback y rechazo de ediciones obsoletas. Detalles, correcciones y límites en `docs/PHASE_2_CHECKS.md`. Los datos personales del emulador no se utilizan para estas pruebas.
+
+Exportación posterior a las correcciones de fase 2: Android e iOS aprobados. Bundle de desarrollo Android servido correctamente; emulador conectado y Expo Go activo. No se encontraron entradas en la consulta reciente de errores ReactNativeJS. Las comprobaciones de gestos, teclado y permisos permanecen pendientes de interacción nativa.
+
 Fase 3: `scripts/dev.ps1 check` aprobado con TypeScript estricto, lint sin avisos y 16 pruebas. Las nuevas pruebas ejecutan el repositorio de observaciones sobre SQLite real de Node: varias jornadas, swells, reapertura de archivo, edición/borrado independiente, rollback ante fallo, filtros parametrizados y paginación. Se verifican decimales con coma, NULL frente a cero, proveedor/datum, fechas imposibles y horas inexistentes/repetidas de Canarias. Esto no sustituye probar el formulario ni el selector de fotos en Android/iOS.
 
 Exportación final de fase 3 Android/iOS aprobada (bundles Hermes de 5,5 MB y 5,2 MB). Comprobación offline de compatibilidad Expo aprobada con la limitación propia de ese modo. Metro reiniciado con caché limpia tras instalar las dependencias fotográficas; la solicitud de desarrollo Android terminó correctamente (3545 módulos). Expo Go reabierto mediante ADB en Mis olas, sin borrar datos. El arranque y la generación de bundles no validan visualmente las nuevas pantallas.

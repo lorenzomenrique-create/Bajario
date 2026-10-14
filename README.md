@@ -63,6 +63,8 @@ El archivo `package-lock.json` fija las versiones. En npm 12, los scripts de ins
 
 ## Verificaciones
 
+La batería de fase 2 verifica el repositorio real de olas, persistencia de 20 entradas, favoritos, filtros y borrado sin afectar a otras olas. Consulta [el alcance y los casos pendientes](docs/PHASE_2_CHECKS.md). Los datos de prueba se mantienen separados de tus olas.
+
 ```powershell
 .\scripts\dev.ps1 check
 .\scripts\dev.ps1 export

@@ -6,6 +6,7 @@ import { useSpots } from '../../../features/spots/useSpots';
 import { deleteSpot } from '../../../data/spots';
 import { useRecentObservations } from '../../../features/observations/useObservations';
 import { ObservationCard } from '../../../features/observations/components';
+import { removePhoto } from '../../../services/photos';
 export default function SpotDetail() {
   const {id}=useLocalSearchParams<{id:string}>(); const db=useSQLiteContext();
   const {spots,loading,error,retry}=useSpots(); const spot=spots.find(s=>s.id===id);
@@ -15,7 +16,7 @@ export default function SpotDetail() {
   function remove() {
     Alert.alert('¿Eliminar esta ola?',`Se eliminarán la ola y sus ${spot!.observationCount} registros de este dispositivo. Esta acción no se puede deshacer.`,[
       {text:'Cancelar',style:'cancel'},{text:'Eliminar ola y registros',style:'destructive',onPress:()=>{
-        deleteSpot(db,id).then(()=>router.replace('/olas')).catch(()=>Alert.alert('No se pudo eliminar','Vuelve a intentarlo.'));
+        deleteSpot(db,id).then(photos=>{photos.forEach(removePhoto);router.replace('/olas');}).catch(()=>Alert.alert('No se pudo eliminar','Vuelve a intentarlo.'));
       }},
     ]);
   }

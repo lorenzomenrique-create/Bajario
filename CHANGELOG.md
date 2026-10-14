@@ -1,5 +1,13 @@
 # Cambios
 
+## Revisión de fase 2 — 2026-10-14
+
+- Añadida batería sobre el repositorio real de olas: persistencia de 20 olas, edición/favoritos, filtros, integridad y borrado aislado con cascadas.
+- Corregida recreación accidental de una ola eliminada desde una edición obsoleta; los IDs duplicados ya no sobrescriben.
+- Protección frente a guardados repetidos, navegación y cambios de campos durante la escritura.
+- Borrado y lectura de referencias fotográficas transaccionales; limpieza después del commit.
+- Búsqueda tolerante a tildes/espacios exteriores y orden estable; 22 pruebas automatizadas en total.
+
 ## Fase 3 — Registro de condiciones — 2026-10-14
 
 - Aprobación del usuario para guardado de olas y mapa en el emulador.
