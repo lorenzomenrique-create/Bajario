@@ -1,5 +1,15 @@
 # Cambios
 
+## Fase 3 — Registro de condiciones — 2026-10-14
+
+- Aprobación del usuario para guardado de olas y mapa en el emulador.
+- Formulario nativo de jornadas con calidad, hora de Canarias, oleaje, hasta tres swells adicionales, viento, energía y proveedor, marea y datum, origen y notas.
+- Foto opcional de galería copiada al almacenamiento privado; limpieza al reemplazar o borrar, sin tocar originales.
+- Detalle, historial filtrable por calidad/fecha/marea/altura/periodo y carga incremental; últimas jornadas en Hoy.
+- Edición/borrado independientes, confirmaciones y protección de cambios sin guardar.
+- Pruebas de persistencia del repositorio, rollback, filtrado parametrizado, campos incompletos y cambios estacionales.
+- Añadidos expo-image-picker y expo-file-system compatibles con SDK 57. No hay previsiones ni publicación.
+
 ## Fondo OpenStreetMap — 2026-10-14
 
 - Sustituido Google/Apple Maps por Leaflet local con teselas OpenStreetMap en pestaña y formulario.

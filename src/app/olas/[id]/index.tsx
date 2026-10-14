@@ -4,9 +4,12 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { AppButton, AppCard, AppText, EmptyState, ErrorState, LoadingState, Screen } from '../../../components/ui';
 import { useSpots } from '../../../features/spots/useSpots';
 import { deleteSpot } from '../../../data/spots';
+import { useRecentObservations } from '../../../features/observations/useObservations';
+import { ObservationCard } from '../../../features/observations/components';
 export default function SpotDetail() {
   const {id}=useLocalSearchParams<{id:string}>(); const db=useSQLiteContext();
   const {spots,loading,error,retry}=useSpots(); const spot=spots.find(s=>s.id===id);
+  const history=useRecentObservations(id);
   if(loading) return <Screen><LoadingState/></Screen>;
   if(error || !spot) return <Screen><ErrorState message={error || 'Esta ola ya no está disponible.'} retry={error?retry:undefined}/><AppButton label="Volver a mis olas" onPress={()=>router.replace('/olas')}/></Screen>;
   function remove() {
@@ -21,7 +24,10 @@ export default function SpotDetail() {
       {!!spot.description && <AppText>{spot.description}</AppText>}
       {spot.sampleLatitude!==null && <AppText muted>Punto marino: {spot.sampleLatitude}, {spot.sampleLongitude}</AppText>}
     </AppCard><AppCard><AppText title>{spot.observationCount} registros</AppText><AppText muted>Una ola admite diferentes jornadas y combinaciones de condiciones.</AppText></AppCard>
-    <EmptyState title="El historial es el siguiente paso" detail="El formulario de condiciones se incorporará en la siguiente fase. La ubicación de esta ola ya está guardada en SQLite."/>
+    <AppButton label="Registrar condiciones" onPress={()=>router.push({pathname:'/registros/nuevo',params:{spotId:id}})}/>
+    <AppText title>Historial reciente</AppText>
+    {history.loading?<LoadingState/>:history.error?<ErrorState message={history.error} retry={history.retry}/>:history.items.length?history.items.map(item=><ObservationCard key={item.id} item={item}/>):<EmptyState title="Aún no hay jornadas" detail="Registra cómo funcionó esta ola. También cuentan los días en que no funcionó."/>}
+    <AppButton secondary label="Ver historial completo y filtros" onPress={()=>router.push(`/olas/${id}/historial`)}/>
     <AppButton label="Editar ola" onPress={()=>router.push(`/olas/${id}/editar`)}/><AppButton label="Eliminar ola" destructive onPress={remove}/>
     <AppText muted>Perfiles ideales y previsiones se mantendrán separados de tus observaciones.</AppText>
   </Screen>;

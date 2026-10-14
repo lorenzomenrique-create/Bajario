@@ -6,7 +6,7 @@
     "scheme": "bajario",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
-    "plugins": ["expo-router", "expo-sqlite", "expo-font", ["expo-location", {"locationWhenInUsePermission": "Bajario utiliza tu ubicación solo para centrar el mapa cuando lo solicitas."}]],
+    "plugins": ["expo-router", "expo-sqlite", "expo-font", ["expo-location", {"locationWhenInUsePermission": "Bajario utiliza tu ubicación solo para centrar el mapa cuando lo solicitas."}], ["expo-image-picker", {"photosPermission":"Bajario accede a la foto que elijas para adjuntarla a una jornada privada.","cameraPermission":false,"microphonePermission":false}]],
     "ios": {"supportsTablet": true, "bundleIdentifier": "app.bajario.mobile"},
     "android": {"package": "app.bajario.mobile", "allowBackup": false}
   }

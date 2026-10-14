@@ -10,11 +10,11 @@ Implementada: temas, fuentes, Hoy/Mapa/Mis olas, ajustes, componentes y estados 
 
 ## Fase 2 — Base de datos y olas
 
-Adelantada: migración, repositorio, alta/edición/borrado, coordenadas, selección y arrastre en mapa, ubicación opcional, búsqueda, orden y filtros. Veinte olas persisten al reabrir SQLite en prueba automatizada. Pendientes: confirmar el mismo flujo en `expo-sqlite` del móvil y fotografía opcional.
+Implementada: migración, repositorio, alta/edición/borrado, coordenadas, selección y arrastre en mapa, ubicación opcional, búsqueda, orden y filtros. Veinte olas persisten al reabrir SQLite en prueba automatizada. El usuario ha comprobado y aprobado el guardado de olas y el mapa en el emulador. Esto no afirma que haya ejecutado todos los casos del protocolo. Fotografía de portada de ola pendiente; las jornadas sí admiten foto.
 
 ## Fase 3 — Condiciones
 
-Pendiente: formulario de observaciones, fecha/hora, cinco calidades, swells, viento, energía/proveedor, marea/datum, notas/fotos, detalle, historial, edición y borrado independiente. Entidades, restricciones e invariantes de SQLite preparadas. La pantalla Hoy incorporará observaciones recientes cuando exista este flujo.
+Implementada: formulario de observaciones, fecha/hora de Canarias con almacenamiento UTC, cinco calidades, hasta tres swells adicionales, viento, energía/proveedor, marea/datum, notas y una foto local por jornada. Detalle, historial por ola con filtros y carga incremental, edición/borrado independiente y últimas jornadas en Hoy. Escritura transaccional de registro y swells. Pruebas del repositorio real con SQLite de Node y validaciones aprobadas. Pendiente de aceptación manual del nuevo flujo en Android/iOS, especialmente galería, teclado, accesibilidad y persistencia de fotos.
 
 ## Fase 4 — Ajustes y copias
 

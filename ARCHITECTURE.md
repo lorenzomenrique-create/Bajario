@@ -6,6 +6,7 @@
 - `src/components`: controles accesibles y tarjeta de ola.
 - `src/design`: tokens semánticos y preferencia de tema, claro por defecto.
 - `src/features/spots`: formulario y carga de biblioteca al recuperar el foco.
+- `src/features/observations`: formulario, validación, selectores, tarjetas y carga de jornadas al recuperar el foco.
 - `src/data`: SQL de migración y repositorio parametrizado.
 - `src/types`: entidades independientes Spot, Observation, SwellComponent y BreakProfile.
 - `src/utils`: validaciones numéricas, direcciones y fechas.
@@ -22,7 +23,11 @@ Las observaciones son filas independientes con clave foránea al spot y fechas U
 
 El repositorio de olas utiliza INSERT/UPDATE parametrizado. El borrado de una ola requiere confirmación reforzada y elimina por cascada sus observaciones y componentes. El formulario protege navegación atrás y gestos con `usePreventRemove` de Expo Router.
 
-Las futuras fotos se copiarán al directorio persistente de la aplicación antes de guardar URI; actualmente no se adjuntan fotos. La copia JSON debe incluir versión e importar en una transacción sin sobrescribir datos silenciosamente. Estas operaciones aún no se implementan.
+Registro y swells se guardan en una transacción exclusiva mediante el repositorio parametrizado de observaciones. Editar una fila eliminada devuelve error, sin recrearla. Los filtros se ejecutan en SQL; se ordena por fecha UTC e ID y se carga el historial progresivamente. No se necesita nueva migración: los campos ya existen en el esquema 1.
+
+La foto opcional de una jornada se copia a `Paths.document/observation-photos` antes de guardar. SQLite conserva un nombre relativo para tolerar cambios de ruta del contenedor iOS. Si falla SQL, se elimina la nueva copia; tras guardar se elimina la foto reemplazada. Borrar un registro o una ola elimina las copias asociadas sin tocar originales de galería. Un cierre abrupto entre copia y commit, o un fallo de limpieza, puede dejar un archivo huérfano; no hay recolector automático aún. Las copias JSON/GeoJSON y restauración siguen pendientes.
+
+La entrada de fecha/hora se interpreta en Atlantic/Canary (2000–2099). Las horas inexistentes por cambio estacional se rechazan; las repetidas requieren elegir primera o segunda ocurrencia. Al editar sin cambiar la fecha se conserva el instante original, incluidos sus segundos. No se utilizan la zona ni el horario del ordenador para interpretar jornadas.
 
 ## Decisiones técnicas
 

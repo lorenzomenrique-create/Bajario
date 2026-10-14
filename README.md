@@ -6,7 +6,15 @@ El diario de tus olas. Aplicación móvil React Native + Expo, privada y con alm
 
 Primera fase implementada: navegación Hoy / Mapa / Mis olas, ajustes de tema persistentes, Sora y Manrope, componentes del manual y esquema SQLite versionado. Incluye además creación, edición, eliminación, favoritos, búsqueda y filtros de olas; mapa interactivo, coordenadas manuales y punto marino independiente.
 
-**No es todavía el MVP completo.** El registro de condiciones, historial, fotografías, copias JSON/GeoJSON y restauración quedan pendientes. Las tablas y contratos están preparados; la interfaz no presenta estas funciones como disponibles. No hay previsiones ni datos ficticios.
+La fase 3 añade jornadas independientes por ola: calidad, oleaje, componentes de swell, viento, marea, procedencia, notas y una foto local opcional. Permite consultar el historial, filtrar, editar y borrar registros; Hoy muestra las últimas jornadas.
+
+**No es todavía el MVP completo.** Quedan pendientes las copias JSON/GeoJSON, restauración, foto de portada de ola y validación completa en móvil. No hay previsiones ni datos ficticios.
+
+## Probar el registro de condiciones
+
+En **Mis olas → una ola → Registrar condiciones**, completa fecha/hora de Canarias y calidad; el resto es opcional. Abre las secciones de viento, marea, swells o notas/foto cuando las necesites. Guarda dos jornadas diferentes, consulta el historial y edita o elimina una: la otra debe conservarse. Cierra y vuelve a abrir Bajario para comprobar persistencia. No borres los datos de Expo Go ni lo desinstales.
+
+La foto se elige de la galería y se copia al almacenamiento privado al guardar; no se sube a ningún servidor. La foto original permanece en tu galería. Las copias de seguridad todavía no están disponibles.
 
 ## Ver Bajario en el ordenador
 

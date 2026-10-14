@@ -2,6 +2,12 @@
 
 ## Ejecutado
 
+Fase 3: `scripts/dev.ps1 check` aprobado con TypeScript estricto, lint sin avisos y 16 pruebas. Las nuevas pruebas ejecutan el repositorio de observaciones sobre SQLite real de Node: varias jornadas, swells, reapertura de archivo, edición/borrado independiente, rollback ante fallo, filtros parametrizados y paginación. Se verifican decimales con coma, NULL frente a cero, proveedor/datum, fechas imposibles y horas inexistentes/repetidas de Canarias. Esto no sustituye probar el formulario ni el selector de fotos en Android/iOS.
+
+Exportación final de fase 3 Android/iOS aprobada (bundles Hermes de 5,5 MB y 5,2 MB). Comprobación offline de compatibilidad Expo aprobada con la limitación propia de ese modo. Metro reiniciado con caché limpia tras instalar las dependencias fotográficas; la solicitud de desarrollo Android terminó correctamente (3545 módulos). Expo Go reabierto mediante ADB en Mis olas, sin borrar datos. El arranque y la generación de bundles no validan visualmente las nuevas pantallas.
+
+Aceptación comunicada por el usuario: guardado de olas y mapa comprobados y aprobados en el emulador. No se atribuye a esta aprobación la ejecución de los veinte casos o de pruebas no descritas por el usuario. El nuevo flujo de jornadas tiene su protocolo en `docs/OBSERVATIONS.md` y queda pendiente de aceptación manual.
+
 Actualización OSM: 11 pruebas, TypeScript y lint aprobados. La misma página Leaflet que utiliza el WebView muestra las islas Canarias y la atribución en la comprobación visual de navegador. Esto no sustituye la validación de gestos y navegación del WebView en Android/iOS.
 
 Tras instalar WebView, el Metro que ya estaba abierto devolvió HTTP 500 con `UnableToResolveError`. Se reinició con `expo start --localhost --port 8081 --clear`: la solicitud del bundle Android terminó correctamente (3508 módulos) y se reabrió Expo Go en el emulador, conservando sus datos. Instalar dependencias puede requerir reiniciar Metro; recargar la pantalla por sí solo no limpia esa caché.
@@ -28,4 +34,4 @@ La entrega inicial no se había ejecutado en dispositivo. En la preparación pos
 7. Probar 320–360 dp, texto 200 %, TalkBack/VoiceOver, teclado, orientación y zonas seguras.
 8. Eliminar una ola con confirmación y comprobar que las demás permanecen.
 
-La fase de observaciones y copias requiere su propia batería antes de considerar terminado el MVP. Los tests SQL actuales no equivalen a haber probado formularios de condiciones que todavía no existen.
+La fase de observaciones ya dispone de formularios y pruebas de repositorio; su interfaz, fotos, permisos y persistencia en el dispositivo requieren el protocolo de `docs/OBSERVATIONS.md`. La fase de copias sigue pendiente. El MVP completo aún no se considera terminado.

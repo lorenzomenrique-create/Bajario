@@ -30,6 +30,10 @@ function Navigation() {
       <Stack.Screen name="olas/nueva" options={{title:'Nueva ola'}}/>
       <Stack.Screen name="olas/[id]/index" options={{title:'Ficha de ola'}}/>
       <Stack.Screen name="olas/[id]/editar" options={{title:'Editar ola'}}/>
+      <Stack.Screen name="olas/[id]/historial" options={{title:'Historial'}}/>
+      <Stack.Screen name="registros/nuevo" options={{title:'Registrar condiciones'}}/>
+      <Stack.Screen name="registros/[id]/index" options={{title:'Registro de jornada'}}/>
+      <Stack.Screen name="registros/[id]/editar" options={{title:'Editar registro'}}/>
     </Stack>
   </View>;
 }
