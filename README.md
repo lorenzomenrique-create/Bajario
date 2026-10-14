@@ -80,7 +80,7 @@ La batería de fase 2 verifica el repositorio real de olas, persistencia de 20 e
 
 `check` ejecuta TypeScript estricto, ESLint y pruebas de Node. `export` genera los bundles Hermes Android/iOS en `dist`; **no genera un APK ni demuestra ejecución en un teléfono**. Las pruebas SQLite usan el motor real de Node en archivos temporales, no un mock, pero no sustituyen la validación de `expo-sqlite` en Android/iOS.
 
-El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión para cargar la cartografía. Para instalar un APK independiente habrá que preparar una compilación nativa; esta entrega está orientada a Expo Go. No se ha contratado EAS ni publicado ningún repositorio.
+El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión para cargar la cartografía. Para instalar un APK independiente habrá que preparar una compilación nativa; esta entrega está orientada a Expo Go. No se ha contratado EAS. El código y su historial están respaldados en el [repositorio privado de GitHub](https://github.com/lorenzomenrique-create/Bajario); esto no instala la aplicación en un iPhone ni respalda las olas o fotografías guardadas en el dispositivo.
 
 ## Documentación
 

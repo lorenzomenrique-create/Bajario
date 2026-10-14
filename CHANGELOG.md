@@ -1,5 +1,11 @@
 # Cambios
 
+## Repositorio privado — 2026-10-14
+
+- Subido el código y el historial de Git a lorenzomenrique-create/Bajario, con visibilidad privada y autorización del usuario.
+- Excluidos datos locales de la aplicación, fotografías, dependencias y herramientas de desarrollo.
+- Verificada coincidencia del commit local y remoto; no se modifica código móvil.
+
 ## Fase 4 — Ajustes y copias — 2026-10-14
 
 - JSON versionado de olas, jornadas, swells, perfiles y preferencias; fotos explícitamente excluidas.
