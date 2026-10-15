@@ -4,13 +4,13 @@ El diario de tus olas. Aplicación móvil React Native + Expo, privada y con alm
 
 ## Estado de esta entrega
 
-Primera fase implementada: navegación Hoy / Mapa / Mis olas, ajustes de tema persistentes, Sora y Manrope, componentes del manual y esquema SQLite versionado. Incluye además creación, edición, eliminación, favoritos, búsqueda y filtros de olas; mapa interactivo, coordenadas manuales y punto marino independiente.
+Primera fase implementada: navegación Hoy / Mapa / Mis olas, ajustes de tema persistentes, Sora y Manrope, componentes del manual y esquema SQLite versionado. Incluye además creación, edición, eliminación, favoritos, foto de portada opcional, búsqueda y filtros de olas; mapa interactivo, coordenadas manuales y punto marino independiente.
 
 La fase 3 añade jornadas independientes por ola: calidad, oleaje, componentes de swell, viento, marea, procedencia, notas y una foto local opcional. Permite consultar el historial, filtrar, editar y borrar registros; Hoy muestra las últimas jornadas.
 
 La fase 4 añade copias JSON versionadas, restauración con resolución de conflictos y exportación GeoJSON desde Ajustes. **Las copias no incluyen fotografías.**
 
-**El MVP aún necesita validación completa en móvil.** La foto de portada de ola sigue pendiente. No hay previsiones ni datos ficticios.
+**El MVP aún necesita validación completa en móvil.** No hay previsiones ni datos ficticios.
 
 ## Probar el registro de condiciones
 

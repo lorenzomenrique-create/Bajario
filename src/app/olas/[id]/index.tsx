@@ -1,4 +1,4 @@
-import { Alert } from 'react-native';
+import { Alert, Image } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { AppButton, AppCard, AppText, EmptyState, ErrorState, LoadingState, Screen } from '../../../components/ui';
@@ -6,7 +6,7 @@ import { useSpots } from '../../../features/spots/useSpots';
 import { deleteSpot } from '../../../data/spots';
 import { useRecentObservations } from '../../../features/observations/useObservations';
 import { ObservationCard } from '../../../features/observations/components';
-import { removePhoto } from '../../../services/photos';
+import { photoUri, removePhoto } from '../../../services/photos';
 export default function SpotDetail() {
   const {id}=useLocalSearchParams<{id:string}>(); const db=useSQLiteContext();
   const {spots,loading,error,retry}=useSpots(); const spot=spots.find(s=>s.id===id);
@@ -21,6 +21,7 @@ export default function SpotDetail() {
     ]);
   }
   return <Screen><AppText title>{spot.name}</AppText><AppText muted>Privada{spot.isFavorite?' · Favorita':''}</AppText>
+    {spot.photoUri && <Image accessibilityLabel={`Foto de portada de ${spot.name}`} source={{uri:photoUri(spot.photoUri)}} style={{height:200,width:'100%',borderRadius:12}} resizeMode="cover"/>}
     <AppCard><AppText title>Posición de la rompiente</AppText><AppText>{spot.latitude.toFixed(6)}, {spot.longitude.toFixed(6)}</AppText><AppText muted>WGS84 · EPSG:4326</AppText>
       {!!spot.description && <AppText>{spot.description}</AppText>}
       {spot.sampleLatitude!==null && <AppText muted>Punto marino: {spot.sampleLatitude}, {spot.sampleLongitude}</AppText>}

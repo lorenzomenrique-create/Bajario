@@ -1,7 +1,10 @@
 # Cambios
 
-## Mejora de instalación y soporte multiplataforma — 2026-10-16
+## Mejora de instalación, portada de olas y CI/CD Release — 2026-10-16
 
+- Añadida fotografía de portada opcional para las olas (`SpotForm`, detalle de ola y `SpotCard`), con almacenamiento privado y limpieza al reemplazar o eliminar.
+- Añadidos iconos y pantalla de arranque (`assets/icon.png`, `assets/adaptive-icon.png`, `assets/splash-icon.png`) con la identidad Atlántico cartográfico en `app.json`.
+- Añadidos workflows de GitHub Actions: `.github/workflows/ci.yml` (verificación en Linux y Windows + exportación de bundles Hermes) y `.github/workflows/release.yml` (compilación de APK autónomo, `SHA256SUMS.txt` y publicación de GitHub Release al etiquetar `v*.*.*`).
 - Añadidos `scripts/env.mjs`, `scripts/doctor.mjs`, `scripts/open-android.mjs`, `scripts/open-ios.mjs`, `scripts/build-apk.mjs`, `scripts/setup-windows.ps1`, `scripts/open-bajario.cmd` y `scripts/dev.sh` para Windows, macOS, Linux y WSL.
 - Detección automática híbrida de Android SDK, AVD y Java: prioriza `.tools/` si existe y usa las instalaciones estándar del sistema operativo como alternativa.
 - Selección automática de IP LAN principal ignorando adaptadores virtuales (WSL, Hyper-V, Docker, VPN) al iniciar Metro en modo Wi-Fi.

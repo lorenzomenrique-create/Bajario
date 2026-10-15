@@ -60,15 +60,15 @@ test('phase 2: duplicate IDs, invalid edits and stale editors cannot replace or 
 test('phase 2: summaries count journeys; delete cascades only selected spot and returns only its photos',async()=>{
   const native=new DatabaseSync(':memory:');const db=adapter(native);
   try {
-    await migrate(db);await saveSpot(db,spot('a'));await saveSpot(db,spot('b'));
+    await migrate(db);await saveSpot(db,{...spot('a'),photoUri:'cover-a.jpg'});await saveSpot(db,{...spot('b'),photoUri:'cover-b.jpg'});
     for(const [id,parent,date] of [['o1','a',now],['o2','a','2026-10-15T12:00:00.000Z'],['o3','b',now]]) {
       await db.runAsync('INSERT INTO observations(id,spotId,observedAtUTC,quality,photoUri,createdAt,updatedAt) VALUES (?,?,?,?,?,?,?)',id,parent,date,'buena',`${id}.jpg`,now,now);
       await db.runAsync('INSERT INTO swell_components(id,observationId,componentOrder) VALUES (?,?,?)',`s-${id}`,id,1);
       await db.runAsync('INSERT INTO break_profiles(id,spotId,title,expectedQuality) VALUES (?,?,?,?)',`p-${id}`,parent,'Perfil','buena');
     }
-    const a=(await listSpots(db)).find(s=>s.id==='a')!;assert.equal(a.observationCount,2);assert.equal(a.lastObservedAt,'2026-10-15T12:00:00.000Z');
-    await saveSpot(db,{...a,name:'Nueva etiqueta'},true);assert.equal((await listSpots(db)).find(s=>s.id==='a')?.observationCount,2);
-    assert.deepEqual((await deleteSpot(db,'a')).sort(),['o1.jpg','o2.jpg']);
+    const a=(await listSpots(db)).find(s=>s.id==='a')!;assert.equal(a.observationCount,2);assert.equal(a.lastObservedAt,'2026-10-15T12:00:00.000Z');assert.equal(a.photoUri,'cover-a.jpg');
+    await saveSpot(db,{...a,name:'Nueva etiqueta',photoUri:'cover-a-v2.jpg'},true);assert.equal((await listSpots(db)).find(s=>s.id==='a')?.photoUri,'cover-a-v2.jpg');
+    assert.deepEqual((await deleteSpot(db,'a')).sort(),['cover-a-v2.jpg','o1.jpg','o2.jpg']);
     assert.deepEqual((await listSpots(db)).map(s=>s.id),['b']);
     for(const table of ['observations','swell_components','break_profiles'])assert.equal((await db.getAllAsync(`SELECT * FROM ${table}`)).length,1);
     assert.deepEqual(await deleteSpot(db,'missing'),[]);

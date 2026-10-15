@@ -122,8 +122,12 @@ function main() {
 
   const distDir = path.join(projectRoot, 'dist');
   fs.mkdirSync(distDir, { recursive: true });
-  const targetApkPath = path.join(distDir, `bajario-0.1.0-${variantLower}.apk`);
+  const pkgJson = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
+  const pkgVersion = pkgJson.version || '0.1.0';
+  const targetApkPath = path.join(distDir, `bajario-${pkgVersion}-${variantLower}.apk`);
+  const latestApkAlias = path.join(distDir, `bajario-${variantLower}.apk`);
   fs.copyFileSync(builtApkPath, targetApkPath);
+  fs.copyFileSync(builtApkPath, latestApkAlias);
 
   const sizeMb = (fs.statSync(targetApkPath).size / (1024 * 1024)).toFixed(1);
   console.log(`\n[OK] APK generado correctamente (${sizeMb} MB): ${targetApkPath}`);
