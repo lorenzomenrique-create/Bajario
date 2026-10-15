@@ -10,7 +10,7 @@ Implementada: temas, fuentes, Hoy/Mapa/Mis olas, ajustes, componentes y estados 
 
 ## Fase 2 — Base de datos y olas
 
-Implementada: migración, repositorio, alta/edición/borrado, coordenadas, selección y arrastre en mapa, ubicación opcional, fotografía de portada privada opcional, búsqueda, orden y filtros. Veinte olas persisten al reabrir SQLite en prueba automatizada. El usuario ha comprobado y aprobado el guardado de olas y el mapa en el emulador. Esto no afirma que haya ejecutado todos los casos del protocolo.
+Implementada: migración, repositorio, alta/edición/borrado, coordenadas, selección y arrastre en mapa, ubicación opcional, fotografía de portada privada opcional, perfiles de rompiente independientes (`BreakProfile`), búsqueda, orden y filtros. Veinte olas persisten al reabrir SQLite en prueba automatizada. El usuario ha comprobado y aprobado el guardado de olas y el mapa en el emulador. Esto no afirma que haya ejecutado todos los casos del protocolo.
 
 Revisión adicional de fase 2: pruebas del repositorio real y de filtros aprobadas; corregidos guardados simultáneos, ediciones obsoletas y atomicidad del borrado. Véase `docs/PHASE_2_CHECKS.md` para evidencia y límites de pruebas nativas.
 

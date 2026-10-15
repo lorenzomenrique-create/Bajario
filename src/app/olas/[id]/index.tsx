@@ -6,6 +6,7 @@ import { useSpots } from '../../../features/spots/useSpots';
 import { deleteSpot } from '../../../data/spots';
 import { useRecentObservations } from '../../../features/observations/useObservations';
 import { ObservationCard } from '../../../features/observations/components';
+import { ProfileSection } from '../../../features/spots/ProfileSection';
 import { photoUri, removePhoto } from '../../../services/photos';
 export default function SpotDetail() {
   const {id}=useLocalSearchParams<{id:string}>(); const db=useSQLiteContext();
@@ -30,7 +31,7 @@ export default function SpotDetail() {
     <AppText title>Historial reciente</AppText>
     {history.loading?<LoadingState/>:history.error?<ErrorState message={history.error} retry={history.retry}/>:history.items.length?history.items.map(item=><ObservationCard key={item.id} item={item}/>):<EmptyState title="Aún no hay jornadas" detail="Registra cómo funcionó esta ola. También cuentan los días en que no funcionó."/>}
     <AppButton secondary label="Ver historial completo y filtros" onPress={()=>router.push(`/olas/${id}/historial`)}/>
+    <ProfileSection spotId={id}/>
     <AppButton label="Editar ola" onPress={()=>router.push(`/olas/${id}/editar`)}/><AppButton label="Eliminar ola" destructive onPress={remove}/>
-    <AppText muted>Perfiles ideales y previsiones se mantendrán separados de tus observaciones.</AppText>
   </Screen>;
 }

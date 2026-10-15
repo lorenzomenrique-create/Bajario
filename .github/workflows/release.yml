@@ -2,24 +2,97 @@ name: Release & Android APK
 
 on:
   push:
+    branches:
+      - master
+      - main
     tags:
       - 'v*.*.*'
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Tag de la versión (ej. v0.1.0). Si se deja vacío, solo genera el APK como artefacto sin crear Release.'
+        description: 'Tag de la versión (ej. v0.1.0). Por defecto usa la versión de package.json.'
         required: false
         default: ''
 
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  build-release:
-    name: Build Standalone APK & Publish Release
+  publish-release:
+    name: Publish Stable Release & Bundles
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify TypeScript, ESLint and SQLite tests
+        run: npm run check
+
+      - name: Export Android & iOS Hermes bundles
+        run: npm run export
+
+      - name: Package bundles and resolve release version
+        id: meta
+        shell: bash
+        run: |
+          RAW_TAG="${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name }}"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [[ -n "$RAW_TAG" ]]; then
+            VERSION="${RAW_TAG#v}"
+            TAG="$RAW_TAG"
+          else
+            VERSION="$PKG_VERSION"
+            TAG="v${PKG_VERSION}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          mkdir -p release-assets
+          tar -czf "release-assets/bajario-${VERSION}-bundles.tar.gz" -C dist _expo metadata.json
+          cd release-assets
+          sha256sum "bajario-${VERSION}-bundles.tar.gz" > SHA256SUMS.txt
+
+      - name: Create or Update GitHub Stable Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Bajario ${{ steps.meta.outputs.tag }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          files: |
+            release-assets/bajario-${{ steps.meta.outputs.version }}-bundles.tar.gz
+            release-assets/SHA256SUMS.txt
+
+  build-android-apk:
+    name: Build & Attach Standalone Android APK
+    needs: publish-release
     runs-on: ubuntu-latest
     env:
       EXPO_NO_TELEMETRY: '1'
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,61 +108,48 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-          cache: 'gradle'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Cache Gradle dependencies and wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.json') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
       - name: Install dependencies
         run: npm ci
-
-      - name: Verify TypeScript, ESLint and SQLite tests
-        run: npm run check
-
-      - name: Export Android & iOS Hermes bundles
-        run: npm run export
 
       - name: Build standalone Android APK
         run: npm run android:apk
 
-      - name: Prepare release artifacts and SHA256 checksums
-        id: artifacts
+      - name: Prepare APK and update SHA256SUMS
         shell: bash
         run: |
-          RAW_TAG="${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name }}"
-          if [[ -n "$RAW_TAG" ]]; then
-            VERSION="${RAW_TAG#v}"
-          else
-            VERSION="$(node -p "require('./package.json').version")"
-          fi
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=$RAW_TAG" >> "$GITHUB_OUTPUT"
+          VERSION="${{ needs.publish-release.outputs.version }}"
+          mkdir -p release-apk
+          cp "dist/bajario-release.apk" "release-apk/bajario-${VERSION}-android.apk"
+          tar -czf "release-apk/bajario-${VERSION}-bundles.tar.gz" -C dist _expo metadata.json 2>/dev/null || true
+          cd release-apk
+          sha256sum *.apk > SHA256SUMS-APK.txt
+          cat SHA256SUMS-APK.txt
 
-          mkdir -p release-assets
-          cp "dist/bajario-release.apk" "release-assets/bajario-${VERSION}-android.apk"
-          tar -czf "release-assets/bajario-${VERSION}-bundles.tar.gz" -C dist _expo metadata.json
-
-          cd release-assets
-          sha256sum "bajario-${VERSION}-android.apk" "bajario-${VERSION}-bundles.tar.gz" > SHA256SUMS.txt
-          cat SHA256SUMS.txt
-
-      - name: Upload APK and bundles to workflow run
+      - name: Upload APK artifact to workflow run
         uses: actions/upload-artifact@v4
         with:
-          name: bajario-${{ steps.artifacts.outputs.version }}-release
-          path: release-assets/*
+          name: bajario-${{ needs.publish-release.outputs.version }}-android-apk
+          path: release-apk/*
           if-no-files-found: error
 
-      - name: Create GitHub Stable Release
-        if: ${{ github.ref_type == 'tag' || inputs.tag_name != '' }}
+      - name: Attach Android APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.artifacts.outputs.tag }}
-          name: Bajario ${{ steps.artifacts.outputs.tag }}
-          generate_release_notes: true
-          draft: false
-          prerelease: false
+          tag_name: ${{ needs.publish-release.outputs.tag }}
           files: |
-            release-assets/bajario-${{ steps.artifacts.outputs.version }}-android.apk
-            release-assets/bajario-${{ steps.artifacts.outputs.version }}-bundles.tar.gz
-            release-assets/SHA256SUMS.txt
+            release-apk/bajario-${{ needs.publish-release.outputs.version }}-android.apk
+            release-apk/SHA256SUMS-APK.txt

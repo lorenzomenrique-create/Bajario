@@ -25,7 +25,8 @@ export const unit=(n:number|null,u:string)=>n===null?'Sin dato':`${n.toLocaleStr
 export function ObservationCard({item,showSpot=false}:{item:ObservationSummary;showSpot?:boolean}) {
   return <AppCard>{showSpot && <AppText title>{item.spotName}</AppText>}<AppText>{localDate(item.observedAtUTC)}</AppText><QualityBadge quality={item.quality}/>
     <AppText muted>Oleaje: {unit(item.waveHeightM,'m')} · {unit(item.wavePeriodS,'s')} · {unit(item.waveDirectionDeg,'°')}</AppText>
-    <AppText muted>Viento: {unit(item.windSpeedKmh,'km/h')} · Marea: {item.tidePhase==='desconocida'?'Sin dato':item.tidePhase}</AppText>
+    <AppText muted>Viento: {unit(item.windSpeedKmh,'km/h')} · Marea: {item.tidePhase==='desconocida'?'Sin dato':item.tidePhase}{item.photoUri?' · Foto adjunta':''}</AppText>
+    {!!item.notes && <AppText muted>{item.notes.length>120?`${item.notes.slice(0,120)}…`:item.notes}</AppText>}
     <AppButton secondary label="Ver registro" onPress={()=>router.push(`/registros/${item.id}`)}/></AppCard>;
 }
 export function WaveFields({value,onChange}:{value:SwellDraft;onChange:(v:SwellDraft)=>void}) {

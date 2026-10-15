@@ -2,15 +2,17 @@
 
 ## Mejora de instalación, portada de olas y CI/CD Release — 2026-10-16
 
+- Añadida gestión completa de perfiles de rompiente (`BreakProfile`) en `src/data/profiles.ts` y `src/features/spots/ProfileSection.tsx` dentro de la ficha de cada ola, con validaciones y pruebas (`tests/profiles.test.ts`, 38 pruebas en total).
+- Añadidos indicadores de fotografía adjunta y vista previa de notas en las tarjetas de jornadas (`ObservationCard`).
 - Añadida fotografía de portada opcional para las olas (`SpotForm`, detalle de ola y `SpotCard`), con almacenamiento privado y limpieza al reemplazar o eliminar.
 - Añadidos iconos y pantalla de arranque (`assets/icon.png`, `assets/adaptive-icon.png`, `assets/splash-icon.png`) con la identidad Atlántico cartográfico en `app.json`.
-- Añadidos workflows de GitHub Actions: `.github/workflows/ci.yml` (verificación en Linux y Windows + exportación de bundles Hermes) y `.github/workflows/release.yml` (compilación de APK autónomo, `SHA256SUMS.txt` y publicación de GitHub Release al etiquetar `v*.*.*`).
+- Añadidos workflows de GitHub Actions: `.github/workflows/ci.yml` (verificación en Linux y Windows + exportación de bundles Hermes) y `.github/workflows/release.yml` (publicación inmediata de Release con bundles Hermes y compilación posterior del APK autónomo con soporte de keystore y `SHA256SUMS.txt`).
 - Añadidos `scripts/env.mjs`, `scripts/doctor.mjs`, `scripts/open-android.mjs`, `scripts/open-ios.mjs`, `scripts/build-apk.mjs`, `scripts/setup-windows.ps1`, `scripts/open-bajario.cmd` y `scripts/dev.sh` para Windows, macOS, Linux y WSL.
 - Detección automática híbrida de Android SDK, AVD y Java: prioriza `.tools/` si existe y usa las instalaciones estándar del sistema operativo como alternativa.
 - Selección automática de IP LAN principal ignorando adaptadores virtuales (WSL, Hyper-V, Docker, VPN) al iniciar Metro en modo Wi-Fi.
 - Lanzador Android mejorado con soporte para móviles reales por USB (`adb reverse`), detección dinámica de AVDs, arranque rápido con snapshot (`-ColdBoot` / `--cold` opcional), parada limpia (`-Stop` / `--stop`) y descarga automática del APK oficial de Expo Go SDK 57 si falta en `.tools/`.
 - Generador local de APK autónomo (`npm run android:apk` / `.\scripts\dev.ps1 apk`) sin depender de servicios externos ni EAS.
-- Eliminadas rutas locales fijas de `README.md` y forzados innecesarios de caché en `.npmrc`; añadido requisito `engines` (`node >=22.5.0`) y pruebas automatizadas de entorno (`tests/install.test.ts`, 36 pruebas en total).
+- Eliminadas rutas locales fijas de `README.md` y forzados innecesarios de caché en `.npmrc`; añadido requisito `engines` (`node >=22.5.0`) y pruebas automatizadas de entorno (`tests/install.test.ts`).
 
 ## Repositorio privado — 2026-10-14
 

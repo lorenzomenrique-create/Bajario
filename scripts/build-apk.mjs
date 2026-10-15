@@ -13,6 +13,7 @@ import {
 
 const args = process.argv.slice(2);
 const isDebug = args.includes('--debug') || args.includes('-Debug');
+const isUniversal = args.includes('--universal') || args.includes('-Universal');
 const shouldInstall = args.includes('--install') || args.includes('-Install');
 const forceClean = args.includes('--clean') || args.includes('-Clean');
 
@@ -42,6 +43,11 @@ function main() {
     throw new Error('Faltan las dependencias del proyecto (node_modules). Ejecuta primero: npm ci');
   }
 
+  const pkgPath = path.join(projectRoot, 'package.json');
+  const originalPkgContent = fs.readFileSync(pkgPath, 'utf8');
+  const pkgJson = JSON.parse(originalPkgContent);
+  const pkgVersion = pkgJson.version || '0.1.0';
+
   const androidDir = path.join(projectRoot, 'android');
   const gradlewName = isWindows ? 'gradlew.bat' : 'gradlew';
   const gradlewPath = path.join(androidDir, gradlewName);
@@ -53,23 +59,61 @@ function main() {
 
   if (!fs.existsSync(gradlewPath)) {
     console.log('Generando proyecto nativo Android local (expo prebuild)...');
-    const prebuild = spawnSync(
-      process.execPath,
-      [expoCli, 'prebuild', '--platform', 'android', '--no-install'],
-      {
-        cwd: projectRoot,
-        env: { ...env, CI: '1' },
-        stdio: 'inherit',
-      },
-    );
-    if (prebuild.status !== 0) {
-      throw new Error('Falló la generación del proyecto nativo Android (expo prebuild).');
+    try {
+      const prebuild = spawnSync(
+        process.execPath,
+        [expoCli, 'prebuild', '--platform', 'android', '--no-install'],
+        {
+          cwd: projectRoot,
+          env: { ...env, CI: '1' },
+          stdio: 'inherit',
+        },
+      );
+      if (prebuild.status !== 0) {
+        throw new Error('Falló la generación del proyecto nativo Android (expo prebuild).');
+      }
+    } finally {
+      // Restore package.json so expo prebuild does not alter scripts in the repository
+      fs.writeFileSync(pkgPath, originalPkgContent, 'utf8');
     }
   }
 
   // Write local.properties so Gradle resolves the exact SDK on Windows, macOS, and Linux
   const localPropsPath = path.join(androidDir, 'local.properties');
   fs.writeFileSync(localPropsPath, `sdk.dir=${formatSdkDirForProperties(android.sdkRoot)}\n`, 'utf8');
+
+  // Optional custom keystore signing via environment variables
+  if (
+    !isDebug &&
+    env.ANDROID_KEYSTORE_BASE64 &&
+    env.ANDROID_KEYSTORE_PASSWORD &&
+    env.ANDROID_KEY_ALIAS &&
+    env.ANDROID_KEY_PASSWORD
+  ) {
+    const keystorePath = path.join(androidDir, 'app', 'release.keystore');
+    fs.writeFileSync(keystorePath, Buffer.from(env.ANDROID_KEYSTORE_BASE64, 'base64'));
+    const buildGradlePath = path.join(androidDir, 'app', 'build.gradle');
+    if (fs.existsSync(buildGradlePath)) {
+      const buildGradle = fs.readFileSync(buildGradlePath, 'utf8');
+      if (!buildGradle.includes('storeFile file(\'release.keystore\')')) {
+        const updated = buildGradle.replace(
+          /signingConfigs\s*\{\s*debug\s*\{[\s\S]*?\}\s*\}/,
+          `$&
+        release {
+            storeFile file('release.keystore')
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('ANDROID_KEY_ALIAS')
+            keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+        }`,
+        ).replace(
+          /release\s*\{\s*\/\/[^\n]*\n\s*\/\/[^\n]*\n\s*signingConfig signingConfigs\.debug/,
+          'release {\n            signingConfig signingConfigs.release',
+        );
+        fs.writeFileSync(buildGradlePath, updated, 'utf8');
+      }
+    }
+    console.log('Keystore de producción configurado para firmar el APK Release.');
+  }
 
   if (!isWindows) {
     try {
@@ -82,12 +126,14 @@ function main() {
   const variant = isDebug ? 'Debug' : 'Release';
   const variantLower = isDebug ? 'debug' : 'release';
   const gradleTask = `assemble${variant}`;
+  const architectures = isDebug || isUniversal ? 'arm64-v8a,x86_64' : 'arm64-v8a';
 
-  console.log(`Compilando APK (${variant}) localmente con Gradle...`);
+  console.log(`Compilando APK (${variant}, arquitecturas: ${architectures}) con Gradle...`);
   const gradleArgs = [
     gradleTask,
-    '-PreactNativeArchitectures=arm64-v8a,x86_64',
+    `-PreactNativeArchitectures=${architectures}`,
     '--console=plain',
+    '--no-daemon',
   ];
 
   const gradleRun = isWindows
@@ -122,8 +168,6 @@ function main() {
 
   const distDir = path.join(projectRoot, 'dist');
   fs.mkdirSync(distDir, { recursive: true });
-  const pkgJson = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
-  const pkgVersion = pkgJson.version || '0.1.0';
   const targetApkPath = path.join(distDir, `bajario-${pkgVersion}-${variantLower}.apk`);
   const latestApkAlias = path.join(distDir, `bajario-${variantLower}.apk`);
   fs.copyFileSync(builtApkPath, targetApkPath);
