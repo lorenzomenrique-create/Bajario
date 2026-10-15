@@ -1,5 +1,14 @@
 # Cambios
 
+## Mejora de instalación y soporte multiplataforma — 2026-10-16
+
+- Añadidos `scripts/env.mjs`, `scripts/doctor.mjs`, `scripts/open-android.mjs`, `scripts/open-ios.mjs`, `scripts/build-apk.mjs`, `scripts/setup-windows.ps1`, `scripts/open-bajario.cmd` y `scripts/dev.sh` para Windows, macOS, Linux y WSL.
+- Detección automática híbrida de Android SDK, AVD y Java: prioriza `.tools/` si existe y usa las instalaciones estándar del sistema operativo como alternativa.
+- Selección automática de IP LAN principal ignorando adaptadores virtuales (WSL, Hyper-V, Docker, VPN) al iniciar Metro en modo Wi-Fi.
+- Lanzador Android mejorado con soporte para móviles reales por USB (`adb reverse`), detección dinámica de AVDs, arranque rápido con snapshot (`-ColdBoot` / `--cold` opcional), parada limpia (`-Stop` / `--stop`) y descarga automática del APK oficial de Expo Go SDK 57 si falta en `.tools/`.
+- Generador local de APK autónomo (`npm run android:apk` / `.\scripts\dev.ps1 apk`) sin depender de servicios externos ni EAS.
+- Eliminadas rutas locales fijas de `README.md` y forzados innecesarios de caché en `.npmrc`; añadido requisito `engines` (`node >=22.5.0`) y pruebas automatizadas de entorno (`tests/install.test.ts`, 36 pruebas en total).
+
 ## Repositorio privado — 2026-10-14
 
 - Subido el código y el historial de Git a lorenzomenrique-create/Bajario, con visibilidad privada y autorización del usuario.

@@ -10,6 +10,11 @@ Las descargas requirieron permiso de red fuera del aislamiento. El compilador He
 
 El ordenador está preparado para desarrollo y generación de bundles. El usuario debe instalar Expo Go compatible con SDK 57 en su teléfono y realizar la prueba manual. Para un entorno independiente de Codex, instalar Node.js LTS 24 desde nodejs.org; después usar `npm ci`.
 
-## Ampliación: emulador Android
+## Soporte multiplataforma y detección automática
 
-Por petición posterior del usuario se preparó Android Studio Rabbit 1 como distribución ZIP local, SDK Android 35, emulador acelerado mediante WHPX y Expo Go 57.0.9. No se necesita teléfono para esta vista de desarrollo. Véase `ANDROID_EMULATOR.md`. No se han cambiado permisos de administrador, características de Windows ni políticas de seguridad.
+Se han incorporado `scripts/env.mjs`, `scripts/doctor.mjs`, `scripts/open-android.mjs` y `scripts/dev.sh` junto a las mejoras en `scripts/dev.ps1`, `scripts/android-env.ps1` y `scripts/open-android.ps1`:
+
+- **Prioridad híbrida (`.tools/` + sistema):** en Windows, macOS y Linux se utilizan primero las herramientas portables de `.tools/` si existen y, en su defecto, las rutas estándar del sistema operativo (`%LOCALAPPDATA%\Android\Sdk`, `~/Library/Android/sdk`, `~/Android/Sdk`, `JAVA_HOME` y ` ~/.android/avd`).
+- **Diagnóstico (`npm run doctor`):** comprueba Node (`>=22.5.0`), `node:sqlite`, `node_modules`, bundle local de Leaflet, IP LAN real filtrando adaptadores virtuales (WSL/Hyper-V/Docker), estado del puerto 8081, SDK Android, AVDs y dispositivos conectados.
+- **Lanzador Android universal (`npm run android:open` / `.\scripts\open-android.ps1`):** admite tanto teléfonos físicos por USB como cualquier AVD disponible, realiza arranque rápido por defecto (`--cold` opcional) y descarga automáticamente el APK oficial de Expo Go SDK 57 si no está en `.tools/expo-go-57.apk`.
+

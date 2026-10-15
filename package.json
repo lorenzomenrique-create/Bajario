@@ -43,12 +43,21 @@
   "scripts": {
     "start": "expo start --lan",
     "android": "expo start --android",
+    "android:open": "node scripts/open-android.mjs",
+    "android:apk": "node scripts/build-apk.mjs",
     "ios": "expo start --ios",
+    "ios:open": "node scripts/open-ios.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "bundle:leaflet": "node scripts/bundle-leaflet.cjs",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "lint": "eslint src tests",
     "check": "npm run typecheck && npm run lint && npm test",
     "export": "expo export --platform android --platform ios"
+  },
+  "engines": {
+    "node": ">=22.5.0",
+    "npm": ">=10.0.0"
   },
   "private": true
 }

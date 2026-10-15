@@ -10,15 +10,27 @@ Google publica ahora Android CLI junto a las herramientas de línea de comandos.
 
 Componentes preparados para el emulador: platform-tools, emulator, plataforma Android 35 e imagen Google APIs x86_64 de Android 15. Expo Go SDK 57 se obtiene mediante la URL oficial anunciada por la API de versiones de Expo.
 
-## Abrir Bajario
+## Abrir Bajario (Windows, macOS y Linux)
 
-En PowerShell, desde la carpeta Bajario:
+En PowerShell (Windows):
 
 ```powershell
 .\scripts\open-android.ps1
 ```
 
-El lanzador abre `Bajario_API_35`, inicia Metro en el puerto 8081 si hace falta y abre Expo Go mediante `adb reverse`. El teléfono virtual accede al servidor por su conexión local de desarrollo; no hace falta usar la Wi-Fi ni modificar el cortafuegos.
+En macOS, Linux o cualquier terminal con Node:
+
+```bash
+npm run android:open
+```
+
+El lanzador detecta primero `.tools/android-sdk` (modo portable) y, si no existe, utiliza la instalación estándar de Android Studio del sistema (`%LOCALAPPDATA%\Android\Sdk`, `~/Library/Android/sdk` o `~/Android/Sdk`).
+
+- Si hay un teléfono Android físico conectado por USB, lo utiliza directamente; en caso contrario, arranca `Bajario_API_35` o el primer AVD disponible en el equipo.
+- Realiza arranque rápido con snapshot por defecto; usa `.\scripts\open-android.ps1 -ColdBoot` (o `npm run android:open -- --cold`) si necesitas un reinicio en frío, y `-Stop` (`--stop`) para detener el servidor Metro en segundo plano.
+- Si Expo Go SDK 57 no está instalado en el dispositivo y no existe `.tools/expo-go-57.apk`, lo descarga automáticamente desde la API oficial de versiones de Expo (`api.expo.dev`).
+- Inicia Metro en el puerto 8081 si hace falta y abre Expo Go mediante `adb reverse`, sin necesidad de usar la Wi-Fi ni modificar el cortafuegos.
+
 
 El primer arranque puede tardar. Los registros están en `tmp/android/`. Cerrar la ventana del emulador no elimina sus datos. No borres `.tools/android-avd` si quieres conservar el diario almacenado en ese dispositivo virtual.
 

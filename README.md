@@ -24,50 +24,88 @@ En **Ajustes → Crear copia JSON**, confirma el aviso y pulsa **Guardar en una 
 
 **Seleccionar copia JSON** valida el archivo y muestra un resumen antes de restaurar. Por defecto se conservan los registros locales con el mismo ID; puedes elegir actualizarlos explícitamente. No se eliminan otras olas o jornadas. GeoJSON exporta las ubicaciones para herramientas cartográficas, pero no restaura el diario. Consulta [formato, límites y pruebas](docs/BACKUPS.md).
 
-## Ver Bajario en el ordenador
+## Instalación y diagnóstico rápido (Windows, macOS y Linux)
 
-Se ha preparado un emulador Android local. Desde PowerShell:
+Requisitos base: **Node.js LTS 24.x** (mínimo `>=22.5.0` por `node:sqlite`) con `npm` desde [nodejs.org](https://nodejs.org/) y Git.
 
+Desde la carpeta del repositorio, instala las dependencias y comprueba el estado del equipo:
+
+**En Windows (PowerShell):**
 ```powershell
-cd C:\Users\kikeu\Documents\ChatGPT\Bajario
-.\scripts\open-android.ps1
+.\scripts\setup-windows.ps1
+```
+*(O paso a paso con `.\scripts\dev.ps1 install`, `.\scripts\dev.ps1 doctor` y `.\scripts\dev.ps1 check`).*
+
+**En macOS, Linux o WSL:**
+```bash
+./scripts/dev.sh install
+./scripts/dev.sh doctor
+./scripts/dev.sh check
 ```
 
-Abre un Pixel virtual y carga Bajario en Expo Go. Consulta [la instalación del emulador](docs/ANDROID_EMULATOR.md). Las herramientas se conservan en `.tools/` y no se incluyen en Git.
+También puedes usar directamente los scripts estándar de `npm` en cualquier sistema operativo (o `.\scripts\open-bajario.cmd` en Windows si PowerShell restringe la ejecución de `.ps1`):
+```bash
+npm ci
+npm run doctor
+npm run check
+```
 
-## Abrir en tu Android (teléfono real)
+## Ver Bajario en el ordenador (Emulador o móvil por USB)
 
-1. Instala **Expo Go compatible con SDK 57** desde [la página oficial](https://expo.dev/go). Si la tienda ofrece otra versión, utiliza la opción Android de esa página para SDK 57.
-2. Conecta móvil y ordenador a la misma Wi-Fi de confianza.
-3. Abre PowerShell y ejecuta:
+Si dispones del SDK de Android (ya sea portable en `.tools/` o instalado con Android Studio en las rutas estándar de Windows, macOS o Linux):
+
+**En Windows (PowerShell o CMD):**
+```powershell
+.\scripts\open-android.ps1
+# O sin depender de ExecutionPolicy:
+.\scripts\open-bajario.cmd
+```
+*(Opciones útiles: `-ColdBoot` para arranque en frío sin snapshot, `-Emulator` para forzar el emulador si también hay un móvil por USB, `-Stop` para detener Metro en segundo plano).*
+
+**En macOS, Linux o cualquier terminal con npm:**
+```bash
+npm run android:open
+```
+*(En macOS con Xcode Simulator puedes abrir el simulador de iOS ejecutando `npm run ios:open`).*
+
+## Compilar APK independiente en local (Android sin servidor Metro)
+
+Si tienes el SDK de Android y un JDK (17 o 21) instalados localmente, puedes generar un APK autónomo (sin contratar servicios en la nube ni EAS) para instalarlo en tu teléfono y usar Bajario en la costa sin ordenador:
 
 ```powershell
-cd C:\Users\kikeu\Documents\ChatGPT\Bajario
+# En Windows:
+.\scripts\dev.ps1 apk
+
+# En macOS / Linux / npm (añade -- --install para instalarlo directamente por USB):
+npm run android:apk
+```
+El archivo resultante se guarda en `dist/bajario-0.1.0-release.apk`.
+
+El lanzador realiza automáticamente:
+1. Detecta si tienes un **teléfono Android conectado por cable USB** (con depuración USB activa) o arranca tu **emulador Android** (usando `Bajario_API_35` o el primer AVD configurado en tu sistema).
+2. Comprueba si **Expo Go (SDK 57)** está instalado en el dispositivo; si falta, descarga e instala automáticamente el APK oficial compatible.
+3. Inicia Metro en `127.0.0.1:8081` y redirige el puerto por `adb reverse` sin depender de la Wi-Fi ni del cortafuegos de Windows.
+
+Consulta [los detalles del emulador y SDK](docs/ANDROID_EMULATOR.md).
+
+## Abrir en tu teléfono por Wi-Fi (Android / iPhone)
+
+1. Instala **Expo Go compatible con SDK 57** desde [la página oficial](https://expo.dev/go).
+2. Conecta móvil y ordenador a la misma Wi-Fi de confianza (evita redes públicas o con aislamiento de clientes).
+3. Inicia el servidor de desarrollo:
+
+**En Windows (PowerShell):**
+```powershell
 .\scripts\dev.ps1 start
 ```
 
-4. Mantén esa terminal abierta. Escanea el QR desde Expo Go. En iPhone, usa la cámara y una versión compatible de Expo Go.
-5. Abre «Mis olas» → «Añadir ola», escribe el nombre y elige el punto. Guarda, vuelve al listado y cambia el tema desde el icono de ajustes.
-
-El script utiliza Node y npm locales disponibles en este equipo. No requiere Android Studio. Si PowerShell bloquea scripts por la política de tu equipo, no cambies esa política: ejecuta el equivalente directamente:
-
-```powershell
-& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe" node_modules/expo/bin/cli start --lan
+**En macOS / Linux:**
+```bash
+./scripts/dev.sh start
 ```
 
-No se ha modificado el cortafuegos. Si el QR no conecta, comprueba que la red no aísla sus dispositivos y que no estás usando una VPN. El teléfono necesita acceder al servidor Metro del ordenador (puerto 8081). Puedes introducir manualmente la URL `exp://IP-DEL-ORDENADOR:8081` mostrada por Expo. No uses redes públicas para desarrollo.
-
-## Reconstruir en otro ordenador
-
-Instala Node.js LTS **24.x** con npm desde [nodejs.org](https://nodejs.org/) y Git. Copia o clona este repositorio privado, abre una terminal en él y ejecuta:
-
-```powershell
-npm ci
-npm run check
-npm start
-```
-
-El archivo `package-lock.json` fija las versiones. En npm 12, los scripts de instalación opcionales pueden requerir revisión; esta entrega se ha comprobado sin habilitarlos globalmente. Si necesitas ejecutarlos para otra plataforma, revisa `npm install-scripts ls` antes de aprobar un paquete concreto.
+4. El script detecta automáticamente tu IP LAN real (ignorando adaptadores virtuales de WSL, Hyper-V, Docker o VPN en Windows). Escanea el QR desde Expo Go (Android) o la Cámara (iPhone).
+5. Si en Windows el teléfono no conecta por Wi-Fi, comprueba que la red Wi-Fi esté configurada como **Red privada** en Windows o conecta el teléfono Android por cable USB y ejecuta `.\scripts\open-android.ps1`.
 
 ## Verificaciones
 
