@@ -2,6 +2,8 @@
 
 ## Ejecutado
 
+Instalación multiplataforma, portada de olas, perfiles de rompiente y CI/CD (16/10/2026): `scripts/dev.ps1 check` y `./scripts/dev.sh check` aprobados con 38 pruebas, TypeScript estricto y lint limpio. Se añaden pruebas automatizadas para el resolutor de entorno (`tests/install.test.ts`), persistencia y borrado de fotos de portada de olas (`tests/spots.test.ts`), y validación/repositorio SQLite real de perfiles de rompiente `BreakProfile` (`tests/profiles.test.ts`). Exportación Hermes Android/iOS aprobada (5,6 MB / 5,3 MB). La interfaz de foto de portada de ola y la sección de perfiles de rompiente quedan pendientes de aceptación manual e inspección visual en dispositivo/emulador.
+
 Fase 4: `scripts/dev.ps1 check` aprobado con 33 pruebas, TypeScript estricto y lint limpio. Se prueban restauración de todas las tablas tras reapertura, IDs/NULL/unidades, políticas de conflictos, ausencia de duplicados, fotos locales conservadas, rollback con fallo inducido, resumen obsoleto, identidades cruzadas, formatos corruptos/incompatibles, JSON sin fotos y GeoJSON [longitud, latitud]. Exportación Android/iOS aprobada (5,6 MB / 5,3 MB). No se han importado fixtures ni exportado coordenadas del usuario para estas pruebas. Selección/guardado de archivos y menú de compartir pendientes de prueba manual en Android/iOS; protocolo en `docs/BACKUPS.md`.
 
 Metro reiniciado con caché limpia tras instalar DocumentPicker y Sharing; bundle de desarrollo Android servido correctamente (3557 módulos). Comprobación de versiones Expo en modo offline aprobada, con la limitación de ese modo. ADB aceptó la apertura de Ajustes y la consulta reciente de errores ReactNativeJS no devolvió entradas. Esto no verifica visualmente las nuevas pantallas.
