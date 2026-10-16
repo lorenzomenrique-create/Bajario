@@ -131,6 +131,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Keep the generated native project and its Gradle/CMake outputs so
+      # unchanged native code is not recompiled on every run. No restore-keys:
+      # a stale android/ from an older lockfile would skip expo prebuild.
+      - name: Cache generated Android project and build outputs
+        uses: actions/cache@v5
+        with:
+          path: android
+          key: android-native-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.json', 'scripts/build-apk.mjs') }}
+
       - name: Build standalone Android APK
         run: npm run android:apk
 
