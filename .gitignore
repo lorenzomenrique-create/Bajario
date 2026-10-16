@@ -11,4 +11,6 @@ scaffold/
 coverage/
 android/
 ios/
+dist-web/
+dist-desktop/
 *.log

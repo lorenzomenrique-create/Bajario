@@ -4,8 +4,15 @@ import { randomUUID } from 'expo-crypto';
 // Store a relative filename: the app sandbox path can change after an iOS update.
 const photoName=/^[a-f0-9-]+\.(jpg|jpeg|png|webp|heic|heif)$/i;
 const directory=()=>new Directory(Paths.document,'observation-photos');
+export function isStoredPhoto(name:string):boolean {
+  return photoName.test(name);
+}
 export function photoUri(name:string):string {
   return photoName.test(name)?new File(directory(),name).uri:name;
+}
+// Native photos are plain files, so resolving a stored name is synchronous.
+export async function loadPhotoUrl(name:string):Promise<string> {
+  return photoUri(name);
 }
 export async function persistPhoto(uri:string):Promise<string> {
   const ext=uri.split('?')[0].split('.').pop()?.toLowerCase();

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Image, KeyboardAvoidingView, Platform, Switch, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Switch, View } from 'react-native';
 import { OsmMap, type OsmMapHandle } from '../../components/map/OsmMap';
 import { router, useNavigation } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
@@ -7,9 +7,10 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { randomUUID } from 'expo-crypto';
 import * as ImagePicker from 'expo-image-picker';
 import { AppButton, AppInput, AppText, ErrorState, Screen } from '../../components/ui';
+import { PhotoImage } from '../../components/PhotoImage';
 import { coordinate } from '../../utils/validation';
 import { saveSpot } from '../../data/spots';
-import { persistPhoto, photoUri, removePhoto } from '../../services/photos';
+import { persistPhoto, removePhoto } from '../../services/photos';
 import type { Spot } from '../../types/domain';
 import { useTheme } from '../../design/ThemeProvider';
 import { parseSpot } from './model';
@@ -86,7 +87,7 @@ export function SpotForm({spot,latitude='',longitude=''}:Props) {
     <View style={{gap:12}}>
       <AppText title>Fotografía de portada</AppText>
       <AppText muted>Opcional. Se copia al almacenamiento privado de Bajario al guardar.</AppText>
-      {photo && <Image accessibilityLabel="Foto de portada de la ola" source={{uri:newPhoto?photo:photoUri(photo)}} style={{height:200,width:'100%',borderRadius:12}} resizeMode="cover"/>}
+      <PhotoImage uri={photo} label="Foto de portada de la ola" style={{height:200,width:'100%',borderRadius:12}} resizeMode="cover"/>
       <AppButton secondary label={photo?'Cambiar foto de portada':'Añadir foto de portada'} onPress={()=>{void pickPhoto();}}/>
       {photo && <AppButton secondary label="Quitar foto de portada" onPress={()=>Alert.alert('¿Quitar la foto de portada?','La imagen original de tu galería se conserva.',[{text:'Cancelar',style:'cancel'},{text:'Quitar',style:'destructive',onPress:()=>{setPhoto(null);setNewPhoto(false);}}])}/>}
     </View>

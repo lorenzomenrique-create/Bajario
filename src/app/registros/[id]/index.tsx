@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Image } from 'react-native';
+import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { AppButton, AppCard, AppText, ErrorState, LoadingState, Screen } from '../../../components/ui';
@@ -8,7 +8,8 @@ import { QualityBadge, unit } from '../../../features/observations/components';
 import { sources } from '../../../features/observations/model';
 import { deleteObservation } from '../../../data/observations';
 import { localDate } from '../../../utils/dates';
-import { photoUri, removePhoto } from '../../../services/photos';
+import { PhotoImage } from '../../../components/PhotoImage';
+import { removePhoto } from '../../../services/photos';
 export default function ObservationDetail() {
   const {id}=useLocalSearchParams<{id:string}>();const {record,loading,error,retry}=useObservation(id);const db=useSQLiteContext();
   const [deleting,setDeleting]=useState(false);const [failedPhoto,setFailedPhoto]=useState<string|null>(null);
@@ -26,7 +27,7 @@ export default function ObservationDetail() {
     <AppCard><AppText title>Viento</AppText><AppText>Velocidad: {unit(o.windSpeedKmh,'km/h')}</AppText><AppText>Procedencia: {unit(o.windDirectionDeg,'°')} · Rachas: {unit(o.windGustKmh,'km/h')}</AppText></AppCard>
     <AppCard><AppText title>Marea</AppText><AppText>{o.tidePhase==='desconocida'?'Sin dato':o.tidePhase}</AppText><AppText>Altura: {unit(o.tideHeightM,'m')} · Datum: {o.tideDatum??'Sin dato'}</AppText></AppCard>
     <AppCard><AppText title>Notas y procedencia</AppText><AppText>{o.notes || 'Sin notas'}</AppText><AppText muted>{sources.find(s=>s.value===o.sourceType)?.label} · {o.sourceProvider??'Sin proveedor indicado'}</AppText></AppCard>
-    {o.photoUri && (failedPhoto===o.photoUri?<ErrorState message="No se puede abrir la foto local. El resto del registro está disponible."/>:<Image source={{uri:photoUri(o.photoUri)}} accessibilityLabel="Foto de la jornada" onError={()=>setFailedPhoto(o.photoUri)} style={{width:'100%',height:280,borderRadius:16}} resizeMode="contain"/>)}
+    {o.photoUri && (failedPhoto===o.photoUri?<ErrorState message="No se puede abrir la foto local. El resto del registro está disponible."/>:<PhotoImage uri={o.photoUri} label="Foto de la jornada" onError={()=>setFailedPhoto(o.photoUri)} style={{width:'100%',height:280,borderRadius:16}} resizeMode="contain"/>)}
     <AppButton label="Editar registro" disabled={deleting} onPress={()=>router.push(`/registros/${id}/editar`)}/>
     <AppButton destructive label="Eliminar registro" loading={deleting} onPress={remove}/><AppButton secondary label="Ver ola e historial" disabled={deleting} onPress={()=>router.replace(`/olas/${o.spotId}`)}/>
   </Screen>;

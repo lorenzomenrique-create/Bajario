@@ -59,8 +59,14 @@ case "$TASK" in
   test|typecheck|lint|check|export|ios)
     exec npm run "$TASK"
     ;;
+  desktop)
+    exec npm run desktop:dev
+    ;;
+  desktop:export|desktop:build|desktop:run)
+    exec npm run "$TASK"
+    ;;
   *)
-    echo "Uso: ./scripts/dev.sh {start|android|ios|doctor|install|check|test|typecheck|lint|export}" >&2
+    echo "Uso: ./scripts/dev.sh {start|android|ios|doctor|install|check|test|typecheck|lint|export|desktop|desktop:build}" >&2
     exit 1
     ;;
 esac

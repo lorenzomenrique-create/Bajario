@@ -1,5 +1,17 @@
 # Cambios
 
+## Escritorio (`.exe`/`.dmg`/`.AppImage`) y arreglo del workflow de APK — 2026-10-16
+
+- Añadida salida de escritorio sobre la misma base React Native + Expo: `metro.config.js` habilita el asset `.wasm` que necesita `expo-sqlite` en web, se instalan `react-native-web` y `react-dom`, y `npm run desktop:export` genera `dist-web/` (bundle de 3,8 MB con el WASM de SQLite de 621 KB y su worker de 133 KB).
+- Sustituido el mapa de escritorio por Leaflet inyectado en el DOM (`src/components/map/OsmMap.web.tsx`) reutilizando el mismo `leafletBundle.ts` local, con los mismos marcadores, arrastre, selección y pulsación larga. `react-native-webview` no tiene implementación web y mostraba *«does not support this platform»*.
+- Añadido el componente `PhotoImage` (`.tsx` nativo y `.web.tsx`) para resolver las fotos desde `photoUri` en móvil y desde IndexedDB en escritorio, con `photos.web.ts` y `webStorage.ts`. Las copias JSON siguen excluyendo fotografías.
+- Añadido `backupFiles.web.ts`: guardado y selección de copias con los diálogos nativos de Electron y, fuera de Electron, descarga/`<input type=file>` del navegador.
+- Añadido el shell de Electron: `electron/main.cjs` sirve `dist-web` desde un servidor HTTP exclusivamente en `127.0.0.1` (contexto seguro, imprescindible para OPFS) y bloquea navegación externa; `electron/preload.cjs` expone únicamente los diálogos de guardar/abrir texto. `electron-builder.yml` define NSIS para Windows, DMG/ZIP sin firmar para macOS y AppImage/DEB para Linux.
+- Nuevos scripts `desktop:export`, `desktop:run`, `desktop:dev`, `desktop:build` y tareas `desktop`/`desktop:build` en `scripts/dev.ps1` y `scripts/dev.sh`. Documentación y estado honesto en `docs/DESKTOP.md`, `README.md` y `ROADMAP.md`.
+- `electron@44` y `electron-builder@26` pasan a `devDependencies` (~180 MB más en `npm ci`); los workflows exportan `ELECTRON_SKIP_BINARY_DOWNLOAD=1` porque ningún job de CI ejecuta Electron. `npm audit` sube de 30 a 38 avisos sin ejecutar `npm audit fix --force`. **Los instaladores aún no se han generado ni probado.**
+- Corregido el fallo del workflow de APK: `android-actions/setup-android@v3` ejecutaba `sdkmanager tools`, paquete eliminado de los cmdline-tools 16.0, y terminaba con código de salida 1. Se sube a `@v4`, que lo omite explícitamente.
+- Actualizadas las acciones de GitHub a versiones con Node 24 para eliminar los avisos de deprecación (`checkout@v5`, `setup-node@v5`, `setup-java@v5`, `cache@v5`, `upload-artifact@v6`, `action-gh-release@v3`, `setup-android@v4`) y fijado `ubuntu-24.04` antes de la migración automática de `ubuntu-latest` a Ubuntu 26.
+
 ## Mejora de instalación, portada de olas y CI/CD Release — 2026-10-16
 
 - Añadida gestión completa de perfiles de rompiente (`BreakProfile`) en `src/data/profiles.ts` y `src/features/spots/ProfileSection.tsx` dentro de la ficha de cada ola, con validaciones y pruebas (`tests/profiles.test.ts`, 38 pruebas en total).

@@ -1,0 +1,57 @@
+appId: app.bajario.desktop
+productName: Bajario
+copyright: Copyright © 2026 Bajario
+
+directories:
+  output: dist-desktop
+  buildResources: assets
+
+# The exported Expo web build is fully self-contained: no runtime npm packages
+# are required, so the packaged application does not carry node_modules.
+files:
+  - electron/**/*
+  - dist-web/**/*
+  - assets/**/*
+  - package.json
+  - "!node_modules/**/*"
+
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+removePackageScripts: true
+
+win:
+  icon: assets/icon.png
+  artifactName: Bajario-Setup-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Bajario
+  artifactName: Bajario-Setup-${version}-${arch}.${ext}
+
+mac:
+  # Unsigned: no Apple Developer account is configured for this private project.
+  identity: null
+  category: public.app-category.weather
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  artifactName: Bajario-${version}-${arch}.${ext}
+
+linux:
+  icon: assets/icon.png
+  category: Utility
+  synopsis: El diario de tus olas
+  maintainer: David7ce <david7ce@outlook.com>
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  artifactName: Bajario-${version}-${arch}.${ext}

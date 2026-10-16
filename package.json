@@ -17,6 +17,7 @@
     "expo-location": "~57.0.21",
     "expo-router": "~57.0.26",
     "expo-sharing": "~57.0.23",
+    "expo-splash-screen": "~57.0.10",
     "expo-sqlite": "~57.0.4",
     "expo-status-bar": "~57.0.1",
     "leaflet": "^1.9.4",
@@ -29,12 +30,15 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-svg": "15.15.4",
+    "react-native-web": "^0.21.2",
     "react-native-webview": "^13.16.1",
     "react-native-worklets": "0.10.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
     "@types/react": "~19.2.2",
+    "electron": "^44.7.2",
+    "electron-builder": "^26.15.3",
     "eslint": "^9.39.5",
     "eslint-config-expo": "^57.0.2",
     "tsx": "^4.23.15",
@@ -49,6 +53,10 @@
     "ios:open": "node scripts/open-ios.mjs",
     "doctor": "node scripts/doctor.mjs",
     "bundle:leaflet": "node scripts/bundle-leaflet.cjs",
+    "desktop:export": "expo export --platform web --output-dir dist-web",
+    "desktop:run": "electron electron/main.cjs",
+    "desktop:dev": "npm run desktop:export && npm run desktop:run",
+    "desktop:build": "npm run desktop:export && electron-builder --config electron-builder.yml",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "lint": "eslint src tests",
@@ -59,5 +67,6 @@
     "node": ">=22.5.0",
     "npm": ">=10.0.0"
   },
-  "private": true
+  "private": true,
+  "packageManager": "pnpm@12.11.2+sha512.25a51652a196785af5f28bda6dfe8dc582ebefa4ac1d180221ce1390231c5fb76637822ea4b6e4633ce74acdcb0a77f725af11bad38177fdeddaee818a955cb9"
 }

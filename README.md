@@ -81,6 +81,19 @@ npm run android:apk
 ```
 El archivo resultante se guarda en `dist/bajario-0.1.0-release.apk`.
 
+## Compilar escritorio (`.exe`, `.dmg`, `.AppImage`)
+
+La misma base de código se puede empaquetar como aplicación de escritorio con Electron. **Esta parte está implementada pero todavía no se ha compilado ni validado**: no la consideres instalada hasta que pruebes el resultado.
+
+```bash
+npm run desktop:dev      # compila dist-web y abre Electron en local
+npm run desktop:build    # genera los instaladores en dist-desktop/
+```
+
+En Windows: `.\scripts\dev.ps1 desktop` o `.\scripts\dev.ps1 desktop:build`.
+
+Qué falta, qué cambia respecto al móvil y por qué el shell escucha en `127.0.0.1` están explicados en [docs/DESKTOP.md](docs/DESKTOP.md).
+
 El lanzador realiza automáticamente:
 1. Detecta si tienes un **teléfono Android conectado por cable USB** (con depuración USB activa) o arranca tu **emulador Android** (usando `Bajario_API_35` o el primer AVD configurado en tu sistema).
 2. Comprueba si **Expo Go (SDK 57)** está instalado en el dispositivo; si falta, descarga e instala automáticamente el APK oficial compatible.
@@ -118,7 +131,7 @@ La batería de fase 2 verifica el repositorio real de olas, persistencia de 20 e
 
 `check` ejecuta TypeScript estricto, ESLint y pruebas de Node. `export` genera los bundles Hermes Android/iOS en `dist`; **no genera un APK ni demuestra ejecución en un teléfono**. Las pruebas SQLite usan el motor real de Node en archivos temporales, no un mock, pero no sustituyen la validación de `expo-sqlite` en Android/iOS.
 
-El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión para cargar la cartografía. Para instalar un APK independiente habrá que preparar una compilación nativa; esta entrega está orientada a Expo Go. No se ha contratado EAS. El código y su historial están respaldados en el [repositorio privado de GitHub](https://github.com/lorenzomenrique-create/Bajario); esto no instala la aplicación en un iPhone ni respalda las olas o fotografías guardadas en el dispositivo.
+El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión para cargar la cartografía. El APK autónomo se genera con `npm run android:apk` o desde la Release de GitHub; no se ha contratado EAS. El código y su historial están respaldados en el [repositorio privado de GitHub](https://github.com/lorenzomenrique-create/Bajario); esto no instala la aplicación en un iPhone ni respalda las olas o fotografías guardadas en el dispositivo.
 
 ## Documentación
 
@@ -126,6 +139,7 @@ El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión 
 - [Sistema de diseño](DESIGN_SYSTEM.md)
 - [Fases y pendientes](ROADMAP.md)
 - [Verificación y prueba en móvil](docs/VERIFICATION.md)
+- [Escritorio (instaladores)](docs/DESKTOP.md)
 - [Entorno y dependencias](docs/ENVIRONMENT.md)
 - [Mapas y privacidad](docs/MAPS.md)
 - [Auditoría de seguridad](docs/DEPENDENCY_AUDIT.md)

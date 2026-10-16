@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Image, KeyboardAvoidingView, Platform, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, View } from 'react-native';
 import { router, useNavigation } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
 import { useSQLiteContext } from 'expo-sqlite';
@@ -8,7 +8,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { AppButton, AppInput, AppText, ErrorState, Screen } from '../../components/ui';
 import { saveObservation, type ObservationRecord } from '../../data/observations';
 import { canaryCandidates, canaryFields } from '../../utils/dates';
-import { persistPhoto, photoUri, removePhoto } from '../../services/photos';
+import { persistPhoto, removePhoto } from '../../services/photos';
+import { PhotoImage } from '../../components/PhotoImage';
 import { Choice, Section, WaveFields } from './components';
 import { emptySwell, observationDraft, parseObservation, parseSwell, qualities, sources, swellDraft, tides, type ObservationDraft } from './model';
 import type { SwellComponent } from '../../types/domain';
@@ -87,7 +88,7 @@ export function ObservationForm({spotId,spotName,record}:{spotId:string;spotName
     </Section>
     <Section title="Notas y fotografía" initiallyOpen={!!draft.notes || !!photo}>
       <AppInput label="Notas de la jornada" value={draft.notes} onChangeText={v=>field('notes',v)} multiline maxLength={8000}/>
-      {photo && <Image accessibilityLabel="Foto de la jornada" source={{uri:newPhoto?photo:photoUri(photo)}} style={{height:220,width:'100%',borderRadius:12}} resizeMode="contain"/>}
+      {photo && <PhotoImage uri={photo} label="Foto de la jornada" style={{height:220,width:'100%',borderRadius:12}} resizeMode="contain"/>}
       <AppButton secondary label={photo?'Cambiar foto':'Adjuntar foto'} onPress={()=>{void pickPhoto();}}/>
       {photo && <AppButton secondary label="Quitar foto" onPress={()=>Alert.alert('¿Quitar la foto del registro?','La imagen original de tu galería se conserva.',[{text:'Cancelar',style:'cancel'},{text:'Quitar',style:'destructive',onPress:()=>{setPhoto(null);setNewPhoto(false);}}])}/>}
       <AppText muted>Una foto opcional. Se copia al almacenamiento privado al guardar.</AppText>

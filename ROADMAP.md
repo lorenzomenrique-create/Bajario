@@ -29,3 +29,9 @@ Preparado y arrancado un Pixel 7 virtual con Android 15 / API 35 y Expo Go 57.0.
 ## Fase 6 — Previsiones
 
 Solo contratos tipados preparados. No iniciar Open-Meteo hasta completar y validar el MVP de registros. Los perfiles ideales nunca reemplazan a las observaciones; ningún score será presentado como probabilidad.
+
+## Fase 7 — Escritorio (en curso)
+
+Implementado pero **sin compilar ni validar**: salida web de Expo (`dist-web/`), mapa Leaflet en DOM sustituyendo al WebView, fotos en IndexedDB, copias JSON/GeoJSON mediante diálogo nativo de Electron, shell `electron/` con servidor de bucle local y configuración `electron-builder.yml` para `.exe`, `.dmg` y `AppImage`.
+
+Pendiente antes de anunciar la instalación de escritorio: ejecutar `npm run desktop:build` en los tres sistemas, probar el paquete completo, añadir el job de GitHub Actions y decidir la firma de macOS. Detalle y límites en [`docs/DESKTOP.md`](docs/DESKTOP.md).

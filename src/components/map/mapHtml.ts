@@ -1,7 +1,7 @@
 import { leafletCss, leafletJs } from './leafletBundle';
 import { palette } from '../../design/tokens';
-export interface MapPoint { latitude: number; longitude: number }
-export interface MapMarker extends MapPoint { id: string; name: string }
+import type { MapMarker, MapPoint } from './types';
+export type { MapMarker, MapPoint };
 export const scriptJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 export function validPoint(value: unknown): value is MapPoint {
   if (!value || typeof value !== 'object') return false;
