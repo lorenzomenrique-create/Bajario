@@ -25,7 +25,8 @@ const MIME = {
   '.woff2': 'font/woff2',
 };
 
-const WEB_ROOT = path.join(app.getAppPath(), 'dist-web');
+// __dirname, not app.getAppPath(): with `electron electron/main.cjs` the app path is electron/, not the project root.
+const WEB_ROOT = path.join(__dirname, '..', 'dist-web');
 let mainWindow = null;
 
 function resolveRequest(pathname) {
