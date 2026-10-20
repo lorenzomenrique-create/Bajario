@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.2.0 — Preparación de distribución móvil — 2026-10-20
+
+- Retirado el texto bajo Comparar mis olas.
+- Versión móvil 0.2.0, Android versionCode 2 e iOS buildNumber 2.
+- Perfiles EAS de distribución interna y tiendas; exclusión de datos locales y credenciales.
+- APK Android por GitHub Releases. iOS pendiente de membresía Apple Developer, no disponible para descargar.
+
+
 ## Comparador de olas y viento suave — 2026-10-20
 
 - Velocidad de viento con tolerancia gradual: 14 km/h frente a calma da 84/100 en ese factor.

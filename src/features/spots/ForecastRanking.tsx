@@ -42,7 +42,7 @@ export function ForecastRanking({spots}:{spots:Spot[]}) {
     {period==='week' && <AppText muted>Próximos siete días desde hoy.</AppText>}
     <AppButton label={busy?`Consultando ${entries.length}/${spots.length} olas…`:'Comparar mis olas'} loading={busy} disabled={!spots.length} onPress={()=>{void consult();}}/>
     {busy && <AppButton secondary label="Detener consulta" onPress={()=>active.current?.abort()}/>}
-    <AppText muted>Envía las ubicaciones consultadas a Open-Meteo. Afinidad orientativa, no probabilidad.</AppText>
+
     {queriedAt && <AppText muted>Consulta: {localDate(queriedAt)}</AppText>}
     {!!message && <AppText>{message}</AppText>}
     {ranked.map(item=><AffinityPanel key={item.spot.id} score={item.score}>

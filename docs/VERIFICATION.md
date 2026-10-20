@@ -69,3 +69,5 @@ Exportación posterior a la corrección de guardado: Android e iOS aprobados (5,
 Exportación de inicio de fase 6: scripts/dev.ps1 export aprobado para Android (5,6 MB) e iOS (5,3 MB). Esto verifica la generación de bundles, no la ejecución del nuevo flujo en dispositivo.
 
 Previsión desde la ola (20/10/2026): posición de la ola como entrada, selección marina del proveedor, distancia a la cuadrícula devuelta y rechazo de respuesta sin alturas. Check aprobado: 50 pruebas, TypeScript y lint. Exportación Android/iOS aprobada (5,6 MB / 5,3 MB). Tests con fixtures; consulta real y flujo de confirmación en iPhone pendientes. No se garantiza búsqueda exhaustiva del punto con datos más cercano: se delega la selección marina a Open-Meteo.
+
+Distribución 0.2.0 (20/10/2026): eliminado texto bajo Comparar mis olas. Check local aprobado (62 pruebas, TypeScript, lint); exportación Android/iOS aprobada (5,7 MB / 5,3 MB). APK nativo pendiente del workflow remoto al registrar esta entrada. EAS configurado; no se ha compilado ni distribuido iOS. El usuario confirma no disponer de Apple Developer. No se han contratado servicios ni enviado datos del diario.

@@ -2,6 +2,10 @@
 
 El diario de tus olas. Aplicación móvil React Native + Expo, privada y con almacenamiento local SQLite.
 
+## Instalación móvil
+
+Android: APK independiente 0.2.0 mediante GitHub Releases, disponible cuando termine su compilación. iPhone: configuración preparada, distribución pendiente de Apple Developer; de momento Expo Go. [Pasos y límites](docs/MOBILE_INSTALL.md).
+
 ## Previsiones: fase 6 iniciada
 
 Fase 5 aceptada por el usuario. En **Hoy → Comparar mis olas** puedes ordenarlas por su mejor afinidad del periodo, con colores y hora recomendada. La ficha de la ola ofrece **Hoy / Mañana / Esta semana**, consulta de oleaje y viento con un solo botón y afinidad 0–100 respecto al diario y perfiles. Muestra la mejor hora y los motivos; es un baremo orientativo, no una probabilidad. Consultar envía la ubicación a Open-Meteo; los registros se comparan localmente. Requiere Internet y no conserva previsiones al salir. [Baremo, privacidad y pendientes](docs/FORECASTS.md).

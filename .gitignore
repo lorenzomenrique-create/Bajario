@@ -14,3 +14,9 @@ ios/
 dist-web/
 dist-desktop/
 *.log
+
+credentials.json
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
