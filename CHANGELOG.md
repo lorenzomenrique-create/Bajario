@@ -1,5 +1,11 @@
 # Cambios
 
+## Integración local — 2026-10-20
+
+- Incorporados siete commits de David7ce hasta 53484a1, con referencia de respaldo local de la versión anterior.
+- Dependencias instaladas; 38 pruebas, TypeScript, lint y exportación Android/iOS aprobados en este ordenador.
+- Límites y avisos de dependencias registrados en docs/VERIFICATION.md.
+
 ## Escritorio (`.exe`/`.dmg`/`.AppImage`) y arreglo del workflow de APK — 2026-10-16
 
 - Añadida salida de escritorio sobre la misma base React Native + Expo: `metro.config.js` habilita el asset `.wasm` que necesita `expo-sqlite` en web, se instalan `react-native-web` y `react-dom`, y `npm run desktop:export` genera `dist-web/` (bundle de 3,8 MB con el WASM de SQLite de 621 KB y su worker de 133 KB).
