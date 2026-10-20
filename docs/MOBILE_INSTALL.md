@@ -2,7 +2,7 @@
 
 ## Android
 
-La versión se publica en https://github.com/lorenzomenrique-create/Bajario/releases/tag/v0.2.0 cuando el workflow termina correctamente. Descargar el archivo `bajario-0.2.0-android.apk`, no el archivo de bundles ni el código fuente. Al ser un repositorio privado, hace falta una cuenta con acceso.
+La versión se publica en https://github.com/lorenzomenrique-create/Bajario/releases/tag/v0.2.0 y el APK está disponible desde el 21/10/2026. Compilación nativa aprobada y SHA-256 de la descarga comprobado. Descargar el archivo `bajario-0.2.0-android.apk`, no el archivo de bundles ni el código fuente. Al ser un repositorio privado, hace falta una cuenta con acceso.
 
 Abrir el APK en Android y aceptar la instalación para ese origen cuando el sistema lo solicite. El APK incluye el código de Bajario y funciona sin Expo Go ni ordenador encendido. Registrar jornadas funciona localmente; mapas y previsiones requieren conexión. La compilación actual cubre Android ARM64.
 

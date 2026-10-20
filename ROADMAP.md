@@ -35,3 +35,7 @@ Oleaje y viento de Open-Meteo, consulta directa desde la posición de la ola, Ho
 Implementado pero **sin compilar ni validar**: salida web de Expo (`dist-web/`), mapa Leaflet en DOM sustituyendo al WebView, fotos en IndexedDB, copias JSON/GeoJSON mediante diálogo nativo de Electron, shell `electron/` con servidor de bucle local y configuración `electron-builder.yml` para `.exe`, `.dmg` y `AppImage`.
 
 Pendiente antes de anunciar la instalación de escritorio: ejecutar `npm run desktop:build` en los tres sistemas, probar el paquete completo, añadir el job de GitHub Actions y decidir la firma de macOS. Detalle y límites en [`docs/DESKTOP.md`](docs/DESKTOP.md).
+
+## Distribución móvil — 21/10/2026
+
+Android 0.2.0: APK independiente ARM64 publicado en GitHub Releases, compilación nativa y SHA256 aprobados; instalación en teléfono pendiente. Firma de pruebas para distribución privada. iPhone: perfiles EAS preparados; falta membresía Apple Developer según confirma el usuario. No hay IPA ni TestFlight. Véase docs/MOBILE_INSTALL.md.

@@ -4,7 +4,7 @@ El diario de tus olas. Aplicación móvil React Native + Expo, privada y con alm
 
 ## Instalación móvil
 
-Android: APK independiente 0.2.0 mediante GitHub Releases, disponible cuando termine su compilación. iPhone: configuración preparada, distribución pendiente de Apple Developer; de momento Expo Go. [Pasos y límites](docs/MOBILE_INSTALL.md).
+Android: [descargar APK independiente 0.2.0](https://github.com/lorenzomenrique-create/Bajario/releases/tag/v0.2.0), compilado y publicado; SHA-256 comprobado. iPhone: configuración preparada, distribución pendiente de Apple Developer; de momento Expo Go. [Pasos y límites](docs/MOBILE_INSTALL.md).
 
 ## Previsiones: fase 6 iniciada
 
