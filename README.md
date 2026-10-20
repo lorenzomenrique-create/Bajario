@@ -146,3 +146,7 @@ El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión 
 - [Registro de cambios](CHANGELOG.md)
 
 Antes de desinstalar Expo Go o borrar sus datos, guarda y comprueba una copia JSON fuera de la aplicación. Conserva las fotografías por separado: no están incluidas en el archivo.
+
+### Formulario de condiciones simplificado
+
+Calidad con botones de color; altura, periodo y energía con mínimo/máximo opcional; 16 rumbos de procedencia y categorías de velocidad de viento. Swells adicionales al final. Se retiran del formulario proveedor de energía, rachas y datum, conservando sus valores antiguos. Esquema SQLite y copias JSON v2 con importación de copias v1. Tras actualizar, recarga por completo Expo Go para aplicar la migración.

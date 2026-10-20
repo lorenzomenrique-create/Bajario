@@ -78,9 +78,9 @@ test('form validates incomplete observations, decimal comma, providers and signe
   const draft=observationDraft();assert.throws(()=>parseObservation(draft),/calidad/);
   draft.quality='no_funciona';let parsed=parseObservation(draft);assert.equal(parsed.waveHeightM,null);assert.equal(parsed.windSpeedKmh,null);
   draft.wave.heightM='0';draft.wave.periodS='12,5';draft.wave.directionDeg='360';draft.tideHeightM='-0,5';
-  assert.throws(()=>parseObservation(draft),/datum/);draft.tideDatum='Referencia local';
+  assert.equal(parseObservation(draft).tideDatum,null);draft.tideDatum='Referencia local';
   parsed=parseObservation(draft);assert.equal(parsed.tideHeightM,-0.5);assert.equal(parsed.waveDirectionDeg,0);assert.equal(parsed.waveHeightM,0);assert.equal(parsed.wavePeriodS,12.5);
-  draft.wave.energyKJ='500';assert.throws(()=>parseObservation(draft),/proveedor/);draft.wave.energyProvider='Proveedor declarado';
+  draft.wave.energyKJ='500';assert.equal(parseObservation(draft).energyProvider,null);draft.wave.energyProvider='Proveedor declarado';
   assert.equal(parseObservation(draft).waveEnergyKJ,500);
   draft.sourceType='instrumento';assert.throws(()=>parseObservation(draft),/instrumento/);
   draft.sourceProvider='Instrumento local';assert.equal(parseObservation(draft).sourceType,'instrumento');
@@ -96,4 +96,29 @@ test('Canary form time conversion rejects impossible dates and spring gaps, reso
   assert.throws(()=>canaryCandidates('2026-04-31','12:00'));
   assert.throws(()=>canaryCandidates('2026-10-14','24:00'));
   assert.deepEqual(canaryFields('2026-07-15T23:30:00.000Z'),{date:'2026-07-16',time:'00:30'});
+});
+
+test('ranges, compass and wind categories survive save, editing and reread',async()=>{
+  const native=new DatabaseSync(':memory:');const db=adapter(native);
+  try {
+    await migrate(db);await db.runAsync('INSERT INTO spots(id,name,latitude,longitude,createdAt,updatedAt) VALUES (?,?,?,?,?,?)','spot','Test',28,-16,now,now);
+    const d=observationDraft();d.quality='buena';d.wave.heightM='1,5';d.wave.heightMaxM='1,7';
+    d.wave.periodS='12';d.wave.periodMaxS='14';d.wave.energyKJ='0';d.wave.energyMaxKJ='100';
+    d.wave.directionDeg='337.5';d.windSpeedCategory='0-15';d.tideHeightM='0,5';
+    const values=parseObservation(d);await saveObservation(db,{...record('range'),...values},[],false);
+    const saved=(await getObservation(db,'range'))!.observation;const edited=observationDraft(saved);
+    assert.equal(edited.wave.heightMaxM,'1.7');assert.equal(edited.windSpeedCategory,'0-15');
+    assert.equal(saved.waveDirectionDeg,337.5);assert.equal(saved.windSpeedKmh,null);assert.equal(saved.tideDatum,null);
+    assert.equal(saved.energyProvider,null);assert.equal(saved.waveEnergyMaxKJ,100);
+    edited.wave.heightMaxM='1';assert.throws(()=>parseObservation(edited),/máximo/);
+    edited.wave.heightM='';assert.throws(()=>parseObservation(edited),/mínimo/);
+    edited.wave.heightM='1';edited.wave.heightMaxM='';edited.wave.periodMaxS='0';assert.throws(()=>parseObservation(edited),/mayor/);
+  } finally {native.close();}
+});
+
+test('editing legacy records preserves hidden metadata and exact values',()=>{
+  const old={...record('legacy'),waveDirectionDeg:301,windSpeedKmh:7,windGustKmh:11,energyProvider:'Original',tideDatum:'Original datum'};
+  const d=observationDraft(old);d.notes='Nueva nota';const parsed=parseObservation(d);
+  assert.equal(parsed.waveDirectionDeg,301);assert.equal(parsed.windSpeedKmh,7);
+  assert.equal(parsed.windGustKmh,11);assert.equal(parsed.energyProvider,'Original');assert.equal(parsed.tideDatum,'Original datum');
 });

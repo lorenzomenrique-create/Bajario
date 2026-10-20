@@ -8,7 +8,7 @@ export function utf8Size(text:string) {
 export interface Setting {key:'theme';value:'light'|'dark'|'system'}
 export interface BackupData {spots:Spot[];observations:Observation[];swells:SwellComponent[];profiles:BreakProfile[];settings:Setting[]}
 export interface Backup extends BackupData {
-  format:'bajario';formatVersion:1;schemaVersion:1;exportedAtUTC:string;
+  format:'bajario';formatVersion:2;schemaVersion:2;exportedAtUTC:string;
   photos:{included:false;omittedCount:number};
 }
 type Row=Record<string,unknown>;
@@ -30,8 +30,10 @@ const quality=oneOf(['perfecta','buena','moderada','mala','no_funciona']);
 const tide=oneOf(['desconocida','subiendo','bajando','pleamar','bajamar']);
 const provider=nullable(string(2000));
 export const spotShape={id,name:nonempty(120),latitude:number(-90,90),longitude:number(-180,180),sampleLatitude:nullable(number(-90,90)),sampleLongitude:nullable(number(-180,180)),description:string(100000),photoUri:oneOf([null]),isPrivate:oneOf([1]),isFavorite:oneOf([0,1]),createdAt:utc,updatedAt:utc};
-export const observationShape={id,spotId:id,observedAtUTC:utc,quality,waveHeightM:magnitude,waveDirectionDeg:angle,wavePeriodS:positive,waveEnergyKJ:magnitude,energyProvider:provider,windSpeedKmh:magnitude,windDirectionDeg:angle,windGustKmh:magnitude,tidePhase:tide,tideHeightM:nullable(number()),tideDatum:provider,sourceType:oneOf(['manual','modelo','instrumento']),sourceProvider:provider,notes:string(100000),photoUri:oneOf([null]),createdAt:utc,updatedAt:utc};
-export const swellShape={id,observationId:id,componentOrder:oneOf([1,2,3]),heightM:magnitude,directionDeg:angle,periodS:positive,energyKJ:magnitude,energyProvider:provider};
+const observationRangeShape={waveHeightMaxM:magnitude,wavePeriodMaxS:positive,waveEnergyMaxKJ:magnitude,windSpeedCategory:nullable(oneOf(['calma','0-15','15-25','25-35','35-50','50+']))};
+const swellRangeShape={heightMaxM:magnitude,periodMaxS:positive,energyMaxKJ:magnitude};
+export const observationShape={...observationRangeShape,id,spotId:id,observedAtUTC:utc,quality,waveHeightM:magnitude,waveDirectionDeg:angle,wavePeriodS:positive,waveEnergyKJ:magnitude,energyProvider:provider,windSpeedKmh:magnitude,windDirectionDeg:angle,windGustKmh:magnitude,tidePhase:tide,tideHeightM:nullable(number()),tideDatum:provider,sourceType:oneOf(['manual','modelo','instrumento']),sourceProvider:provider,notes:string(100000),photoUri:oneOf([null]),createdAt:utc,updatedAt:utc};
+export const swellShape={...swellRangeShape,id,observationId:id,componentOrder:oneOf([1,2,3]),heightM:magnitude,directionDeg:angle,periodS:positive,energyKJ:magnitude,energyProvider:provider};
 export const profileShape={id,spotId:id,title:nonempty(2000),expectedQuality:quality,directionFrom:angle,directionTo:angle,minHeightM:magnitude,maxHeightM:magnitude,maxWindKmh:magnitude,tidePhase:tide,notes:string(100000)};
 function object(v:unknown):v is Row {return v!==null && typeof v==='object' && !Array.isArray(v);}
 function checkRow(v:unknown,shape:Record<string,Check>,label:string):asserts v is Row {
@@ -51,13 +53,16 @@ function array<T>(value:unknown,shape:Record<string,Check>,label:string):T[] {
 }
 export function validateBackup(value:unknown):Backup {
   if(!object(value) || value.format!=='bajario')throw new Error('No es una copia JSON de Bajario. GeoJSON no sirve para restaurar el diario.');
-  if(value.formatVersion!==1 || value.schemaVersion!==1)throw new Error('Versión de copia incompatible. No se ha modificado ningún dato.');
+  const legacy=value.formatVersion===1 && value.schemaVersion===1;
+  if(!legacy && (value.formatVersion!==2 || value.schemaVersion!==2))throw new Error('Versión de copia incompatible. No se ha modificado ningún dato.');
   const keys=['format','formatVersion','schemaVersion','exportedAtUTC','photos','spots','observations','swells','profiles','settings'];
   if(Object.keys(value).length!==keys.length || Object.keys(value).some(k=>!keys.includes(k)) || !utc(value.exportedAtUTC))throw new Error('Cabecera de copia no válida.');
   checkRow(value.photos,{included:oneOf([false]),omittedCount:v=>number(0,MAX_BACKUP_ROWS)(v) && Number.isInteger(v)},'Fotografías');
   const spots=array<Spot>(value.spots,spotShape,'Olas');
-  const observations=array<Observation>(value.observations,observationShape,'Jornadas');
-  const swells=array<SwellComponent>(value.swells,swellShape,'Swells');
+  const observationInput=legacy?upgradeLegacy(value.observations,observationRangeShape):value.observations;
+  const swellInput=legacy?upgradeLegacy(value.swells,swellRangeShape):value.swells;
+  const observations=array<Observation>(observationInput,observationShape,'Jornadas');
+  const swells=array<SwellComponent>(swellInput,swellShape,'Swells');
   const profiles=array<BreakProfile>(value.profiles,profileShape,'Perfiles');
   const settings=array<Setting>(value.settings,{key:oneOf(['theme']),value:oneOf(['light','dark','system'])},'Preferencias');
   if(spots.length+observations.length+swells.length+profiles.length+settings.length>MAX_BACKUP_ROWS)throw new Error('La copia supera el límite de 100.000 registros.');
@@ -65,10 +70,12 @@ export function validateBackup(value:unknown):Backup {
   for(const s of spots)if((s.sampleLatitude===null)!==(s.sampleLongitude===null))throw new Error('Punto marino incompleto.');
   for(const o of observations) {
     if(!spotIds.has(o.spotId))throw new Error('Jornada sin su ola en la copia.');
-    if(o.tideHeightM!==null && !o.tideDatum?.trim())throw new Error('Altura de marea sin datum.');
+    checkRange(o.waveHeightM,o.waveHeightMaxM);checkRange(o.wavePeriodS,o.wavePeriodMaxS);checkRange(o.waveEnergyKJ,o.waveEnergyMaxKJ);
+    if(o.windSpeedCategory && o.windSpeedKmh!==null)throw new Error('Viento: no combines categoría y velocidad exacta.');
   }
   for(const s of swells) {
     if(!observationIds.has(s.observationId))throw new Error('Swell sin su jornada en la copia.');
+    checkRange(s.heightM,s.heightMaxM);checkRange(s.periodS,s.periodMaxS);checkRange(s.energyKJ,s.energyMaxKJ);
     const key=`${s.observationId}:${s.componentOrder}`;
     if(orders.has(key))throw new Error('Orden de swell duplicado en una jornada.');orders.add(key);
   }
@@ -78,7 +85,7 @@ export function validateBackup(value:unknown):Backup {
   }
   if((value.photos.omittedCount as number)>spots.length+observations.length)throw new Error('Recuento de fotos no válido.');
   // Return only validated fields; never derive SQL columns from imported keys.
-  return {format:'bajario',formatVersion:1,schemaVersion:1,exportedAtUTC:value.exportedAtUTC as string,photos:{included:false,omittedCount:value.photos.omittedCount as number},spots,observations,swells,profiles,settings};
+  return {format:'bajario',formatVersion:2,schemaVersion:2,exportedAtUTC:value.exportedAtUTC as string,photos:{included:false,omittedCount:value.photos.omittedCount as number},spots,observations,swells,profiles,settings};
 }
 export function parseBackup(text:string):Backup {
   if(text.length>MAX_BACKUP_BYTES || utf8Size(text)>MAX_BACKUP_BYTES)throw new Error('La copia supera el límite de 20 MB.');
@@ -86,13 +93,25 @@ export function parseBackup(text:string):Backup {
   return validateBackup(value);
 }
 export function createBackup(data:BackupData,exportedAtUTC=new Date().toISOString()):Backup {
-  return validateBackup({format:'bajario',formatVersion:1,schemaVersion:1,exportedAtUTC,
+  return validateBackup({format:'bajario',formatVersion:2,schemaVersion:2,exportedAtUTC,
     photos:{included:false,omittedCount:data.spots.filter(s=>s.photoUri!==null).length+data.observations.filter(o=>o.photoUri!==null).length},
-    ...data,spots:data.spots.map(s=>({...s,photoUri:null})),observations:data.observations.map(o=>({...o,photoUri:null}))});
+    ...data,spots:data.spots.map(s=>({...s,photoUri:null})),observations:data.observations.map(o=>({waveHeightMaxM:null,wavePeriodMaxS:null,waveEnergyMaxKJ:null,windSpeedCategory:null,...o,photoUri:null})),swells:data.swells.map(s=>({heightMaxM:null,periodMaxS:null,energyMaxKJ:null,...s}))});
 }
 export function toGeoJSON(backup:Backup) {
   return {type:'FeatureCollection' as const,features:backup.spots.map(s=>({type:'Feature' as const,id:s.id,
     geometry:{type:'Point' as const,coordinates:[s.longitude,s.latitude]},
     properties:{name:s.name,description:s.description,isPrivate:true,isFavorite:s.isFavorite===1,sampleLatitude:s.sampleLatitude,sampleLongitude:s.sampleLongitude,createdAt:s.createdAt,updatedAt:s.updatedAt},
   }))};
+}
+
+function checkRange(min:number|null,max:number|null|undefined) {
+  if(max!=null && (min===null || max<min))throw new Error('Rango incompleto o invertido en la copia.');
+}
+function upgradeLegacy(value:unknown,shape:Record<string,Check>):unknown {
+  if(!Array.isArray(value))return value;
+  return value.map(row=>{
+    if(!object(row))return row;
+    if(Object.keys(shape).some(k=>Object.hasOwn(row,k)))throw new Error('Campos de rango incompatibles con una copia antigua.');
+    return {...Object.fromEntries(Object.keys(shape).map(k=>[k,null])),...row};
+  });
 }

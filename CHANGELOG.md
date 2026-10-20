@@ -1,5 +1,13 @@
 # Cambios
 
+## Formulario de condiciones — 2026-10-20
+
+- Calidad con color, rangos de altura/periodo/energía, selector de 16 rumbos y categorías de viento.
+- Swells adicionales plegados al final; retirados del formulario proveedor de energía, rachas y datum.
+- Migración SQLite v2 preserva registros previos; copias v2 con lectura de v1 y validación de rangos.
+- Historial y detalle muestran los rangos y categorías sin inventar valores medios.
+
+
 ## Integración local — 2026-10-20
 
 - Incorporados siete commits de David7ce hasta 53484a1, con referencia de respaldo local de la versión anterior.

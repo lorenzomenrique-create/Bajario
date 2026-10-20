@@ -20,7 +20,7 @@ export async function queryHistory(db:ObservationReader,spotId:string,filter:His
   add('o.waveHeightM>=?',filter.minHeight);add('o.wavePeriodS>=?',filter.minPeriod);
   return db.getAllAsync<ObservationSummary>(`SELECT o.*,s.name AS spotName FROM observations o JOIN spots s ON s.id=o.spotId WHERE ${clauses.join(' AND ')} ORDER BY o.observedAtUTC DESC,o.id DESC LIMIT ? OFFSET ?`,...params,limit,offset);
 }
-const columns=['id','spotId','observedAtUTC','quality','waveHeightM','waveDirectionDeg','wavePeriodS','waveEnergyKJ','energyProvider','windSpeedKmh','windDirectionDeg','windGustKmh','tidePhase','tideHeightM','tideDatum','sourceType','sourceProvider','notes','photoUri','createdAt','updatedAt'] as const;
+const columns=['waveHeightMaxM','wavePeriodMaxS','waveEnergyMaxKJ','windSpeedCategory','id','spotId','observedAtUTC','quality','waveHeightM','waveDirectionDeg','wavePeriodS','waveEnergyKJ','energyProvider','windSpeedKmh','windDirectionDeg','windGustKmh','tidePhase','tideHeightM','tideDatum','sourceType','sourceProvider','notes','photoUri','createdAt','updatedAt'] as const;
 export async function listObservations(db:ObservationReader,spotId?:string,limit=100,offset=0) {
   return db.getAllAsync<ObservationSummary>(`SELECT o.*,s.name AS spotName FROM observations o JOIN spots s ON s.id=o.spotId
     ${spotId?'WHERE o.spotId=?':''} ORDER BY o.observedAtUTC DESC,o.id DESC LIMIT ? OFFSET ?`,...(spotId?[spotId]:[]),limit,offset);
@@ -35,13 +35,13 @@ export async function saveObservation(db:ObservationDatabase,o:Observation,swell
   await db.withExclusiveTransactionAsync(async tx=>{
     if(editing) {
       const fields=columns.filter(k=>!['id','spotId','createdAt'].includes(k));
-      const result=await tx.runAsync(`UPDATE observations SET ${fields.map(k=>`${k}=?`).join(',')} WHERE id=? AND spotId=?`,...fields.map(k=>o[k]),o.id,o.spotId);
+      const result=await tx.runAsync(`UPDATE observations SET ${fields.map(k=>`${k}=?`).join(',')} WHERE id=? AND spotId=?`,...fields.map(k=>o[k]??null),o.id,o.spotId);
       if(result.changes!==1)throw new Error('El registro ya no existe. Vuelve al historial.');
-    } else await tx.runAsync(`INSERT INTO observations (${columns.join(',')}) VALUES (${columns.map(()=>'?').join(',')})`,...columns.map(k=>o[k]));
+    } else await tx.runAsync(`INSERT INTO observations (${columns.join(',')}) VALUES (${columns.map(()=>'?').join(',')})`,...columns.map(k=>o[k]??null));
     await tx.runAsync('DELETE FROM swell_components WHERE observationId=?',o.id);
     for(const s of swells) {
       if(s.observationId!==o.id)throw new Error('El swell no pertenece al registro.');
-      await tx.runAsync('INSERT INTO swell_components (id,observationId,componentOrder,heightM,directionDeg,periodS,energyKJ,energyProvider) VALUES (?,?,?,?,?,?,?,?)',s.id,o.id,s.componentOrder,s.heightM,s.directionDeg,s.periodS,s.energyKJ,s.energyProvider);
+      await tx.runAsync('INSERT INTO swell_components (id,observationId,componentOrder,heightM,directionDeg,periodS,energyKJ,energyProvider,heightMaxM,periodMaxS,energyMaxKJ) VALUES (?,?,?,?,?,?,?,?,?,?,?)',s.id,o.id,s.componentOrder,s.heightM,s.directionDeg,s.periodS,s.energyKJ,s.energyProvider,s.heightMaxM??null,s.periodMaxS??null,s.energyMaxKJ??null);
     }
   });
 }

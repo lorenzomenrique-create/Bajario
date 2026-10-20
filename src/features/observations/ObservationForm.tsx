@@ -10,8 +10,9 @@ import { saveObservation, type ObservationRecord } from '../../data/observations
 import { canaryCandidates, canaryFields } from '../../utils/dates';
 import { persistPhoto, removePhoto } from '../../services/photos';
 import { PhotoImage } from '../../components/PhotoImage';
-import { Choice, Section, WaveFields } from './components';
-import { emptySwell, observationDraft, parseObservation, parseSwell, qualities, sources, swellDraft, tides, type ObservationDraft } from './model';
+import { Choice, DirectionChoice, Section, WaveFields } from './components';
+import { emptySwell, observationDraft, parseObservation, parseSwell, qualities, sources, swellDraft, tides, windCategories, type ObservationDraft } from './model';
+import { palette } from '../../design/tokens';
 import type { SwellComponent } from '../../types/domain';
 
 export function ObservationForm({spotId,spotName,record}:{spotId:string;spotName:string;record?:ObservationRecord}) {
@@ -64,23 +65,17 @@ export function ObservationForm({spotId,spotName,record}:{spotId:string;spotName
     <AppInput label="Fecha * (AAAA-MM-DD)" value={date} onChangeText={v=>{setDate(v);setOccurrence('');}} maxLength={10} placeholder="AAAA-MM-DD"/>
     <AppInput label="Hora * (HH:MM)" value={time} onChangeText={v=>{setTime(v);setOccurrence('');}} maxLength={5} help="Hora de Canarias · Atlantic/Canary"/>
     {ambiguous && <Choice label="Cambio de horario: esta hora se repite" value={occurrence} options={[{value:'first',label:'Primera (horario de verano)'},{value:'second',label:'Segunda (horario de invierno)'}]} onChange={setOccurrence}/>}
-    <Choice label="Calidad observada *" value={draft.quality} options={qualities} onChange={v=>field('quality',v)}/>
+    <Choice label="Calidad observada *" value={draft.quality} options={qualities.map(q=>({...q,color:palette.quality[q.value]}))} onChange={v=>field('quality',v)}/>
     <AppText title>Oleaje principal</AppText><AppText muted>No confundas el oleaje en mar abierto con la altura de la ola al romper. Aclara en las notas qué has observado.</AppText>
     <WaveFields value={draft.wave} onChange={v=>field('wave',v)}/>
-    <Section title="Componentes de swell adicionales" initiallyOpen={swells.length>0}>
-      <AppText muted>Hasta tres componentes adicionales, independientes del oleaje principal.</AppText>
-      {swells.map((s,i)=><View key={s.id} style={{gap:16}}><AppText title>Swell {i+1}</AppText><WaveFields value={s} onChange={v=>setSwells(items=>items.map(item=>item.id===s.id?v:item))}/><AppButton secondary label={`Quitar swell ${i+1}`} onPress={()=>Alert.alert('¿Quitar este swell?','Se quitará de este formulario.',[{text:'Cancelar',style:'cancel'},{text:'Quitar',style:'destructive',onPress:()=>setSwells(items=>items.filter(item=>item.id!==s.id))}])}/></View>)}
-      <AppButton secondary label="Añadir componente de swell" disabled={swells.length>=3} onPress={()=>setSwells(items=>[...items,emptySwell(randomUUID())])}/>
-    </Section>
-    <Section title="Viento" initiallyOpen={!!(draft.windSpeedKmh || draft.windDirectionDeg || draft.windGustKmh)}>
-      <AppInput label="Velocidad (km/h)" value={draft.windSpeedKmh} onChangeText={v=>field('windSpeedKmh',v)} keyboardType="numbers-and-punctuation"/>
-      <AppInput label="Dirección de procedencia (°)" value={draft.windDirectionDeg} onChangeText={v=>field('windDirectionDeg',v)} keyboardType="numbers-and-punctuation"/>
-      <AppInput label="Rachas (km/h)" value={draft.windGustKmh} onChangeText={v=>field('windGustKmh',v)} keyboardType="numbers-and-punctuation"/>
+    <Section title="Viento" initiallyOpen={!!(draft.windSpeedKmh || draft.windSpeedCategory || draft.windDirectionDeg)}>
+      <Choice label="Velocidad del viento" value={draft.windSpeedCategory || (draft.windSpeedKmh?'exacta':'')} options={[{value:'',label:'Sin dato'},...windCategories,...(draft.windSpeedKmh?[{value:'exacta',label:`${draft.windSpeedKmh} km/h (guardado)`}]:[])]} onChange={v=>{if(v!=='exacta')setDraft(d=>({...d,windSpeedCategory:v as ObservationDraft['windSpeedCategory'],windSpeedKmh:''}));}}/>
+      <AppText muted>Calma = 0. Los intervalos incluyen su límite superior: más de 0 hasta 15, más de 15 hasta 25, etc.</AppText>
+      <DirectionChoice value={draft.windDirectionDeg} onChange={v=>field('windDirectionDeg',v)}/>
     </Section>
     <Section title="Marea" initiallyOpen={draft.tidePhase!=='desconocida' || !!draft.tideHeightM}>
       <Choice label="Fase de marea" value={draft.tidePhase} options={tides} onChange={v=>field('tidePhase',v)}/>
-      <AppInput label="Altura de marea (m)" value={draft.tideHeightM} onChangeText={v=>field('tideHeightM',v)} keyboardType="numbers-and-punctuation" help="Puede ser negativa respecto al datum."/>
-      <AppInput label="Referencia vertical (datum)" value={draft.tideDatum} onChangeText={v=>field('tideDatum',v)} maxLength={200} help="Obligatoria si indicas altura de marea."/>
+      <AppInput label="Altura de marea (m)" value={draft.tideHeightM} onChangeText={v=>field('tideHeightM',v)} keyboardType="numbers-and-punctuation" help="Opcional. Puedes introducir un valor negativo."/>
     </Section>
     <Section title="Procedencia de los datos" initiallyOpen={draft.sourceType!=='manual'}><Choice label="Origen" value={draft.sourceType} options={sources} onChange={v=>field('sourceType',v)}/>
       <AppInput label="Proveedor o instrumento" value={draft.sourceProvider} onChangeText={v=>field('sourceProvider',v)} maxLength={200}/>
@@ -92,7 +87,13 @@ export function ObservationForm({spotId,spotName,record}:{spotId:string;spotName
       <AppButton secondary label={photo?'Cambiar foto':'Adjuntar foto'} onPress={()=>{void pickPhoto();}}/>
       {photo && <AppButton secondary label="Quitar foto" onPress={()=>Alert.alert('¿Quitar la foto del registro?','La imagen original de tu galería se conserva.',[{text:'Cancelar',style:'cancel'},{text:'Quitar',style:'destructive',onPress:()=>{setPhoto(null);setNewPhoto(false);}}])}/>}
       <AppText muted>Una foto opcional. Se copia al almacenamiento privado al guardar.</AppText>
-    </Section></View>
+    </Section>
+    <Section title="Componentes de swell adicionales" initiallyOpen={false}>
+      <AppText muted>Hasta tres componentes adicionales, independientes del oleaje principal.</AppText>
+      {swells.map((s,i)=><View key={s.id} style={{gap:16}}><AppText title>Swell {i+1}</AppText><WaveFields value={s} onChange={v=>setSwells(items=>items.map(item=>item.id===s.id?v:item))}/><AppButton secondary label={`Quitar swell ${i+1}`} onPress={()=>Alert.alert('¿Quitar este swell?','Se quitará de este formulario.',[{text:'Cancelar',style:'cancel'},{text:'Quitar',style:'destructive',onPress:()=>setSwells(items=>items.filter(item=>item.id!==s.id))}])}/></View>)}
+      <AppButton secondary label="Añadir componente de swell" disabled={swells.length>=3} onPress={()=>setSwells(items=>[...items,emptySwell(randomUUID())])}/>
+    </Section>
+    </View>
     {error && <ErrorState message={error}/>}<AppButton label="Guardar registro" loading={saving} disabled={picking} onPress={()=>{void save();}}/>
     <AppButton secondary label="Cancelar" disabled={saving || picking} onPress={()=>router.back()}/>
   </Screen></KeyboardAvoidingView>;

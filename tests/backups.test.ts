@@ -110,12 +110,12 @@ test('corrupt and incompatible backups are rejected before any SQLite write',asy
   try {
     await migrate(db);await importAll(db,valid);const before=await readBackupData(db);const review=await previewImport(db,valid);
     const edits:((b:Record<string,unknown>)=>void)[]=[
-      b=>{b.formatVersion=2;},b=>{b.schemaVersion=999;},b=>{b.spots=null;},b=>{b.exportedAtUTC='2026-02-30T00:00:00.000Z';},
+      b=>{b.formatVersion=999;},b=>{b.schemaVersion=999;},b=>{b.spots=null;},b=>{b.exportedAtUTC='2026-02-30T00:00:00.000Z';},
       b=>{(b.spots as Backup['spots'])[0].latitude=91;},b=>{(b.spots as Backup['spots'])[0].sampleLongitude=null;},
       b=>{(b.spots as Backup['spots'])[0].photoUri='file:///private/external.jpg';},
       b=>{(b.observations as Backup['observations'])[0].spotId=randomUUID();},
       b=>{(b.observations as Backup['observations'])[0].wavePeriodS=0;},
-      b=>{(b.observations as Backup['observations'])[0].tideDatum=null;},
+      b=>{(b.observations as Backup['observations'])[0].waveHeightMaxM=-1;},
       b=>{(b.observations as Backup['observations'])[0].id='not-a-uuid';},
       b=>{(b.swells as Backup['swells']).push({...valid.swells[0],id:randomUUID()});},
       b=>{(b.profiles as Backup['profiles'])[0].maxHeightM=-1;},
@@ -160,5 +160,28 @@ test('restoring appearance from an untouched installation restores its light def
     await db.runAsync('INSERT INTO settings(key,value) VALUES (?,?)','theme','dark');
     await importAll(db,empty,'keep',false);assert.equal((await readBackupData(db)).settings[0].value,'dark');
     await importAll(db,empty,'keep',true);assert.equal((await readBackupData(db)).settings[0].value,'light');
+  } finally {native.close();}
+});
+
+test('range backup round-trip and legacy version one import preserve values',async()=>{
+  const original=fixture();const o=original.observations[0];
+  o.waveHeightM=1.5;o.waveHeightMaxM=1.7;o.wavePeriodS=12;o.wavePeriodMaxS=14;
+  o.waveEnergyKJ=100;o.waveEnergyMaxKJ=200;o.windSpeedKmh=null;o.windSpeedCategory='15-25';
+  o.tideDatum=null;
+  original.swells[0].heightM=0.5;original.swells[0].heightMaxM=0.8;
+  const native=new DatabaseSync(':memory:');const db=adapter(native);
+  try {
+    await migrate(db);await importAll(db,parseBackup(JSON.stringify(original)));
+    const exported=await exportBackup(db);
+    assert.deepEqual(exported.observations,original.observations);
+    assert.deepEqual(exported.swells,original.swells);
+    const legacy=JSON.parse(JSON.stringify(fixture()));legacy.formatVersion=1;legacy.schemaVersion=1;
+    for(const row of legacy.observations)for(const k of ['waveHeightMaxM','wavePeriodMaxS','waveEnergyMaxKJ','windSpeedCategory'])delete row[k];
+    for(const row of legacy.swells)for(const k of ['heightMaxM','periodMaxS','energyMaxKJ'])delete row[k];
+    const upgraded=parseBackup(JSON.stringify(legacy));
+    assert.equal(upgraded.formatVersion,2);assert.equal(upgraded.observations[0].waveHeightMaxM,null);
+    assert.equal(upgraded.observations[0].waveHeightM,legacy.observations[0].waveHeightM);
+    const bad=structuredClone(original);bad.observations[0].waveHeightM=null;
+    assert.throws(()=>parseBackup(JSON.stringify(bad)),/Rango/);
   } finally {native.close();}
 });

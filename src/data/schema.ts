@@ -1,4 +1,4 @@
-export const schemaVersion = 1;
+export const schemaVersion = 2;
 export const migration1 = `
 CREATE TABLE settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
 CREATE TABLE spots (
@@ -50,4 +50,30 @@ export async function migrate(db: MigrationDatabase) {
   const version = (await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version'))?.user_version ?? 0;
   if (version > schemaVersion) throw new Error('Esta base de datos necesita una versión más reciente de Bajario.');
   if (version < 1) await db.withTransactionAsync(() => db.execAsync(migration1));
+  if (version < 2) {
+    // SQLite requires a table rebuild to remove the legacy mandatory datum check.
+    // Foreign keys are disabled only for this atomic migration, then restored.
+    await db.execAsync('PRAGMA foreign_keys = OFF;');
+    try {
+      await db.withTransactionAsync(async () => {
+        const original = migration1.slice(migration1.indexOf('CREATE TABLE observations'), migration1.indexOf('CREATE INDEX observation_spot_date'));
+        const replacement = original.replace('CREATE TABLE observations', 'CREATE TABLE observations_v2')
+          .replace(",\n CHECK(tideHeightM IS NULL OR length(trim(tideDatum)) > 0 AND tideDatum IS NOT NULL)", '');
+        await db.execAsync(`${replacement}
+          INSERT INTO observations_v2 SELECT * FROM observations;
+          DROP TABLE observations;
+          ALTER TABLE observations_v2 RENAME TO observations;
+          CREATE INDEX observation_spot_date ON observations(spotId, observedAtUTC DESC);
+          ALTER TABLE observations ADD COLUMN waveHeightMaxM REAL CHECK(waveHeightMaxM IS NULL OR (waveHeightM IS NOT NULL AND waveHeightMaxM >= waveHeightM));
+          ALTER TABLE observations ADD COLUMN wavePeriodMaxS REAL CHECK(wavePeriodMaxS IS NULL OR (wavePeriodS IS NOT NULL AND wavePeriodMaxS >= wavePeriodS));
+          ALTER TABLE observations ADD COLUMN waveEnergyMaxKJ REAL CHECK(waveEnergyMaxKJ IS NULL OR (waveEnergyKJ IS NOT NULL AND waveEnergyMaxKJ >= waveEnergyKJ));
+          ALTER TABLE observations ADD COLUMN windSpeedCategory TEXT CHECK(windSpeedCategory IS NULL OR (windSpeedCategory IN ('calma','0-15','15-25','25-35','35-50','50+') AND windSpeedKmh IS NULL));
+          ALTER TABLE swell_components ADD COLUMN heightMaxM REAL CHECK(heightMaxM IS NULL OR (heightM IS NOT NULL AND heightMaxM >= heightM));
+          ALTER TABLE swell_components ADD COLUMN periodMaxS REAL CHECK(periodMaxS IS NULL OR (periodS IS NOT NULL AND periodMaxS >= periodS));
+          ALTER TABLE swell_components ADD COLUMN energyMaxKJ REAL CHECK(energyMaxKJ IS NULL OR (energyKJ IS NOT NULL AND energyMaxKJ >= energyKJ));
+          PRAGMA user_version = 2;`);
+        if (await db.getFirstAsync('PRAGMA foreign_key_check')) throw new Error('La migración no supera la comprobación de integridad.');
+      });
+    } finally { await db.execAsync('PRAGMA foreign_keys = ON;'); }
+  }
 }

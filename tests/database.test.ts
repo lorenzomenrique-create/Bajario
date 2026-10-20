@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { migrate } from '../src/data/schema';
+import { migrate, migration1 } from '../src/data/schema';
 function adapter(db:DatabaseSync) {
   return {
     async execAsync(sql:string) {db.exec(sql);},
@@ -57,5 +57,39 @@ test('database constraints reject invalid coordinates and incomplete marine poin
     assert.throws(()=>db.prepare('UPDATE spots SET latitude=91 WHERE id=?').run(id));
     assert.throws(()=>db.prepare('UPDATE spots SET sampleLatitude=28 WHERE id=?').run(id));
     assert.throws(()=>db.prepare('UPDATE spots SET isPrivate=0 WHERE id=?').run(id));
+  } finally {db.close();}
+});
+
+test('schema two migrates existing observations and swells without data loss and restores foreign keys',async()=>{
+  const db=new DatabaseSync(':memory:');
+  try {
+    db.exec('PRAGMA foreign_keys=ON;');db.exec(migration1);const spot=addSpot(db);
+    db.prepare('INSERT INTO observations(id,spotId,observedAtUTC,quality,waveHeightM,tideHeightM,tideDatum,windSpeedKmh,createdAt,updatedAt) VALUES (?,?,?,?,?,?,?,?,?,?)').run('old',spot,now,'buena',1.5,0.4,'local',8,now,now);
+    db.exec("INSERT INTO swell_components(id,observationId,componentOrder,heightM) VALUES ('s','old',1,0.5)");
+    await migrate(adapter(db));await migrate(adapter(db));
+    assert.equal(db.prepare('PRAGMA user_version').get()?.user_version,2);
+    assert.equal(db.prepare('PRAGMA foreign_keys').get()?.foreign_keys,1);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM swell_components').get()?.n,1);
+    const row=db.prepare("SELECT * FROM observations WHERE id='old'").get();
+    assert.equal(row?.waveHeightM,1.5);assert.equal(row?.waveHeightMaxM,null);assert.equal(row?.windSpeedKmh,8);
+    db.exec("UPDATE observations SET tideDatum=NULL, waveHeightMaxM=1.7 WHERE id='old'");
+    assert.throws(()=>db.exec("UPDATE observations SET waveHeightMaxM=1 WHERE id='old'"));
+    db.exec("DELETE FROM observations WHERE id='old'");assert.equal(db.prepare('SELECT COUNT(*) AS n FROM swell_components').get()?.n,0);
+  } finally {db.close();}
+});
+
+test('failed schema migration rolls back and leaves foreign keys active',async()=>{
+  const db=new DatabaseSync(':memory:');
+  try {
+    db.exec('PRAGMA foreign_keys=ON;');db.exec(migration1);addSpot(db);
+    const base=adapter(db);const failing={...base,async execAsync(sql:string){
+      await base.execAsync(sql);
+      if(sql.includes('PRAGMA user_version = 2'))throw new Error('fallo inducido');
+    }};
+    await assert.rejects(()=>migrate(failing),/inducido/);
+    assert.equal(db.prepare('PRAGMA user_version').get()?.user_version,1);
+    assert.equal(db.prepare('PRAGMA foreign_keys').get()?.foreign_keys,1);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM spots').get()?.n,1);
+    await migrate(base);assert.equal(db.prepare('PRAGMA user_version').get()?.user_version,2);
   } finally {db.close();}
 });

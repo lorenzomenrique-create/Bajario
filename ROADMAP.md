@@ -16,7 +16,7 @@ Revisión adicional de fase 2: pruebas del repositorio real y de filtros aprobad
 
 ## Fase 3 — Condiciones
 
-Implementada: formulario de observaciones, fecha/hora de Canarias con almacenamiento UTC, cinco calidades, hasta tres swells adicionales, viento, energía/proveedor, marea/datum, notas y una foto local por jornada. Detalle, historial por ola con filtros y carga incremental, edición/borrado independiente y últimas jornadas en Hoy. Escritura transaccional de registro y swells. Pruebas del repositorio real con SQLite de Node y validaciones aprobadas. Pendiente de aceptación manual del nuevo flujo en Android/iOS, especialmente galería, teclado, accesibilidad y persistencia de fotos.
+Implementada: formulario de observaciones, fecha/hora de Canarias con almacenamiento UTC, cinco calidades, hasta tres swells adicionales, viento por categorías, rangos de altura/periodo/energía, dirección por rumbos, marea, notas y una foto local por jornada. Proveedor de energía, rachas y datum retirados del formulario; datos previos conservados. Detalle, historial por ola con filtros y carga incremental, edición/borrado independiente y últimas jornadas en Hoy. Escritura transaccional de registro y swells. Pruebas del repositorio real con SQLite de Node y validaciones aprobadas. Pendiente de aceptación manual del nuevo flujo en Android/iOS, especialmente galería, teclado, accesibilidad y persistencia de fotos.
 
 ## Fase 4 — Ajustes y copias
 

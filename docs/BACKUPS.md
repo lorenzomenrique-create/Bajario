@@ -14,9 +14,9 @@ Los contadores de IDs de swells del resumen describen el archivo; con Conservar 
 
 ## Formato JSON 1
 
-Cabecera: `format: bajario`, `formatVersion: 1`, `schemaVersion: 1`, `exportedAtUTC` en ISO UTC y `photos: {included: false, omittedCount: N}`. Arrays: `spots`, `observations`, `swells`, `profiles`, `settings`. Se conservan IDs UUID, unidades, valores NULL, fechas, relaciones y preferencia de tema. El formato de copia y el esquema de SQLite tienen versiones separadas, aunque ambas sean 1 actualmente.
+Cabecera: `format: bajario`, `formatVersion: 2`, `schemaVersion: 2`, `exportedAtUTC` en ISO UTC y `photos: {included: false, omittedCount: N}`. Arrays: `spots`, `observations`, `swells`, `profiles`, `settings`. Se conservan IDs UUID, unidades, valores NULL, fechas, relaciones y preferencia de tema. El formato de copia y el esquema de SQLite tienen versiones separadas, ambas son 2 actualmente. Se aceptan también copias 1/1: los máximos y la categoría de viento se completan con NULL. Las versiones anteriores de Bajario no pueden importar copias 2/2.
 
-Se valida el tipo de cada campo, claves conocidas, IDs únicos, relaciones completas, coordenadas, fechas UTC reales, calidad, periodos, direcciones, marea/datum y rangos de perfiles. Se rechazan versiones desconocidas, archivos truncados y GeoJSON como entrada de restauración. Límite: 20 MiB UTF-8 y 100.000 filas estructuradas en total. Estos límites protegen la memoria del móvil; no limitan el diario almacenado.
+Se valida el tipo de cada campo, claves conocidas, IDs únicos, relaciones completas, coordenadas, fechas UTC reales, calidad, periodos, direcciones, marea, rangos de observaciones/swells, categorías de viento y rangos de perfiles. Se rechazan versiones desconocidas, archivos truncados y GeoJSON como entrada de restauración. Límite: 20 MiB UTF-8 y 100.000 filas estructuradas en total. Estos límites protegen la memoria del móvil; no limitan el diario almacenado.
 
 La copia estructurada NO contiene archivos de fotos ni sus rutas locales: `photoUri` se exporta como NULL. En otro dispositivo las fotos deben volver a adjuntarse manualmente. Al actualizar un registro ya existente, su foto local se conserva. La importación no elimina archivos fotográficos. Los textos libres se conservan tal como fueron escritos: si escribiste una ruta o ubicación en una nota, también estará en el archivo.
 

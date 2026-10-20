@@ -4,8 +4,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { AppButton, AppCard, AppText, ErrorState, LoadingState, Screen } from '../../../components/ui';
 import { useObservation } from '../../../features/observations/useObservations';
-import { QualityBadge, unit } from '../../../features/observations/components';
-import { sources } from '../../../features/observations/model';
+import { QualityBadge, unit, rangeUnit } from '../../../features/observations/components';
+import { sources, directionLabel, windLabel } from '../../../features/observations/model';
 import { deleteObservation } from '../../../data/observations';
 import { localDate } from '../../../utils/dates';
 import { PhotoImage } from '../../../components/PhotoImage';
@@ -22,10 +22,10 @@ export default function ObservationDetail() {
     }}]);
   }
   return <Screen><AppText title>{localDate(o.observedAtUTC)}</AppText><AppText muted>Hora de Canarias · Registro privado</AppText><QualityBadge quality={o.quality}/>
-    <AppCard><AppText title>Oleaje principal</AppText><AppText>Altura: {unit(o.waveHeightM,'m')}</AppText><AppText>Periodo: {unit(o.wavePeriodS,'s')}</AppText><AppText>Procedencia: {unit(o.waveDirectionDeg,'°')}</AppText><AppText>Energía: {unit(o.waveEnergyKJ,'kJ')}</AppText><AppText muted>Proveedor de energía: {o.energyProvider??'Sin dato'}</AppText></AppCard>
-    {record.swells.map(s=><AppCard key={s.id}><AppText title>Swell adicional {s.componentOrder}</AppText><AppText>Altura: {unit(s.heightM,'m')} · Periodo: {unit(s.periodS,'s')}</AppText><AppText>Procedencia: {unit(s.directionDeg,'°')} · Energía: {unit(s.energyKJ,'kJ')}</AppText><AppText muted>Proveedor: {s.energyProvider??'Sin dato'}</AppText></AppCard>)}
-    <AppCard><AppText title>Viento</AppText><AppText>Velocidad: {unit(o.windSpeedKmh,'km/h')}</AppText><AppText>Procedencia: {unit(o.windDirectionDeg,'°')} · Rachas: {unit(o.windGustKmh,'km/h')}</AppText></AppCard>
-    <AppCard><AppText title>Marea</AppText><AppText>{o.tidePhase==='desconocida'?'Sin dato':o.tidePhase}</AppText><AppText>Altura: {unit(o.tideHeightM,'m')} · Datum: {o.tideDatum??'Sin dato'}</AppText></AppCard>
+    <AppCard><AppText title>Oleaje principal</AppText><AppText>Altura: {rangeUnit(o.waveHeightM,o.waveHeightMaxM,'m')}</AppText><AppText>Periodo: {rangeUnit(o.wavePeriodS,o.wavePeriodMaxS,'s')}</AppText><AppText>Procedencia: {directionLabel(o.waveDirectionDeg)}</AppText><AppText>Energía: {rangeUnit(o.waveEnergyKJ,o.waveEnergyMaxKJ,'kJ')}</AppText></AppCard>
+    {record.swells.map(s=><AppCard key={s.id}><AppText title>Swell adicional {s.componentOrder}</AppText><AppText>Altura: {rangeUnit(s.heightM,s.heightMaxM,'m')} · Periodo: {rangeUnit(s.periodS,s.periodMaxS,'s')}</AppText><AppText>Procedencia: {directionLabel(s.directionDeg)} · Energía: {rangeUnit(s.energyKJ,s.energyMaxKJ,'kJ')}</AppText></AppCard>)}
+    <AppCard><AppText title>Viento</AppText><AppText>Velocidad: {windLabel(o.windSpeedKmh,o.windSpeedCategory)}</AppText><AppText>Procedencia: {directionLabel(o.windDirectionDeg)}</AppText></AppCard>
+    <AppCard><AppText title>Marea</AppText><AppText>{o.tidePhase==='desconocida'?'Sin dato':o.tidePhase}</AppText><AppText>Altura: {unit(o.tideHeightM,'m')}</AppText></AppCard>
     <AppCard><AppText title>Notas y procedencia</AppText><AppText>{o.notes || 'Sin notas'}</AppText><AppText muted>{sources.find(s=>s.value===o.sourceType)?.label} · {o.sourceProvider??'Sin proveedor indicado'}</AppText></AppCard>
     {o.photoUri && (failedPhoto===o.photoUri?<ErrorState message="No se puede abrir la foto local. El resto del registro está disponible."/>:<PhotoImage uri={o.photoUri} label="Foto de la jornada" onError={()=>setFailedPhoto(o.photoUri)} style={{width:'100%',height:280,borderRadius:16}} resizeMode="contain"/>)}
     <AppButton label="Editar registro" disabled={deleting} onPress={()=>router.push(`/registros/${id}/editar`)}/>
