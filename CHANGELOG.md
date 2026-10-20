@@ -1,5 +1,10 @@
 # Cambios
 
+## Guardado tras actualización — 2026-10-20
+
+- Comprobación de esquema antes de guardar condiciones para recuperar actualizaciones de desarrollo pendientes sin descartar el formulario.
+- Aviso nativo de errores de guardado y cierre del teclado; prueba de regresión con SQLite v1.
+
 ## Formulario de condiciones — 2026-10-20
 
 - Calidad con color, rangos de altura/periodo/energía, selector de 16 rumbos y categorías de viento.

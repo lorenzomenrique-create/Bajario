@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { migrate } from '../src/data/schema';
+import { migrate, migration1, ensureCurrentSchema } from '../src/data/schema';
 import { deleteObservation, getObservation, listObservations, queryHistory, saveObservation, type ObservationDatabase, type ObservationWriter } from '../src/data/observations';
 import { canaryCandidates, canaryFields } from '../src/utils/dates';
 import { observationDraft, parseObservation, parseSwell, emptySwell } from '../src/features/observations/model';
@@ -121,4 +121,20 @@ test('editing legacy records preserves hidden metadata and exact values',()=>{
   const d=observationDraft(old);d.notes='Nueva nota';const parsed=parseObservation(d);
   assert.equal(parsed.waveDirectionDeg,301);assert.equal(parsed.windSpeedKmh,7);
   assert.equal(parsed.windGustKmh,11);assert.equal(parsed.energyProvider,'Original');assert.equal(parsed.tideDatum,'Original datum');
+});
+
+test('saving a draft after Fast Refresh upgrades the old schema and preserves existing spots',async()=>{
+  const native=new DatabaseSync(':memory:');const db=adapter(native);
+  try {
+    await db.execAsync(migration1);
+    await db.runAsync('INSERT INTO spots(id,name,latitude,longitude,createdAt,updatedAt) VALUES (?,?,?,?,?,?)','spot','Test',28,-16,now,now);
+    const o={...record('refresh'),waveHeightM:1.5,waveHeightMaxM:1.7,tideHeightM:0.5,tideDatum:null};
+    await assert.rejects(()=>saveObservation(db,o,[],false),/column/);
+    await ensureCurrentSchema(db);
+    await saveObservation(db,o,[],false);
+    assert.equal((await getObservation(db,o.id))?.observation.waveHeightMaxM,1.7);
+    assert.equal((await db.getAllAsync('SELECT * FROM spots')).length,1);
+    await ensureCurrentSchema(db);
+    assert.equal((await listObservations(db)).length,1);
+  } finally {native.close();}
 });

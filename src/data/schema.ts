@@ -45,6 +45,12 @@ export interface MigrationDatabase {
   getFirstAsync<T>(sql: string): Promise<T | null>;
   withTransactionAsync(task: () => Promise<void>): Promise<void>;
 }
+// Fast Refresh can update a form while SQLiteProvider still holds an older schema.
+// Check before writing without remounting the form or discarding its draft.
+export async function ensureCurrentSchema(db: MigrationDatabase) {
+  const version = (await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version'))?.user_version ?? 0;
+  if (version !== schemaVersion) await migrate(db);
+}
 export async function migrate(db: MigrationDatabase) {
   await db.execAsync('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;');
   const version = (await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version'))?.user_version ?? 0;

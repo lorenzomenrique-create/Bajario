@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, View } from 'react-native';
+import { Alert, Keyboard, KeyboardAvoidingView, Platform, View } from 'react-native';
 import { router, useNavigation } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
 import { useSQLiteContext } from 'expo-sqlite';
@@ -7,6 +7,7 @@ import { randomUUID } from 'expo-crypto';
 import * as ImagePicker from 'expo-image-picker';
 import { AppButton, AppInput, AppText, ErrorState, Screen } from '../../components/ui';
 import { saveObservation, type ObservationRecord } from '../../data/observations';
+import { ensureCurrentSchema } from '../../data/schema';
 import { canaryCandidates, canaryFields } from '../../utils/dates';
 import { persistPhoto, removePhoto } from '../../services/photos';
 import { PhotoImage } from '../../components/PhotoImage';
@@ -44,6 +45,7 @@ export function ObservationForm({spotId,spotName,record}:{spotId:string;spotName
   }
   async function save() {
     if(busy.current)return;busy.current=true;setSaving(true);setError('');let copied:string|null=null;
+    Keyboard.dismiss();
     try {
       const candidates=canaryCandidates(date,time);
       const unchanged=date===initialDate.date && time===initialDate.time && !occurrence;
@@ -51,12 +53,18 @@ export function ObservationForm({spotId,spotName,record}:{spotId:string;spotName
       const observedAtUTC=old && unchanged?old.observedAtUTC:candidates[occurrence==='second'?1:0];
       const values=parseObservation(draft);const id=old?.id??randomUUID();const now=new Date().toISOString();
       const components:SwellComponent[]=swells.map((s,i)=>({id:s.id,observationId:id,componentOrder:(i+1) as 1|2|3,...parseSwell(s)}));
+      await ensureCurrentSchema(db);
       if(newPhoto && photo)copied=await persistPhoto(photo);
       const storedPhoto=copied??photo;
       await saveObservation(db,{...values,id,spotId,observedAtUTC,photoUri:storedPhoto,createdAt:old?.createdAt??now,updatedAt:now},components,!!old);
       if(old?.photoUri && old.photoUri!==storedPhoto)removePhoto(old.photoUri);
       setSavedId(id);
-    } catch(e) {if(copied)removePhoto(copied);setError(e instanceof Error?e.message:'No se pudo guardar el registro. Inténtalo de nuevo.');}
+    } catch(e) {
+      if(copied)removePhoto(copied);
+      const message=e instanceof Error?e.message:'No se pudo guardar el registro. Inténtalo de nuevo.';
+      setError(message);
+      Alert.alert('No se han guardado las condiciones',message);
+    }
     finally {busy.current=false;setSaving(false);}
   }
   return <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}><Screen>

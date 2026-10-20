@@ -2,6 +2,8 @@
 
 ## Ejecutado
 
+Guardado tras actualización (20/10/2026): reproducido en SQLite real el rechazo de una observación nueva sobre esquema v1, aunque se puedan crear olas. El formulario comprueba y aplica la migración pendiente antes de escribir, conservando el borrador; cierra el teclado y muestra los fallos también mediante alerta. `scripts/dev.ps1 check`: 44 pruebas, TypeScript y lint aprobados. No se ha confirmado que el fallo comunicado en iPhone corresponda a esta causa: pendiente de repetir el guardado en dispositivo.
+
 Formulario simplificado (20/10/2026): `scripts/dev.ps1 check` aprobado con 43 pruebas, TypeScript y lint limpios. `scripts/dev.ps1 export` aprobado: Android 5,6 MB e iOS 5,3 MB. Nuevas pruebas: migración v1→v2 con observaciones y swells existentes, rollback ante fallo y claves foráneas restauradas; rangos/categorías al guardar y editar; conservación de metadatos antiguos; copias v2 e importación v1. Calidad usa colores semánticos con texto negro para contraste. Pendiente: revisión visual y gestos/teclado/VoiceOver del formulario en iPhone. Recargar por completo Expo Go para aplicar la migración; no desinstalar ni borrar datos.
 
 Integración local (20/10/2026): incorporados mediante fast-forward los siete commits de David7ce hasta `53484a1`. Referencia de respaldo `codex/respaldo-antes-del-pull` en `2ef4c53`. `scripts/dev.ps1 install` aprobado; `scripts/dev.ps1 check` aprobado (38 pruebas, TypeScript y lint); `scripts/dev.ps1 export` aprobado para Android (5,6 MB) e iOS (5,3 MB). No se han probado la interfaz en dispositivo ni los instaladores de escritorio. npm informa 38 vulnerabilidades (20 moderadas, 18 altas); no se aplican correcciones forzadas. npm mantiene bloqueados los scripts de electron-winstaller, esbuild y unrs-resolver; las comprobaciones móviles anteriores pasan con esa configuración.
@@ -53,3 +55,5 @@ La entrega inicial no se había ejecutado en dispositivo. En la preparación pos
 8. Eliminar una ola con confirmación y comprobar que las demás permanecen.
 
 La fase de observaciones ya dispone de formularios y pruebas de repositorio; su interfaz, fotos, permisos y persistencia en el dispositivo requieren el protocolo de `docs/OBSERVATIONS.md`. La fase de copias está implementada y sus operaciones SQLite probadas; quedan las pruebas nativas de `docs/BACKUPS.md`. El MVP completo aún no se considera terminado.
+
+Exportación posterior a la corrección de guardado: Android e iOS aprobados (5,6 MB / 5,3 MB). La ejecución en el iPhone sigue pendiente de confirmación.
