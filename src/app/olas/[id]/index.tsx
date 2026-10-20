@@ -10,6 +10,7 @@ import { ProfileSection } from '../../../features/spots/ProfileSection';
 import { PhotoImage } from '../../../components/PhotoImage';
 import { OsmMap } from '../../../components/map/OsmMap';
 import { removePhoto } from '../../../services/photos';
+import { ForecastSection } from '../../../features/spots/ForecastSection';
 export default function SpotDetail() {
   const {id}=useLocalSearchParams<{id:string}>(); const db=useSQLiteContext();
   const {spots,loading,error,retry}=useSpots(); const spot=spots.find(s=>s.id===id);
@@ -32,7 +33,7 @@ export default function SpotDetail() {
     <AppText title>Historial reciente</AppText>
     {history.loading?<LoadingState/>:history.error?<ErrorState message={history.error} retry={history.retry}/>:history.items.length?history.items.map(item=><ObservationCard key={item.id} item={item}/>):<EmptyState title="Aún no hay jornadas" detail="Registra cómo funcionó esta ola. También cuentan los días en que no funcionó."/>}
     <AppButton secondary label="Ver historial completo y filtros" onPress={()=>router.push(`/olas/${id}/historial`)}/>
-    <ProfileSection spotId={id}/>
+    <ProfileSection spotId={id}/><ForecastSection key={id}/>
     <AppButton label="Editar ola" onPress={()=>router.push(`/olas/${id}/editar`)}/><AppButton label="Eliminar ola" destructive onPress={remove}/>
   </Screen>;
 }

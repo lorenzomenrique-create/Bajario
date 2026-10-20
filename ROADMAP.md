@@ -24,11 +24,11 @@ Implementada: tema persistente, JSON versionado de todas las tablas estructurada
 
 ## Fase 5 — Móvil real
 
-Preparado y arrancado un Pixel 7 virtual con Android 15 / API 35 y Expo Go 57.0.9. El arranque de Bajario está confirmado mediante actividad Android y registros de React Native. Pendiente: validación visual, pruebas completas Android/iOS, reinicio con datos, navegación, permisos denegados, modo avión, accesibilidad, teclado, fotos, copias y APK de desarrollo. El usuario está probando Bajario en un iPhone mediante Expo Go. Ha comunicado un fallo al guardar condiciones; se ha añadido recuperación de migración pendiente y avisos visibles, pero falta confirmar el guardado en ese dispositivo. Hay APK Android en GitHub; todavía no hay distribución independiente iOS.
+Aceptada expresamente por el usuario el 20/10/2026 tras probar Bajario en su móvil. Se autoriza iniciar fase 6. Los casos nativos no documentados individualmente (accesibilidad, permisos, copias, etc.) permanecen como comprobaciones pendientes, sin invalidar esta aceptación. La distribución independiente iOS sigue pendiente.
 
-## Fase 6 — Previsiones
+## Fase 6 — Previsiones (en curso)
 
-Solo contratos tipados preparados. No iniciar Open-Meteo hasta completar y validar el MVP de registros. Los perfiles ideales nunca reemplazan a las observaciones; ningún score será presentado como probabilidad.
+Primera integración: Open-Meteo Marine, consulta voluntaria de 48 horas de altura, periodo y dirección desde la ficha. Punto marino introducido expresamente y envío confirmado; no se copian coordenadas privadas automáticamente. Previsiones separadas del diario y valores desconocidos NULL. Pendientes viento, swell separado, caché persistente, selección visual del punto, comparación con historial/perfiles y validación en iPhone. Véase `docs/FORECASTS.md`. Ningún índice se presentará como probabilidad.
 
 ## Fase 7 — Escritorio (en curso)
 

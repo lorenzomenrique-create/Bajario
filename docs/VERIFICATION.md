@@ -2,6 +2,8 @@
 
 ## Ejecutado
 
+Inicio de fase 6 (20/10/2026): aceptación expresa de fase 5 comunicada por el usuario. Retirado texto bajo Oleaje principal. Consulta marina voluntaria implementada, sin copiar puntos del diario. Check aprobado: 48 pruebas, TypeScript y lint. Cuatro nuevas pruebas cubren NULL frente a cero, UTC, metadatos, unidades, respuestas incompletas, coordenadas inválidas, errores HTTP/red y propagación de señal de cancelación. Se usaron fixtures aislados: no se consultaron coordenadas del usuario ni se comprobó una respuesta real de Open-Meteo. Pendiente prueba del flujo, consentimiento y red en iPhone; protocolo en FORECASTS.md.
+
 Presentación de olas (20/10/2026): títulos reforzados, calidad pastel, rangos en fila con etiquetas accesibles, mapa pequeño en ficha y pestaña «+ Añadir». `scripts/dev.ps1 check` aprobado: 44 pruebas, TypeScript y lint. Exportación Android/iOS aprobada (5,6 MB / 5,3 MB). Pendiente de inspección visual en iPhone: ancho de cajas con texto ampliado, nombres largos, selección de calidad, mapa con marcador y foto opcional. Esta comprobación no confirma la resolución del fallo de guardado comunicado por el usuario.
 
 Guardado tras actualización (20/10/2026): reproducido en SQLite real el rechazo de una observación nueva sobre esquema v1, aunque se puedan crear olas. El formulario comprueba y aplica la migración pendiente antes de escribir, conservando el borrador; cierra el teclado y muestra los fallos también mediante alerta. `scripts/dev.ps1 check`: 44 pruebas, TypeScript y lint aprobados. No se ha confirmado que el fallo comunicado en iPhone corresponda a esta causa: pendiente de repetir el guardado en dispositivo.
@@ -56,6 +58,8 @@ La entrega inicial no se había ejecutado en dispositivo. En la preparación pos
 7. Probar 320–360 dp, texto 200 %, TalkBack/VoiceOver, teclado, orientación y zonas seguras.
 8. Eliminar una ola con confirmación y comprobar que las demás permanecen.
 
-La fase de observaciones ya dispone de formularios y pruebas de repositorio; su interfaz, fotos, permisos y persistencia en el dispositivo requieren el protocolo de `docs/OBSERVATIONS.md`. La fase de copias está implementada y sus operaciones SQLite probadas; quedan las pruebas nativas de `docs/BACKUPS.md`. El MVP completo aún no se considera terminado.
+La fase de observaciones ya dispone de formularios y pruebas de repositorio; su interfaz, fotos, permisos y persistencia en el dispositivo requieren el protocolo de `docs/OBSERVATIONS.md`. La fase de copias está implementada y sus operaciones SQLite probadas; quedan las pruebas nativas de `docs/BACKUPS.md`. Estado histórico: posteriormente el usuario aceptó la fase 5 el 20/10/2026 y autorizó empezar previsiones. No se da por ejecutado cada caso nativo de esta lista.
 
 Exportación posterior a la corrección de guardado: Android e iOS aprobados (5,6 MB / 5,3 MB). La ejecución en el iPhone sigue pendiente de confirmación.
+
+Exportación de inicio de fase 6: scripts/dev.ps1 export aprobado para Android (5,6 MB) e iOS (5,3 MB). Esto verifica la generación de bundles, no la ejecución del nuevo flujo en dispositivo.

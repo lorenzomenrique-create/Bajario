@@ -74,7 +74,7 @@ export function ObservationForm({spotId,spotName,record}:{spotId:string;spotName
     <AppInput label="Hora * (HH:MM)" value={time} onChangeText={v=>{setTime(v);setOccurrence('');}} maxLength={5} help="Hora de Canarias · Atlantic/Canary"/>
     {ambiguous && <Choice label="Cambio de horario: esta hora se repite" value={occurrence} options={[{value:'first',label:'Primera (horario de verano)'},{value:'second',label:'Segunda (horario de invierno)'}]} onChange={setOccurrence}/>}
     <Choice label="Calidad observada *" value={draft.quality} options={qualities.map(q=>({...q,color:palette.qualityPastel[q.value]}))} onChange={v=>field('quality',v)}/>
-    <AppText title>Oleaje principal</AppText><AppText muted>No confundas el oleaje en mar abierto con la altura de la ola al romper. Aclara en las notas qué has observado.</AppText>
+    <AppText title>Oleaje principal</AppText>
     <WaveFields value={draft.wave} onChange={v=>field('wave',v)}/>
     <Section title="Viento" initiallyOpen={!!(draft.windSpeedKmh || draft.windSpeedCategory || draft.windDirectionDeg)}>
       <Choice label="Velocidad del viento" value={draft.windSpeedCategory || (draft.windSpeedKmh?'exacta':'')} options={[{value:'',label:'Sin dato'},...windCategories,...(draft.windSpeedKmh?[{value:'exacta',label:`${draft.windSpeedKmh} km/h (guardado)`}]:[])]} onChange={v=>{if(v!=='exacta')setDraft(d=>({...d,windSpeedCategory:v as ObservationDraft['windSpeedCategory'],windSpeedKmh:''}));}}/>

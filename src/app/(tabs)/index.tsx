@@ -22,6 +22,6 @@ export default function Today() {
     </>}
     <AppText title>Últimas jornadas</AppText>
     {recent.loading?<LoadingState/>:recent.error?<ErrorState message={recent.error} retry={recent.retry}/>:recent.items.length?recent.items.map(item=><ObservationCard key={item.id} item={item} showSpot/>):<EmptyState title="El mar aún no tiene entradas" detail="Abre una de tus olas y pulsa Registrar condiciones para empezar tu historial."/>}
-    <AppText muted>Las previsiones automáticas llegarán en una fase posterior. Este diario no muestra condiciones en tiempo real.</AppText>
+    <AppText muted>Puedes consultar una previsión de oleaje desde la ficha de cada ola. Tus jornadas siguen siendo registros independientes.</AppText>
   </>}</Screen>;
 }

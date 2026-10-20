@@ -2,6 +2,10 @@
 
 El diario de tus olas. Aplicación móvil React Native + Expo, privada y con almacenamiento local SQLite.
 
+## Previsiones: fase 6 iniciada
+
+Fase 5 aceptada por el usuario. En la ficha de una ola, pulsa **Preparar consulta marina**, introduce un punto marino que quieras compartir y confirma su envío a Open-Meteo. Consulta 48 horas de altura, periodo y dirección, separadas de tus jornadas. Requiere Internet; no guarda previsiones al salir. [Privacidad, alcance y pendientes](docs/FORECASTS.md).
+
 ## Estado de esta entrega
 
 Primera fase implementada: navegación Hoy / Mapa / Mis olas, ajustes de tema persistentes, Sora y Manrope, componentes del manual y esquema SQLite versionado. Incluye además creación, edición, eliminación, favoritos, foto de portada opcional, perfiles de rompiente (`BreakProfile`), búsqueda y filtros de olas; mapa interactivo, coordenadas manuales y punto marino independiente.
@@ -10,7 +14,7 @@ La fase 3 añade jornadas independientes por ola: calidad, oleaje, componentes d
 
 La fase 4 añade copias JSON versionadas, restauración con resolución de conflictos y exportación GeoJSON desde Ajustes. **Las copias no incluyen fotografías.**
 
-**El MVP aún necesita validación completa en móvil.** No hay previsiones ni datos ficticios.
+**Fase 5 aceptada por el usuario; fase 6 en curso.** Hay una primera consulta marina voluntaria. No hay datos ficticios en producción. Las comprobaciones nativas específicas no documentadas siguen pendientes.
 
 ## Probar el registro de condiciones
 

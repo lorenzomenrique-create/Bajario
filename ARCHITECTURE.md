@@ -11,7 +11,7 @@
 - `src/data`: SQL de migración y repositorio parametrizado.
 - `src/types`: entidades independientes Spot, Observation, SwellComponent y BreakProfile.
 - `src/utils`: validaciones numéricas, direcciones y fechas.
-- `src/services/forecast`: contratos V2 sin tráfico de red.
+- `src/services/forecast`: contratos y cliente Open-Meteo Marine con consulta expresa; resultados solo en memoria, independientes de SQLite.
 - `tests`: pruebas de dominio y SQLite real de Node.
 
 Se utiliza `src/app` según el manual, manteniendo rutas y capas en una misma raíz. No hay estado global adicional: context para temas, hooks para datos y SQLite como fuente persistente.
@@ -24,11 +24,11 @@ Las observaciones son filas independientes con clave foránea al spot y fechas U
 
 El repositorio de olas utiliza INSERT/UPDATE parametrizado. El borrado de una ola requiere confirmación reforzada y elimina por cascada sus observaciones y componentes. El formulario protege navegación atrás y gestos con `usePreventRemove` de Expo Router.
 
-Registro y swells se guardan en una transacción exclusiva mediante el repositorio parametrizado de observaciones. Editar una fila eliminada devuelve error, sin recrearla. Los filtros se ejecutan en SQL; se ordena por fecha UTC e ID y se carga el historial progresivamente. No se necesita nueva migración: los campos ya existen en el esquema 1.
+Registro y swells se guardan en una transacción exclusiva mediante el repositorio parametrizado de observaciones. Editar una fila eliminada devuelve error, sin recrearla. Los filtros se ejecutan en SQL; se ordena por fecha UTC e ID y se carga el historial progresivamente. El esquema 2 incorpora rangos y categorías de viento mediante migración transaccional.
 
 La foto opcional de una jornada se copia a `Paths.document/observation-photos` antes de guardar. SQLite conserva un nombre relativo para tolerar cambios de ruta del contenedor iOS. Si falla SQL, se elimina la nueva copia; tras guardar se elimina la foto reemplazada. Borrar un registro o una ola elimina las copias asociadas sin tocar originales de galería. Un cierre abrupto entre copia y commit, o un fallo de limpieza, puede dejar un archivo huérfano; no hay recolector automático aún. El JSON de fase 4 no incluye fotos ni rutas locales; las fotos existentes se conservan al actualizar durante una restauración.
 
-`src/data/backups.ts` lee instantáneas consistentes y restaura todas las tablas dentro de una transacción exclusiva. Valida el token del estado revisado antes de escribir, rechaza IDs reasignados a otro padre y usa columnas SQL fijas. La política conservar añade IDs nuevos; actualizar reemplaza los campos coincidentes y el conjunto de swells de la jornada, sin borrar registros ajenos a la copia. Las preferencias se restauran solo si el usuario lo elige. `src/services/backupFiles.ts` gestiona archivos privados, selector del sistema y menú de compartir, sin envío automático. Se conserva una copia estructurada previa a la importación. No se cambia el esquema SQLite 1; formato de copia y esquema se versionan separadamente.
+`src/data/backups.ts` lee instantáneas consistentes y restaura todas las tablas dentro de una transacción exclusiva. Valida el token del estado revisado antes de escribir, rechaza IDs reasignados a otro padre y usa columnas SQL fijas. La política conservar añade IDs nuevos; actualizar reemplaza los campos coincidentes y el conjunto de swells de la jornada, sin borrar registros ajenos a la copia. Las preferencias se restauran solo si el usuario lo elige. `src/services/backupFiles.ts` gestiona archivos privados, selector del sistema y menú de compartir, sin envío automático. Se conserva una copia estructurada previa a la importación. Formato de copia y esquema se versionan separadamente; las copias actuales v2 admiten importar v1.
 
 La entrada de fecha/hora se interpreta en Atlantic/Canary (2000–2099). Las horas inexistentes por cambio estacional se rechazan; las repetidas requieren elegir primera o segunda ocurrencia. Al editar sin cambiar la fecha se conserva el instante original, incluidos sus segundos. No se utilizan la zona ni el horario del ordenador para interpretar jornadas.
 
@@ -38,4 +38,4 @@ Expo SDK 57 y sus versiones recomendadas de React / React Native. Los pares de R
 
 El mapa usa Leaflet 1.9.4 empaquetado localmente en un WebView compatible con Expo Go. Las teselas son OpenStreetMap; no requiere Google Maps ni claves. Solo el mapa utiliza HTML: pantallas, formularios y SQLite permanecen en React Native. El puente valida coordenadas y escapa los datos; los nombres se insertan con textContent. Véase `docs/MAPS.md`.
 
-No se integran cuentas, analytics, sincronización ni servicios de previsión. No se guardan claves ni ubicaciones del usuario en el repositorio. No se afirma cifrado de SQLite: privacidad local no equivale a cifrado de datos en reposo.
+No se integran cuentas, analytics ni sincronización. La fase 6 incorpora una consulta marina voluntaria con punto introducido expresamente y confirmación de envío; no lee ubicaciones guardadas. Véase docs/FORECASTS.md. No se guardan claves ni ubicaciones del usuario en el repositorio. No se afirma cifrado de SQLite: privacidad local no equivale a cifrado de datos en reposo.

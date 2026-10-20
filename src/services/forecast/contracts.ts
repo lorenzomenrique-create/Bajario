@@ -1,10 +1,8 @@
-// V2: contracts only. No network calls or synthetic forecasts in the MVP.
-export interface ForecastSnapshot {
-  spotId: string; provider: string; model: string | null;
-  issuedAtUTC: string; validAtUTC: string;
-  sampleLatitude: number; sampleLongitude: number;
-  variables: Record<string, number | null>; units: Record<string, string>;
+export interface MarineHour {
+  validAtUTC: string; heightM: number | null; periodS: number | null; directionDeg: number | null;
 }
-export interface ForecastProvider {
-  fetch(latitude: number, longitude: number): Promise<ForecastSnapshot[]>;
+export interface MarineForecast {
+  provider: 'Open-Meteo'; model: 'best_match'; issuedAtUTC: null; retrievedAtUTC: string;
+  requestedLatitude: number; requestedLongitude: number; gridLatitude: number; gridLongitude: number;
+  hours: MarineHour[];
 }

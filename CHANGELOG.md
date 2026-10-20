@@ -1,5 +1,13 @@
 # Cambios
 
+## Inicio de previsiones — 2026-10-20
+
+- Retirado el texto explicativo debajo de Oleaje principal.
+- Registrada la aceptación del usuario de fase 5.
+- Primera consulta Open-Meteo de 48 horas, con consentimiento sobre un punto marino introducido expresamente, límites de tiempo, errores y valores ausentes.
+- Resultados en memoria separados del diario; sin cambios en SQLite ni nuevas dependencias.
+
+
 ## Presentación de olas y condiciones — 2026-10-20
 
 - Nombres de olas con Sora en negrita y jerarquía moderada; colores pastel en calidad.
