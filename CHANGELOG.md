@@ -154,3 +154,5 @@
 - Añadidas pruebas de validación, fechas, persistencia e integridad referencial.
 - Resueltos npm ausente, lanzador Windows de npm, conflictos de pares React/Worklets y restricciones de escritura temporal de Hermes mediante la autorización del entorno.
 - Documentadas funciones pendientes y avisos de seguridad indirectos, sin actualizaciones forzadas incompatibles.
+
+Corrección de distribución (21/10/2026): publicación directa del APK en Releases para evitar que la cuota de artefactos de Actions bloquee la descarga.

@@ -149,17 +149,9 @@ jobs:
           VERSION="${{ needs.publish-release.outputs.version }}"
           mkdir -p release-apk
           cp "dist/bajario-release.apk" "release-apk/bajario-${VERSION}-android.apk"
-          tar -czf "release-apk/bajario-${VERSION}-bundles.tar.gz" -C dist _expo metadata.json 2>/dev/null || true
           cd release-apk
           sha256sum *.apk > SHA256SUMS-APK.txt
           cat SHA256SUMS-APK.txt
-
-      - name: Upload APK artifact to workflow run
-        uses: actions/upload-artifact@v6
-        with:
-          name: bajario-${{ needs.publish-release.outputs.version }}-android-apk
-          path: release-apk/*
-          if-no-files-found: error
 
       - name: Attach Android APK to GitHub Release
         uses: softprops/action-gh-release@v3
