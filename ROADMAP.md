@@ -28,7 +28,7 @@ Aceptada expresamente por el usuario el 20/10/2026 tras probar Bajario en su mó
 
 ## Fase 6 — Previsiones (en curso)
 
-Primera integración: Open-Meteo Marine, consulta voluntaria de 48 horas de altura, periodo y dirección desde la ficha. La consulta usa la posición de la ola, con envío confirmado, y selección de celda marina por Open-Meteo. Previsiones separadas del diario y valores desconocidos NULL. Pendientes viento, swell separado, caché persistente, selección visual del punto, comparación con historial/perfiles y validación en iPhone. Véase `docs/FORECASTS.md`. Ningún índice se presentará como probabilidad.
+Oleaje y viento de Open-Meteo, consulta directa desde la posición de la ola, Hoy/Mañana/próximos siete días de Canarias. Afinidad explicable 0–100 frente al historial y perfiles, con penalización angular, rangos, cobertura y referencias desfavorables. El usuario confirma que la previsión inicial funciona en su móvil; los cambios nuevos necesitan prueba nativa. Pendientes calibración, swell separado, marea comparable y caché persistente. Véase docs/FORECASTS.md. Ningún índice se presenta como probabilidad.
 
 ## Fase 7 — Escritorio (en curso)
 

@@ -19,7 +19,7 @@ test('request uses only explicit point and marine parameters, passes cancellatio
   const controller=new AbortController();let calls=0;
   const request:typeof fetch=async(input,init)=>{
     calls++;const url=new URL(String(input));assert.equal(url.origin,'https://marine-api.open-meteo.com');
-    assert.equal(url.searchParams.get('latitude'),'28');assert.equal(url.searchParams.get('forecast_hours'),'48');
+    assert.equal(url.searchParams.get('latitude'),'28');assert.equal(url.searchParams.get('forecast_days'),'8');
     assert.equal(url.searchParams.get('timeformat'),'unixtime');assert.equal(init?.signal,controller.signal);
     assert.equal(url.searchParams.get('cell_selection'),'sea');assert.equal(url.searchParams.has('spotId'),false);return new Response(JSON.stringify(fixture()));
   };

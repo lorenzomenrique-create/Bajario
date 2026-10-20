@@ -33,7 +33,7 @@ export default function SpotDetail() {
     <AppText title>Historial reciente</AppText>
     {history.loading?<LoadingState/>:history.error?<ErrorState message={history.error} retry={history.retry}/>:history.items.length?history.items.map(item=><ObservationCard key={item.id} item={item}/>):<EmptyState title="Aún no hay jornadas" detail="Registra cómo funcionó esta ola. También cuentan los días en que no funcionó."/>}
     <AppButton secondary label="Ver historial completo y filtros" onPress={()=>router.push(`/olas/${id}/historial`)}/>
-    <ProfileSection spotId={id}/><ForecastSection key={`${id}:${spot.latitude}:${spot.longitude}`} latitude={spot.latitude} longitude={spot.longitude}/>
+    <ProfileSection spotId={id}/><ForecastSection key={`${id}:${spot.latitude}:${spot.longitude}`} spotId={id} latitude={spot.latitude} longitude={spot.longitude}/>
     <AppButton label="Editar ola" onPress={()=>router.push(`/olas/${id}/editar`)}/><AppButton label="Eliminar ola" destructive onPress={remove}/>
   </Screen>;
 }

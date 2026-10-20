@@ -1,5 +1,13 @@
 # Cambios
 
+## Afinidad y periodos — 2026-10-20
+
+- Consulta directa con botón principal, tarjeta destacada y atribución discreta sin botón de fuente.
+- Hoy, Mañana y Esta semana (próximos siete días) en Atlantic/Canary; mejor hora del periodo.
+- Viento a 10 m unido por UTC; fallo del viento conserva oleaje con cobertura limitada.
+- Baremo local 0–100 de afinidad frente a registros/perfiles: dirección circular, rangos y jornadas desfavorables. Desglose visible y sin probabilidad estadística inventada.
+
+
 ## Previsión desde la ola — 2026-10-20
 
 - Consulta con la posición guardada de la ola y confirmación de envío; retiradas cajas de coordenadas.

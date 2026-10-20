@@ -1,28 +1,44 @@
-# Previsiones — inicio de fase 6
+# Previsión y afinidad — fase 6
 
-La fase 5 queda aceptada por el usuario el 20/10/2026. Esta aceptación no equivale a ejecutar cada caso del protocolo nativo.
+El usuario confirma que ve la previsión real en su móvil. Esta entrega añade viento, periodos y afinidad; estos cambios nuevos todavía requieren comprobación en iPhone.
 
-## Implementado
+## Consulta
 
-En la ficha de cada ola: consulta manual de 48 horas de altura significativa, periodo medio y dirección de procedencia del oleaje combinado en mar abierto. Horas UTC convertidas a Atlantic/Canary. Datos ausentes aparecen como «sin datos». No se estima energía ni altura al romper.
+Un solo botón principal consulta Open-Meteo Marine y Weather usando la posición de la ola. El aviso breve informa del envío; el usuario ha solicitado eliminar la confirmación repetida. No hay consultas al abrir la ficha ni al cambiar el periodo. No se envían nombres, registros ni fotografías. El proveedor recibe coordenadas e IP. Las comparaciones con el diario se realizan localmente.
 
-Por petición expresa del usuario, la consulta parte ahora de la posición de la ola. Un segundo paso permite confirmar su envío a Open-Meteo. Se solicita cell_selection=sea para preferir una celda marina próxima. Se comprueba que haya alguna altura disponible (cero es válido); de lo contrario se muestra un error sin inventar datos. No se explora una malla de puntos alternativos: el proveedor no garantiza el punto globalmente más cercano con datos. La distancia mostrada se calcula respecto a las coordenadas de cuadrícula devueltas, sin modificar la ubicación de la ola ni su punto marino guardado. No se envían nombres, IDs, fotografías, observaciones ni perfiles. No hay consultas automáticas. Open-Meteo recibe el punto autorizado y la IP de conexión. La cuadrícula devuelta se conserva separada del punto solicitado en el resultado interno.
+Marine usa cell_selection=sea; la cuadrícula próxima devuelta puede diferir de la posición de la ola. No garantiza la celda globalmente más cercana con datos. Se requiere alguna altura disponible; cero es válido. Se muestra distancia al punto marino. Weather aporta viento a 10 m en la posición de la ola; se empareja por instante UTC, nunca por índice. Si falla el viento, el oleaje permanece disponible con viento desconocido.
 
-Los resultados viven solo en memoria de la ficha, con fecha de consulta visible; se eliminan al salir y no alteran SQLite ni las copias. No hay caché persistente ni funcionamiento offline de previsiones. Tiempo de espera: 15 segundos; cancelación al desmontar la ficha. La fecha de emisión del modelo es desconocida (NULL): no se sustituye por la hora de descarga ni por generationtime_ms. best_match es selección automática, no identificación de un modelo concreto.
+Se solicitan ocho días UTC para cubrir siete fechas de Canarias. Hoy y mañana usan fechas Atlantic/Canary; «Esta semana» significa los próximos siete días contando hoy. Solo se muestran horas desde la hora actual, incluyéndola. Los cambios de horario se resuelven por fecha local, sin suponer días de 24 horas. No se inventan horas ausentes.
 
-## Fuentes revisadas el 20/10/2026
+## Baremo v1 (heurístico, no probabilidad)
 
-- https://open-meteo.com/en/docs/marine-weather-api — variables, unidades, fechas Unix, cuadrícula marina y resolución.
-- https://open-meteo.com/en/terms — API gratuita solo para uso no comercial; licencia CC BY 4.0 y atribución. No se contrata ningún plan. Antes de comercializar se deben revisar las condiciones.
+La puntuación 0–100 mide afinidad, no frecuencia de éxito ni probabilidad calibrada. Se toman todas las observaciones y perfiles de esa ola, sin datos de otras olas. Cada referencia se compara como una combinación completa; no se mezcla la altura de una jornada con la dirección de otra.
 
-## Pendiente de fase 6
+Pesos: dirección del oleaje 40 %, altura 25 %, periodo 15 %, velocidad de viento 15 %, dirección de viento 5 %. Las variables desconocidas aportan cero cobertura, no coincidencia. Se exige referencia y previsión de altura y dirección de oleaje. Sin una referencia favorable suficiente no se calcula puntuación.
 
-Viento, swell separado, caché persistente con caducidad, selector visual del punto marino y comparación explicable con historial y perfiles. Ningún índice de compatibilidad se presentará como probabilidad. La prueba real de red y la experiencia en iPhone siguen pendientes: los tests usan respuestas sintéticas aisladas y no consultan ubicaciones privadas.
+Dirección: diferencia angular mínima, respetando el cruce del norte y los intervalos de perfil; afinidad = max(0, cos(diferencia))². NE/NNE da aproximadamente 0,85; NE/NW y direcciones opuestas, cero. La suma ponderada se multiplica además por 0,15 + 0,85 × afinidad de dirección para que otras coincidencias no compensen un oleaje contrario.
 
-## Comprobación en iPhone
+Magnitudes: dentro del rango, afinidad 1. Fuera, decaimiento exp(-ln(2) × (distancia/escala)²). Escalas: altura max(0,5 m, mitad de la altura de referencia); periodo 2 s; viento 10 km/h. Rangos abiertos de perfiles y categoría 50+ se respetan. Con viento inferior a 1 km/h no se compara su dirección.
 
-1. Recargar Expo Go; abrir una ficha y preparar consulta. No debe enviarse nada al abrirla.
-2. Pulsar Consultar previsión de esta ola y cancelar: no hay consulta.
-3. Confirmar el uso de la ubicación de la ola; comprobar distancia al punto marino, horas, magnitudes y atribución.
-4. Probar modo avión y reintento: aviso visible, nunca condiciones inventadas.
-5. Volver al historial y comprobar que los registros no han cambiado.
+Calidad de referencia: perfecta 1, buena 0,9, moderada 0,6, mala 0,25 y no funciona 0. Se selecciona el mayor encaje ponderado por calidad entre referencias favorables. La mayor semejanza con una referencia desfavorable lo reduce hasta un 70 %. Duplicar un registro no aumenta el resultado. Se muestra la referencia elegida, cobertura y desglose de cada factor. «Alta» >=75, «media» >=45 y «baja» <45 son umbrales orientativos.
+
+Limitaciones: baremo inicial sin calibración; cantidad y diversidad del historial, marea, fondo, abrigo local y componentes de swell no modelados. Los registros no distinguen explícitamente altura al romper frente a mar abierto, lo que puede sesgar la comparación. Los perfiles no contienen periodo ni dirección de viento: esas variables no se evalúan con un perfil. No se presenta confianza estadística. La mejor hora es solo la de mayor puntuación entre las horas disponibles del periodo.
+
+## Almacenamiento y fuentes
+
+Resultados solo en memoria, sin actualización automática ni caché persistente; no modifican SQLite ni copias. Fecha de consulta visible; emisión del modelo desconocida (NULL). best_match indica selección automática de modelos. Tiempo máximo de consulta: 20 s; cancelación al desmontar.
+
+Fuentes oficiales revisadas el 20/10/2026:
+- https://open-meteo.com/en/docs/marine-weather-api
+- https://open-meteo.com/en/docs — viento horario, unidades km/h y grados.
+- https://open-meteo.com/en/terms — API gratuita solo para uso no comercial, atribución CC BY 4.0. La atribución queda como texto discreto, sin botón.
+
+Pendiente de fase 6: pruebas nativas nuevas, calibración con más jornadas, swell separado, marea comparable y caché persistente con caducidad.
+
+## Protocolo móvil
+
+1. Recargar Expo Go y abrir una ola: no hay consulta automática. Pulsar Consultar: una sola acción, sin confirmación repetida.
+2. Probar Hoy/Mañana/Esta semana; cambiar periodo no genera peticiones nuevas. Verificar fechas de Canarias y mejor hora.
+3. Con registro favorable de altura/dirección, abrir motivos; contrastar NE con NNE y NW. Sin referencias suficientes, mostrar aviso sin puntuación.
+4. Revisar viento ausente, modo avión, reintento, texto ampliado y paleta clara/oscura.
+5. Confirmar que las jornadas y perfiles no han cambiado.

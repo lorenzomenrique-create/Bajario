@@ -11,7 +11,7 @@
 - `src/data`: SQL de migración y repositorio parametrizado.
 - `src/types`: entidades independientes Spot, Observation, SwellComponent y BreakProfile.
 - `src/utils`: validaciones numéricas, direcciones y fechas.
-- `src/services/forecast`: contratos y cliente Open-Meteo Marine con consulta expresa; resultados solo en memoria, independientes de SQLite.
+- `src/services/forecast`: contratos y clientes Open-Meteo Marine/Weather, baremo local explicable y filtros de fecha canaria con consulta expresa; resultados solo en memoria, independientes de SQLite.
 - `tests`: pruebas de dominio y SQLite real de Node.
 
 Se utiliza `src/app` según el manual, manteniendo rutas y capas en una misma raíz. No hay estado global adicional: context para temas, hooks para datos y SQLite como fuente persistente.
@@ -38,4 +38,4 @@ Expo SDK 57 y sus versiones recomendadas de React / React Native. Los pares de R
 
 El mapa usa Leaflet 1.9.4 empaquetado localmente en un WebView compatible con Expo Go. Las teselas son OpenStreetMap; no requiere Google Maps ni claves. Solo el mapa utiliza HTML: pantallas, formularios y SQLite permanecen en React Native. El puente valida coordenadas y escapa los datos; los nombres se insertan con textContent. Véase `docs/MAPS.md`.
 
-No se integran cuentas, analytics ni sincronización. La fase 6 incorpora una consulta marina voluntaria con la posición de la ola y confirmación de envío; Open-Meteo selecciona una celda marina próxima. Véase docs/FORECASTS.md. No se guardan claves ni ubicaciones del usuario en el repositorio. No se afirma cifrado de SQLite: privacidad local no equivale a cifrado de datos en reposo.
+No se integran cuentas, analytics ni sincronización. La fase 6 incorpora una consulta marina voluntaria con la posición de la ola al pulsar Consultar, sin confirmación repetida por petición expresa del usuario; Open-Meteo selecciona una celda marina próxima. Véase docs/FORECASTS.md. No se guardan claves ni ubicaciones del usuario en el repositorio. No se afirma cifrado de SQLite: privacidad local no equivale a cifrado de datos en reposo.
