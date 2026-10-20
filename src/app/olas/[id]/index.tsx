@@ -1,13 +1,14 @@
 import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { AppButton, AppCard, AppText, EmptyState, ErrorState, LoadingState, Screen } from '../../../components/ui';
+import { AppButton, AppCard, AppText, SpotTitle, EmptyState, ErrorState, LoadingState, Screen } from '../../../components/ui';
 import { useSpots } from '../../../features/spots/useSpots';
 import { deleteSpot } from '../../../data/spots';
 import { useRecentObservations } from '../../../features/observations/useObservations';
 import { ObservationCard } from '../../../features/observations/components';
 import { ProfileSection } from '../../../features/spots/ProfileSection';
 import { PhotoImage } from '../../../components/PhotoImage';
+import { OsmMap } from '../../../components/map/OsmMap';
 import { removePhoto } from '../../../services/photos';
 export default function SpotDetail() {
   const {id}=useLocalSearchParams<{id:string}>(); const db=useSQLiteContext();
@@ -22,11 +23,10 @@ export default function SpotDetail() {
       }},
     ]);
   }
-  return <Screen><AppText title>{spot.name}</AppText><AppText muted>Privada{spot.isFavorite?' · Favorita':''}</AppText>
+  return <Screen><SpotTitle detail>{spot.name}</SpotTitle><AppText muted>Privada{spot.isFavorite?' · Favorita':''}</AppText>
     {spot.photoUri && <PhotoImage uri={spot.photoUri} label={`Foto de portada de ${spot.name}`} style={{height:200,width:'100%',borderRadius:12}} resizeMode="cover"/>}
-    <AppCard><AppText title>Posición de la rompiente</AppText><AppText>{spot.latitude.toFixed(6)}, {spot.longitude.toFixed(6)}</AppText><AppText muted>WGS84 · EPSG:4326</AppText>
+    <AppCard><AppText title>Posición de la rompiente</AppText><OsmMap key={`${spot.id}:${spot.latitude}:${spot.longitude}`} style={{height:180}} initialCenter={{latitude:spot.latitude,longitude:spot.longitude}} initialZoom={14} markers={[{id:spot.id,name:spot.name,latitude:spot.latitude,longitude:spot.longitude}]}/><AppText muted>El fondo del mapa necesita conexión.</AppText>
       {!!spot.description && <AppText>{spot.description}</AppText>}
-      {spot.sampleLatitude!==null && <AppText muted>Punto marino: {spot.sampleLatitude}, {spot.sampleLongitude}</AppText>}
     </AppCard><AppCard><AppText title>{spot.observationCount} registros</AppText><AppText muted>Una ola admite diferentes jornadas y combinaciones de condiciones.</AppText></AppCard>
     <AppButton label="Registrar condiciones" onPress={()=>router.push({pathname:'/registros/nuevo',params:{spotId:id}})}/>
     <AppText title>Historial reciente</AppText>

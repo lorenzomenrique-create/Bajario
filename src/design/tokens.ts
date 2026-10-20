@@ -1,7 +1,8 @@
 export const palette = {
   atlantic: '#102E39', tidal: '#086F78', foam: '#D4EAE5', sand: '#D5A05A',
   mist: '#F5F8F7', ink: '#0C1A22', muted: '#52666F', white: '#FFFFFF',
-  qualityControlText: '#000000',
+  qualityControlText: '#102E39',
+  qualityPastel: { perfecta: '#BDE5D0', buena: '#D7EEDB', moderada: '#F5E7BD', mala: '#F5D6BD', no_funciona: '#F0C9CC' },
   quality: { perfecta: '#1E9E63', buena: '#58B77A', moderada: '#D9A441', mala: '#D67A36', no_funciona: '#C94C4C' },
 } as const;
 export const themes = {

@@ -1,7 +1,7 @@
 import { useState, type PropsWithChildren } from 'react';
 import { Pressable, View, Text } from 'react-native';
 import { router } from 'expo-router';
-import { AppButton, AppCard, AppInput, AppText } from '../../components/ui';
+import { AppButton, AppCard, AppInput, AppText, SpotTitle } from '../../components/ui';
 import { useTheme } from '../../design/ThemeProvider';
 import { palette } from '../../design/tokens';
 import type { Quality } from '../../types/domain';
@@ -23,7 +23,7 @@ export function QualityBadge({quality}:{quality:Quality}) {
 }
 export const unit=(n:number|null,u:string)=>n===null?'Sin dato':`${n.toLocaleString('es-ES')} ${u}`;
 export function ObservationCard({item,showSpot=false}:{item:ObservationSummary;showSpot?:boolean}) {
-  return <AppCard>{showSpot && <AppText title>{item.spotName}</AppText>}<AppText>{localDate(item.observedAtUTC)}</AppText><QualityBadge quality={item.quality}/>
+  return <AppCard>{showSpot && <SpotTitle>{item.spotName}</SpotTitle>}<AppText>{localDate(item.observedAtUTC)}</AppText><QualityBadge quality={item.quality}/>
     <AppText muted>Oleaje: {rangeUnit(item.waveHeightM,item.waveHeightMaxM,'m')} · {rangeUnit(item.wavePeriodS,item.wavePeriodMaxS,'s')} · {directionLabel(item.waveDirectionDeg)}</AppText>
     <AppText muted>Viento: {windLabel(item.windSpeedKmh,item.windSpeedCategory)} · Marea: {item.tidePhase==='desconocida'?'Sin dato':item.tidePhase}{item.photoUri?' · Foto adjunta':''}</AppText>
     {!!item.notes && <AppText muted>{item.notes.length>120?`${item.notes.slice(0,120)}…`:item.notes}</AppText>}
@@ -38,8 +38,12 @@ export function WaveFields({value,onChange}:{value:SwellDraft;onChange:(v:SwellD
   const maxima={heightM:'heightMaxM',periodS:'periodMaxS',energyKJ:'energyMaxKJ'} as const;
   return <View style={{gap:16}}><AppText muted>Introduce un valor o un rango. Para un valor exacto, deja el máximo vacío.</AppText>
     {waveFields.map(f=><View key={f.key} style={{gap:8}}>
-      <AppInput label={`${f.label} · valor o mínimo`} value={value[f.key]} onChangeText={text=>onChange({...value,[f.key]:text})} keyboardType="numbers-and-punctuation"/>
-      <AppInput label={`${f.label} · máximo (opcional)`} value={value[maxima[f.key]]??''} onChangeText={text=>onChange({...value,[maxima[f.key]]:text})} keyboardType="numbers-and-punctuation"/>
+      <AppText>{f.label}</AppText>
+      <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+        <View style={{flex:1,minWidth:0}}><AppInput hideLabel label={`${f.label}: valor o mínimo`} placeholder="Mínimo" value={value[f.key]} onChangeText={text=>onChange({...value,[f.key]:text})} keyboardType="numbers-and-punctuation"/></View>
+        <AppText muted>entre</AppText>
+        <View style={{flex:1,minWidth:0}}><AppInput hideLabel label={`${f.label}: máximo opcional`} placeholder="Máximo" value={value[maxima[f.key]]??''} onChangeText={text=>onChange({...value,[maxima[f.key]]:text})} keyboardType="numbers-and-punctuation"/></View>
+      </View>
     </View>)}
     <DirectionChoice value={value.directionDeg} onChange={text=>onChange({...value,directionDeg:text})}/>
   </View>;

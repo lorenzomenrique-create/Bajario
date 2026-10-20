@@ -1,5 +1,13 @@
 # Cambios
 
+## Presentación de olas y condiciones — 2026-10-20
+
+- Nombres de olas con Sora en negrita y jerarquía moderada; colores pastel en calidad.
+- Rangos con dos cajas horizontales separadas por «entre», conservando etiquetas accesibles.
+- Ficha con mapa pequeño del punto, sin coordenadas escritas, y fotografía solo si existe.
+- Pestaña del mapa renombrada «Añadir» con icono +.
+
+
 ## Guardado tras actualización — 2026-10-20
 
 - Comprobación de esquema antes de guardar condiciones para recuperar actualizaciones de desarrollo pendientes sin descartar el formulario.

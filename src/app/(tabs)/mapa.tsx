@@ -3,7 +3,7 @@ import { Alert, View } from 'react-native';
 import { OsmMap, type OsmMapHandle } from '../../components/map/OsmMap';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
-import { AppButton, AppCard, AppText, ErrorState, LoadingState } from '../../components/ui';
+import { AppButton, AppCard, AppText, SpotTitle, ErrorState, LoadingState } from '../../components/ui';
 import { useSpots } from '../../features/spots/useSpots';
 import { useTheme } from '../../design/ThemeProvider';
 export default function MapScreen() {
@@ -29,7 +29,7 @@ export default function MapScreen() {
       onSelect={setSelected}
       onLongPress={point=>router.push({pathname:'/olas/nueva',params:{latitude:String(point.latitude),longitude:String(point.longitude)}})}/>
     {loading && <LoadingState/>}{error && <ErrorState message={error} retry={retry}/>}
-    {spot && <AppCard><AppText title>{spot.name}</AppText><AppText muted>{spot.observationCount} registros · Privada</AppText><AppButton label="Abrir ficha" onPress={()=>router.push(`/olas/${spot.id}`)}/></AppCard>}
+    {spot && <AppCard><SpotTitle>{spot.name}</SpotTitle><AppText muted>{spot.observationCount} registros · Privada</AppText><AppButton label="Abrir ficha" onPress={()=>router.push(`/olas/${spot.id}`)}/></AppCard>}
     <View style={{flexDirection:'row',gap:8}}><View style={{flex:1}}><AppButton secondary label="Mi ubicación" loading={locating} onPress={()=>{void locate();}}/></View><View style={{flex:1}}><AppButton label="+ Añadir ola" onPress={()=>router.push('/olas/nueva')}/></View></View>
     <AppText muted>El fondo requiere conexión. Puedes consultar tus puntos en «Mis olas» sin Internet.</AppText>
   </View>;

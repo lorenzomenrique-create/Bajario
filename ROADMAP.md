@@ -24,7 +24,7 @@ Implementada: tema persistente, JSON versionado de todas las tablas estructurada
 
 ## Fase 5 — Móvil real
 
-Preparado y arrancado un Pixel 7 virtual con Android 15 / API 35 y Expo Go 57.0.9. El arranque de Bajario está confirmado mediante actividad Android y registros de React Native. Pendiente: validación visual, pruebas completas Android/iOS, reinicio con datos, navegación, permisos denegados, modo avión, accesibilidad, teclado, fotos, copias y APK de desarrollo. No se ha probado un teléfono físico.
+Preparado y arrancado un Pixel 7 virtual con Android 15 / API 35 y Expo Go 57.0.9. El arranque de Bajario está confirmado mediante actividad Android y registros de React Native. Pendiente: validación visual, pruebas completas Android/iOS, reinicio con datos, navegación, permisos denegados, modo avión, accesibilidad, teclado, fotos, copias y APK de desarrollo. El usuario está probando Bajario en un iPhone mediante Expo Go. Ha comunicado un fallo al guardar condiciones; se ha añadido recuperación de migración pendiente y avisos visibles, pero falta confirmar el guardado en ese dispositivo. Hay APK Android en GitHub; todavía no hay distribución independiente iOS.
 
 ## Fase 6 — Previsiones
 

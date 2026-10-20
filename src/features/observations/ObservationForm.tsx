@@ -5,7 +5,7 @@ import { usePreventRemove } from 'expo-router/react-navigation';
 import { useSQLiteContext } from 'expo-sqlite';
 import { randomUUID } from 'expo-crypto';
 import * as ImagePicker from 'expo-image-picker';
-import { AppButton, AppInput, AppText, ErrorState, Screen } from '../../components/ui';
+import { AppButton, AppInput, AppText, SpotTitle, ErrorState, Screen } from '../../components/ui';
 import { saveObservation, type ObservationRecord } from '../../data/observations';
 import { ensureCurrentSchema } from '../../data/schema';
 import { canaryCandidates, canaryFields } from '../../utils/dates';
@@ -68,12 +68,12 @@ export function ObservationForm({spotId,spotName,record}:{spotId:string;spotName
     finally {busy.current=false;setSaving(false);}
   }
   return <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}><Screen>
-    <AppText title>{spotName}</AppText><AppText muted>Registro privado · Fecha y calidad obligatorias. Deja vacíos los datos que no conozcas.</AppText>
+    <SpotTitle>{spotName}</SpotTitle><AppText muted>Registro privado · Fecha y calidad obligatorias. Deja vacíos los datos que no conozcas.</AppText>
     <View pointerEvents={saving || picking?'none':'auto'} style={{gap:24}}>
     <AppInput label="Fecha * (AAAA-MM-DD)" value={date} onChangeText={v=>{setDate(v);setOccurrence('');}} maxLength={10} placeholder="AAAA-MM-DD"/>
     <AppInput label="Hora * (HH:MM)" value={time} onChangeText={v=>{setTime(v);setOccurrence('');}} maxLength={5} help="Hora de Canarias · Atlantic/Canary"/>
     {ambiguous && <Choice label="Cambio de horario: esta hora se repite" value={occurrence} options={[{value:'first',label:'Primera (horario de verano)'},{value:'second',label:'Segunda (horario de invierno)'}]} onChange={setOccurrence}/>}
-    <Choice label="Calidad observada *" value={draft.quality} options={qualities.map(q=>({...q,color:palette.quality[q.value]}))} onChange={v=>field('quality',v)}/>
+    <Choice label="Calidad observada *" value={draft.quality} options={qualities.map(q=>({...q,color:palette.qualityPastel[q.value]}))} onChange={v=>field('quality',v)}/>
     <AppText title>Oleaje principal</AppText><AppText muted>No confundas el oleaje en mar abierto con la altura de la ola al romper. Aclara en las notas qué has observado.</AppText>
     <WaveFields value={draft.wave} onChange={v=>field('wave',v)}/>
     <Section title="Viento" initiallyOpen={!!(draft.windSpeedKmh || draft.windSpeedCategory || draft.windDirectionDeg)}>

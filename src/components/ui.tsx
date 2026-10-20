@@ -7,6 +7,10 @@ export function AppText({children, title = false, muted = false}: PropsWithChild
   const {colors} = useTheme();
   return <Text style={{fontFamily: title ? 'Sora_600SemiBold' : 'Manrope_400Regular', fontSize: title ? 24 : 16, lineHeight: title ? 32 : 24, color: muted ? colors.secondaryText : colors.text}}>{children}</Text>;
 }
+export function SpotTitle({children,detail=false}:PropsWithChildren<{detail?:boolean}>) {
+  const {colors}=useTheme();
+  return <Text accessibilityRole="header" style={{fontFamily:'Sora_700Bold',fontSize:detail?30:26,lineHeight:detail?40:36,color:colors.text}}>{children}</Text>;
+}
 export function Screen({children}: PropsWithChildren) {
   const {colors} = useTheme();
   return <SafeAreaView edges={['left','right','bottom']} style={{flex:1,backgroundColor:colors.background}}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.screen}>{children}</ScrollView></SafeAreaView>;
@@ -24,9 +28,9 @@ export function AppButton({label,onPress,secondary = false,destructive = false,d
     {loading && <ActivityIndicator color={colors.action}/>}<Text style={{fontFamily:'Manrope_600SemiBold',fontSize:16,color:destructive ? colors.danger : secondary ? colors.action : colors.actionText,textAlign:'center'}}>{label}</Text>
   </Pressable>;
 }
-export function AppInput({label,help,...props}: TextInputProps & {label:string;help?:string}) {
+export function AppInput({label,help,hideLabel=false,...props}: TextInputProps & {label:string;help?:string;hideLabel?:boolean}) {
   const {colors} = useTheme();
-  return <View style={{gap:8}}><AppText>{label}</AppText><TextInput {...props} accessibilityLabel={label} placeholderTextColor={colors.secondaryText}
+  return <View style={{gap:8}}>{!hideLabel && <AppText>{label}</AppText>}<TextInput {...props} accessibilityLabel={label} placeholderTextColor={colors.secondaryText}
     style={[styles.input,{color:colors.text,borderColor:colors.border,backgroundColor:colors.surface},props.style]}/>{help && <AppText muted>{help}</AppText>}</View>;
 }
 export function EmptyState({title,detail,action}: {title:string;detail:string;action?:{label:string;onPress:()=>void}}) {

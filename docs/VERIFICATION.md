@@ -2,6 +2,8 @@
 
 ## Ejecutado
 
+Presentación de olas (20/10/2026): títulos reforzados, calidad pastel, rangos en fila con etiquetas accesibles, mapa pequeño en ficha y pestaña «+ Añadir». `scripts/dev.ps1 check` aprobado: 44 pruebas, TypeScript y lint. Exportación Android/iOS aprobada (5,6 MB / 5,3 MB). Pendiente de inspección visual en iPhone: ancho de cajas con texto ampliado, nombres largos, selección de calidad, mapa con marcador y foto opcional. Esta comprobación no confirma la resolución del fallo de guardado comunicado por el usuario.
+
 Guardado tras actualización (20/10/2026): reproducido en SQLite real el rechazo de una observación nueva sobre esquema v1, aunque se puedan crear olas. El formulario comprueba y aplica la migración pendiente antes de escribir, conservando el borrador; cierra el teclado y muestra los fallos también mediante alerta. `scripts/dev.ps1 check`: 44 pruebas, TypeScript y lint aprobados. No se ha confirmado que el fallo comunicado en iPhone corresponda a esta causa: pendiente de repetir el guardado en dispositivo.
 
 Formulario simplificado (20/10/2026): `scripts/dev.ps1 check` aprobado con 43 pruebas, TypeScript y lint limpios. `scripts/dev.ps1 export` aprobado: Android 5,6 MB e iOS 5,3 MB. Nuevas pruebas: migración v1→v2 con observaciones y swells existentes, rollback ante fallo y claves foráneas restauradas; rangos/categorías al guardar y editar; conservación de metadatos antiguos; copias v2 e importación v1. Calidad usa colores semánticos con texto negro para contraste. Pendiente: revisión visual y gestos/teclado/VoiceOver del formulario en iPhone. Recargar por completo Expo Go para aplicar la migración; no desinstalar ni borrar datos.
