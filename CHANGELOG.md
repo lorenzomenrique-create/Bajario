@@ -1,5 +1,12 @@
 # Cambios
 
+## Previsión desde la ola — 2026-10-20
+
+- Consulta con la posición guardada de la ola y confirmación de envío; retiradas cajas de coordenadas.
+- Selección marina de Open-Meteo y distancia al punto devuelto. Aviso cuando no hay alturas disponibles.
+- Cambio de ubicación de la ola reinicia el panel para evitar resultados de la posición anterior.
+
+
 ## Inicio de previsiones — 2026-10-20
 
 - Retirado el texto explicativo debajo de Oleaje principal.

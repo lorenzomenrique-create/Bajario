@@ -28,7 +28,7 @@ Aceptada expresamente por el usuario el 20/10/2026 tras probar Bajario en su mó
 
 ## Fase 6 — Previsiones (en curso)
 
-Primera integración: Open-Meteo Marine, consulta voluntaria de 48 horas de altura, periodo y dirección desde la ficha. Punto marino introducido expresamente y envío confirmado; no se copian coordenadas privadas automáticamente. Previsiones separadas del diario y valores desconocidos NULL. Pendientes viento, swell separado, caché persistente, selección visual del punto, comparación con historial/perfiles y validación en iPhone. Véase `docs/FORECASTS.md`. Ningún índice se presentará como probabilidad.
+Primera integración: Open-Meteo Marine, consulta voluntaria de 48 horas de altura, periodo y dirección desde la ficha. La consulta usa la posición de la ola, con envío confirmado, y selección de celda marina por Open-Meteo. Previsiones separadas del diario y valores desconocidos NULL. Pendientes viento, swell separado, caché persistente, selección visual del punto, comparación con historial/perfiles y validación en iPhone. Véase `docs/FORECASTS.md`. Ningún índice se presentará como probabilidad.
 
 ## Fase 7 — Escritorio (en curso)
 

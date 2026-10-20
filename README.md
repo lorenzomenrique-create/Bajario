@@ -4,7 +4,7 @@ El diario de tus olas. Aplicación móvil React Native + Expo, privada y con alm
 
 ## Previsiones: fase 6 iniciada
 
-Fase 5 aceptada por el usuario. En la ficha de una ola, pulsa **Preparar consulta marina**, introduce un punto marino que quieras compartir y confirma su envío a Open-Meteo. Consulta 48 horas de altura, periodo y dirección, separadas de tus jornadas. Requiere Internet; no guarda previsiones al salir. [Privacidad, alcance y pendientes](docs/FORECASTS.md).
+Fase 5 aceptada por el usuario. En la ficha de una ola, pulsa **Consultar previsión de esta ola** y confirma el uso de su ubicación. Open-Meteo selecciona una celda marina próxima y Bajario muestra su distancia a la ola. Consulta 48 horas de altura, periodo y dirección, separadas de tus jornadas. Requiere Internet; no guarda previsiones al salir. [Privacidad, alcance y pendientes](docs/FORECASTS.md).
 
 ## Estado de esta entrega
 

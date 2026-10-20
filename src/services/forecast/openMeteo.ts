@@ -29,11 +29,19 @@ export function parseMarine(value:unknown,latitude:number,longitude:number,now=n
   });
   return {provider:'Open-Meteo',model:'best_match',issuedAtUTC:null,retrievedAtUTC:now.toISOString(),requestedLatitude:latitude,requestedLongitude:longitude,gridLatitude:data.latitude,gridLongitude:data.longitude,hours};
 }
-// Called only with explicit consent. Never reads a saved Spot.
+// Called only after confirmation. cell_selection=sea lets the provider choose a nearby sea grid cell.
 export async function fetchMarine(latitude:number,longitude:number,signal:AbortSignal,request:typeof fetch=fetch):Promise<MarineForecast> {
   validatePoint(latitude,longitude);
   const query=new URLSearchParams({latitude:String(latitude),longitude:String(longitude),hourly:'wave_height,wave_period,wave_direction',forecast_hours:'48',timeformat:'unixtime',timezone:'GMT',cell_selection:'sea',length_unit:'metric'});
   const response=await request(`https://marine-api.open-meteo.com/v1/marine?${query}`,{signal});
   if(!response.ok)throw new Error('El proveedor marino no está disponible.');
-  return parseMarine(await response.json(),latitude,longitude);
+  const forecast=parseMarine(await response.json(),latitude,longitude);
+  if(!forecast.hours.some(hour=>hour.heightM!==null))throw new Error('Sin datos marinos disponibles cerca de esta ola.');
+  return forecast;
+}
+
+export function marineDistanceKm(latitude:number,longitude:number,gridLatitude:number,gridLongitude:number):number {
+  const rad=(n:number)=>n*Math.PI/180;
+  const a=Math.sin(rad(gridLatitude-latitude)/2)**2+Math.cos(rad(latitude))*Math.cos(rad(gridLatitude))*Math.sin(rad(gridLongitude-longitude)/2)**2;
+  return 6371*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,a))));
 }

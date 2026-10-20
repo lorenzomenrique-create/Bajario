@@ -63,3 +63,5 @@ La fase de observaciones ya dispone de formularios y pruebas de repositorio; su 
 Exportación posterior a la corrección de guardado: Android e iOS aprobados (5,6 MB / 5,3 MB). La ejecución en el iPhone sigue pendiente de confirmación.
 
 Exportación de inicio de fase 6: scripts/dev.ps1 export aprobado para Android (5,6 MB) e iOS (5,3 MB). Esto verifica la generación de bundles, no la ejecución del nuevo flujo en dispositivo.
+
+Previsión desde la ola (20/10/2026): posición de la ola como entrada, selección marina del proveedor, distancia a la cuadrícula devuelta y rechazo de respuesta sin alturas. Check aprobado: 50 pruebas, TypeScript y lint. Exportación Android/iOS aprobada (5,6 MB / 5,3 MB). Tests con fixtures; consulta real y flujo de confirmación en iPhone pendientes. No se garantiza búsqueda exhaustiva del punto con datos más cercano: se delega la selección marina a Open-Meteo.
