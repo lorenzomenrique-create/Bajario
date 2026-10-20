@@ -1,5 +1,13 @@
 # Cambios
 
+## Comparador de olas y viento suave — 2026-10-20
+
+- Velocidad de viento con tolerancia gradual: 14 km/h frente a calma da 84/100 en ese factor.
+- Tarjetas horarias, resumen y ranking coloreados por afinidad, con variantes claras/oscuras y valor numérico.
+- Atrás conserva flecha y elimina el texto de la ruta anterior.
+- Hoy incorpora Comparar mis olas, selección de periodo, mejor hora, orden descendente, progreso y detención. Consultas de dos olas a la vez y fallos independientes.
+
+
 ## Afinidad y periodos — 2026-10-20
 
 - Consulta directa con botón principal, tarjeta destacada y atribución discreta sin botón de fuente.

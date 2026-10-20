@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
+import { AffinityPanel } from '../../components/AffinityPanel';
 import { useSQLiteContext } from 'expo-sqlite';
 import { AppButton, AppCard, AppText } from '../../components/ui';
 import { useTheme } from '../../design/ThemeProvider';
@@ -15,14 +16,14 @@ import type { MarineForecast, MarineHour } from '../../services/forecast/contrac
 function ForecastHour({hour,refs}:{hour:MarineHour;refs:Reference[]}) {
   const [details,setDetails]=useState(false);const fit=compatibility(hour,refs);const {colors}=useTheme();
   const value=(v:number|null|undefined,unit:string)=>v==null?'—':`${v.toLocaleString('es-ES')} ${unit}`;
-  return <View style={{gap:10,paddingVertical:16,borderTopWidth:1,borderColor:colors.border}}>
+  return <AffinityPanel score={fit.score}>
     <AppText>{localDate(hour.validAtUTC)}</AppText>
-    <Text style={{fontFamily:'Sora_700Bold',fontSize:23,color:colors.action}}>{fit.score===null?'Sin referencias suficientes':`${fit.score}/100 · ${fit.score>=75?'Afinidad alta':fit.score>=45?'Afinidad media':'Afinidad baja'}`}</Text>
+    <Text style={{fontFamily:'Sora_700Bold',fontSize:23,color:colors.text}}>{fit.score===null?'Sin referencias suficientes':`${fit.score}/100 · ${fit.score>=75?'Afinidad alta':fit.score>=45?'Afinidad media':'Afinidad baja'}`}</Text>
     <AppText>{value(hour.heightM,'m')} · {value(hour.periodS,'s')} · {directionLabel(hour.directionDeg)}</AppText>
     <AppText muted>Viento {value(hour.windSpeedKmh,'km/h')} · {directionLabel(hour.windDirectionDeg??null)}</AppText>
     {fit.score!==null && <><AppButton secondary label={details?'Ocultar motivos':'¿Por qué esta puntuación?'} onPress={()=>setDetails(v=>!v)}/>
       {details && <><AppText>{fit.reference} · cobertura {fit.coverage}/100</AppText>{fit.details.map(line=><AppText key={line} muted>{line}</AppText>)}</>}</>}
-  </View>;
+  </AffinityPanel>;
 }
 export function ForecastSection({spotId,latitude,longitude}:{spotId:string;latitude:number;longitude:number}) {
   const db=useSQLiteContext(),{colors}=useTheme();
@@ -42,10 +43,10 @@ export function ForecastSection({spotId,latitude,longitude}:{spotId:string;latit
   }
   const hours=forecast?periodHours(forecast.hours,period):[];
   const best=hours.map(hour=>({hour,fit:compatibility(hour,refs)})).filter(item=>item.fit.score!==null).sort((a,b)=>(b.fit.score??0)-(a.fit.score??0))[0];
-  return <AppCard><View style={{backgroundColor:colors.soft,borderRadius:14,padding:18,gap:8}}>
+  return <AppCard><AffinityPanel score={best?.fit.score}>
     <AppText title>¿Cuándo cae esta ola?</AppText><AppText muted>Oleaje, viento y afinidad con tu diario.</AppText>
-    {best && <><Text style={{fontFamily:'Sora_700Bold',fontSize:36,lineHeight:46,color:colors.action}}>{best.fit.score}/100</Text><AppText>Mejor encaje · {localDate(best.hour.validAtUTC)}</AppText></>}
-  </View>
+    {best && <><Text style={{fontFamily:'Sora_700Bold',fontSize:36,lineHeight:46,color:colors.text}}>{best.fit.score}/100</Text><AppText>Mejor encaje · {localDate(best.hour.validAtUTC)}</AppText></>}
+  </AffinityPanel>
     <Choice label="Previsión para" value={period} options={[{value:'today',label:'Hoy'},{value:'tomorrow',label:'Mañana'},{value:'week',label:'Esta semana'}]} onChange={v=>{setPeriod(v);setCount(6);}}/>
     {period==='week' && <AppText muted>Próximos 7 días, desde hoy.</AppText>}
     <AppButton label={forecast?'Actualizar previsión':'Consultar previsión de esta ola'} loading={busy} onPress={()=>{void consult();}}/>

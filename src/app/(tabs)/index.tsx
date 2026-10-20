@@ -6,6 +6,7 @@ import { useTheme } from '../../design/ThemeProvider';
 import { SpotCard } from '../../components/SpotCard';
 import { useRecentObservations } from '../../features/observations/useObservations';
 import { ObservationCard } from '../../features/observations/components';
+import { ForecastRanking } from '../../features/spots/ForecastRanking';
 export default function Today() {
   const {spots,loading,error,retry}=useSpots();
   const {colors}=useTheme();
@@ -14,7 +15,7 @@ export default function Today() {
     <Text accessibilityLabel="Bajario" style={{fontFamily:'Sora_700Bold',fontSize:34,color:colors.text}}>bajario ∿</Text>
     <AppText>El diario de tus olas.</AppText><AppText muted>Cada ola tiene su momento. Guarda lo que el mar te enseña.</AppText>
   </View>{loading ? <LoadingState/> : error ? <ErrorState message={error} retry={retry}/> : <>
-    <AppText title>Tus datos</AppText><View style={{flexDirection:'row',gap:12}}>
+    {spots.length>0 && <ForecastRanking key={spots.map(s=>`${s.id}:${s.updatedAt}`).join('|')} spots={spots}/>}<AppText title>Tus datos</AppText><View style={{flexDirection:'row',gap:12}}>
       <View style={{flex:1}}><AppCard><AppText title>{spots.length}</AppText><AppText muted>Olas</AppText></AppCard></View>
       <View style={{flex:1}}><AppCard><AppText title>{spots.reduce((n,s)=>n+s.observationCount,0)}</AppText><AppText muted>Registros</AppText></AppCard></View>
     </View>{spots.length === 0 ? <EmptyState title="Tu diario empieza aquí" detail="Guarda tu primera ola. Su ubicación será privada y quedará en este dispositivo." action={{label:'Crear mi primera ola',onPress:()=>router.push('/olas/nueva')}}/> : <>

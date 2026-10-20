@@ -28,7 +28,7 @@ Aceptada expresamente por el usuario el 20/10/2026 tras probar Bajario en su mó
 
 ## Fase 6 — Previsiones (en curso)
 
-Oleaje y viento de Open-Meteo, consulta directa desde la posición de la ola, Hoy/Mañana/próximos siete días de Canarias. Afinidad explicable 0–100 frente al historial y perfiles, con penalización angular, rangos, cobertura y referencias desfavorables. El usuario confirma que la previsión inicial funciona en su móvil; los cambios nuevos necesitan prueba nativa. Pendientes calibración, swell separado, marea comparable y caché persistente. Véase docs/FORECASTS.md. Ningún índice se presenta como probabilidad.
+Oleaje y viento de Open-Meteo, consulta directa desde la posición de la ola, Hoy/Mañana/próximos siete días de Canarias. Comparador de todas las olas desde Hoy, ordenado por mejor afinidad horaria y con errores independientes. Afinidad explicable 0–100 frente al historial y perfiles, con penalización angular, rangos, cobertura y referencias desfavorables. El usuario confirma que la previsión inicial funciona en su móvil; los cambios nuevos necesitan prueba nativa. Pendientes calibración, swell separado, marea comparable y caché persistente. Véase docs/FORECASTS.md. Ningún índice se presenta como probabilidad.
 
 ## Fase 7 — Escritorio (en curso)
 

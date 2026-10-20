@@ -13,8 +13,8 @@ test('NE, NNE, NW and opposite swell directions progressively reduce compatibili
 });
 test('height period and wind deviations reduce match smoothly outside ranges',()=>{
   for(const field of ['heightM','periodS','windSpeedKmh'] as const){
-    const base=hour[field]!;const a=compatibility({...hour,[field]:base+10},[ref]).score!;
-    const b=compatibility({...hour,[field]:base+20},[ref]).score!;assert.ok(a<100);assert.ok(b<=a);
+    const base=hour[field]!;const a=compatibility({...hour,[field]:base+20},[ref]).score!;
+    const b=compatibility({...hour,[field]:base+30},[ref]).score!;assert.ok(a<100);assert.ok(b<=a);
   }
   assert.equal(rangeFit(1.5,[1.5,1.7],0.5),1);assert.equal(rangeFit(1.7,[1.5,1.7],0.5),1);
   assert.equal(rangeFit(70,[50,null],10),1);

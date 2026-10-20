@@ -27,7 +27,7 @@ export function compatibility(hour:MarineHour,refs:Reference[]):Fit {
       {label:'Dirección',weight:0.4,value:hour.directionDeg===null || !ref.direction?null:directionFit(hour.directionDeg,...ref.direction)},
       {label:'Altura',weight:0.25,value:hour.heightM===null || !ref.height?null:rangeFit(hour.heightM,ref.height,Math.max(0.5,((ref.height[0]??ref.height[1]??1))*0.5))},
       {label:'Periodo',weight:0.15,value:hour.periodS===null || !ref.period?null:rangeFit(hour.periodS,ref.period,2)},
-      {label:'Velocidad del viento',weight:0.15,value:hour.windSpeedKmh==null || !ref.wind?null:rangeFit(hour.windSpeedKmh,ref.wind,10)},
+      {label:'Velocidad del viento',weight:0.15,value:hour.windSpeedKmh==null || !ref.wind?null:windFit(hour.windSpeedKmh,ref.wind)},
       {label:'Dirección del viento',weight:0.05,value:hour.windDirectionDeg==null || ref.windDirection===null || hour.windSpeedKmh==null || hour.windSpeedKmh<1?null:directionFit(hour.windDirectionDeg,ref.windDirection,ref.windDirection)},
     ];
     const coverage=factors.reduce((n,f)=>n+(f.value===null?0:f.weight),0);
@@ -42,4 +42,15 @@ export function compatibility(hour:MarineHour,refs:Reference[]):Fit {
   const negative=candidates.filter(c=>c.usable && c.ref.quality<0.6).reduce((n,c)=>Math.max(n,c.similarity*(1-c.ref.quality)),0);
   const score=Math.round(100*positive.similarity*positive.ref.quality*(1-0.7*negative));
   return {score,coverage:Math.round(positive.coverage*100),reference:positive.ref.label,details:[...positive.details,...(negative>0.2?['Hay condiciones parecidas en registros o perfiles desfavorables.']:[])],count:refs.length};
+}
+
+// Tolerance relative to the recorded range, including a calm (0) reference.
+export function windFit(value:number,range:[number|null,number|null]):number {
+  const distance=Math.max(range[0]===null?0:range[0]-value,range[1]===null?0:value-range[1],0);
+  const knots=[[0,1],[10,1],[15,0.8],[20,0.55],[25,0.25],[35,0.05],[50,0]];
+  for(let i=1;i<knots.length;i++) {
+    const [x,y]=knots[i], [previousX,previousY]=knots[i-1];
+    if(distance<=x)return previousY+(y-previousY)*(distance-previousX)/(x-previousX);
+  }
+  return 0;
 }

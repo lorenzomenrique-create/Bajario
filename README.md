@@ -4,7 +4,7 @@ El diario de tus olas. Aplicación móvil React Native + Expo, privada y con alm
 
 ## Previsiones: fase 6 iniciada
 
-Fase 5 aceptada por el usuario. La ficha de la ola ofrece **Hoy / Mañana / Esta semana**, consulta de oleaje y viento con un solo botón y afinidad 0–100 respecto al diario y perfiles. Muestra la mejor hora y los motivos; es un baremo orientativo, no una probabilidad. Consultar envía la ubicación a Open-Meteo; los registros se comparan localmente. Requiere Internet y no conserva previsiones al salir. [Baremo, privacidad y pendientes](docs/FORECASTS.md).
+Fase 5 aceptada por el usuario. En **Hoy → Comparar mis olas** puedes ordenarlas por su mejor afinidad del periodo, con colores y hora recomendada. La ficha de la ola ofrece **Hoy / Mañana / Esta semana**, consulta de oleaje y viento con un solo botón y afinidad 0–100 respecto al diario y perfiles. Muestra la mejor hora y los motivos; es un baremo orientativo, no una probabilidad. Consultar envía la ubicación a Open-Meteo; los registros se comparan localmente. Requiere Internet y no conserva previsiones al salir. [Baremo, privacidad y pendientes](docs/FORECASTS.md).
 
 ## Estado de esta entrega
 

@@ -24,7 +24,7 @@ function StartupMessage({error=false}:{error?:boolean}) {
 function Navigation() {
   const {colors,dark} = useTheme();
   return <View style={{flex:1,backgroundColor:colors.background}}><StatusBar style={dark?'light':'dark'}/>
-    <Stack screenOptions={{headerStyle:{backgroundColor:colors.background},headerTintColor:colors.text,headerTitleStyle:{fontFamily:'Sora_600SemiBold'},contentStyle:{backgroundColor:colors.background},headerShadowVisible:false}}>
+    <Stack screenOptions={{headerStyle:{backgroundColor:colors.background},headerTintColor:colors.text,headerTitleStyle:{fontFamily:'Sora_600SemiBold'},contentStyle:{backgroundColor:colors.background},headerShadowVisible:false,headerBackButtonDisplayMode:'minimal'}}>
       <Stack.Screen name="(tabs)" options={{headerShown:false}}/>
       <Stack.Screen name="ajustes" options={{title:'Ajustes'}}/>
       <Stack.Screen name="olas/nueva" options={{title:'Nueva ola'}}/>
