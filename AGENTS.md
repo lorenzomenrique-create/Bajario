@@ -9,7 +9,7 @@ Las instrucciones explícitas del usuario prevalecen. La identidad **Atlántico 
 - Las olas son privadas. No publicar, subir coordenadas, contratar servicios ni añadir analytics.
 - Conservar confirmaciones de borrado y cambios sin guardar. Ubicación opcional y contextual.
 - Usar tokens semánticos; Sora y Manrope; controles táctiles >=44; texto secundario claro #52666F.
-- Leer ROADMAP.md y docs/VERIFICATION.md antes de continuar. No afirmar validación de dispositivo por compilar bundles.
+- El trabajo abierto vive en el ROADMAP central de AgenticHub (`projects/working/ROADMAP.md`); este repo no tiene roadmap propio. Leer `docs/VERIFICATION.md` antes de continuar. No afirmar validación de dispositivo por compilar bundles.
 - Ejecutar `scripts/dev.ps1 check` y exportación Android/iOS cuando cambie código móvil. En otro equipo con npm normal: `npm run check` y `npm run export`.
 - Mantener README, CHANGELOG y pendientes honestos. No ejecutar `npm audit fix --force` para silenciar avisos cambiando Expo a una versión incompatible.
 - Commits locales autorizados; publicación remota requiere autorización. No borrar archivos personales ni cambiar políticas de seguridad.
