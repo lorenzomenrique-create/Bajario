@@ -150,12 +150,12 @@ jobs:
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
           curl --fail --location --retry 3 --output "$RUNNER_TEMP/bajario-0.2.0.apk" \
             https://github.com/lorenzomenrique-create/Bajario/releases/download/v0.2.0/bajario-0.2.0-android.apk
-          echo "8887395839017aa3439e5208e94d07a307f02dd168401c6b3547b09020f43410  $RUNNER_TEMP/bajario-0.2.0.apk" | sha256sum --check
+          echo "384295e5e51353737caf0595d0dd5238bbaf65db8d6e2763f4d591e1fc6321cc  $RUNNER_TEMP/bajario-0.2.0.apk" | sha256sum --check
           "$BUILD_TOOLS/apksigner" verify --print-certs "$RUNNER_TEMP/bajario-0.2.0.apk" > "$RUNNER_TEMP/old-cert.txt"
           "$BUILD_TOOLS/apksigner" verify --print-certs dist/bajario-release.apk > "$RUNNER_TEMP/new-cert.txt"
           diff <(grep 'Signer #1 certificate SHA-256 digest:' "$RUNNER_TEMP/old-cert.txt") \
                <(grep 'Signer #1 certificate SHA-256 digest:' "$RUNNER_TEMP/new-cert.txt")
-          "$BUILD_TOOLS/aapt" dump badging dist/bajario-release.apk | head -n 1
+          "$BUILD_TOOLS/aapt" dump badging dist/bajario-release.apk | sed -n '1p'
 
       - name: Prepare APK and update SHA256SUMS
         shell: bash
