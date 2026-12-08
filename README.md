@@ -1,12 +1,12 @@
 # Bajario
 
-Versión 0.2.1 en preparación (08/12/2026): corrección de los gestos del mapa dentro del formulario en Android. El APK 0.2.0 no incluye esta corrección; su eficacia requiere prueba en teléfono.
+Versión 0.2.1 publicada (08/12/2026): corrección de los gestos del mapa dentro del formulario en Android. Firma compatible con el APK 0.2.0 publicado y descarga verificada; los gestos requieren confirmación en teléfono.
 
 El diario de tus olas. Aplicación móvil React Native + Expo, privada y con almacenamiento local SQLite.
 
 ## Instalación móvil
 
-Android: [descargar APK independiente 0.2.0](https://github.com/lorenzomenrique-create/Bajario/releases/tag/v0.2.0), compilado y publicado; SHA-256 comprobado. iPhone: configuración preparada, distribución pendiente de Apple Developer; de momento Expo Go. [Pasos y límites](docs/MOBILE_INSTALL.md).
+Android: [descargar APK independiente 0.2.1](https://github.com/lorenzomenrique-create/Bajario/releases/download/v0.2.1/bajario-0.2.1-android.apk), compilado y publicado; SHA-256 comprobado. Instalar como actualización sin desinstalar. iPhone: configuración preparada, distribución pendiente de Apple Developer; de momento Expo Go. [Pasos y límites](docs/MOBILE_INSTALL.md).
 
 ## Previsiones: fase 6 iniciada
 
@@ -141,7 +141,7 @@ La batería de fase 2 verifica el repositorio real de olas, persistencia de 20 e
 
 `check` ejecuta TypeScript estricto, ESLint y pruebas de Node. `export` genera los bundles Hermes Android/iOS en `dist`; **no genera un APK ni demuestra ejecución en un teléfono**. Las pruebas SQLite usan el motor real de Node en archivos temporales, no un mock, pero no sustituyen la validación de `expo-sqlite` en Android/iOS.
 
-El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión para cargar la cartografía. El APK autónomo se genera con `npm run android:apk` o desde la Release de GitHub; no se ha contratado EAS. El código y su historial están respaldados en el [repositorio privado de GitHub](https://github.com/lorenzomenrique-create/Bajario); esto no instala la aplicación en un iPhone ni respalda las olas o fotografías guardadas en el dispositivo.
+El mapa usa OpenStreetMap con Leaflet, sin claves de Google. Requiere conexión para cargar la cartografía. El APK autónomo se genera con `npm run android:apk` o desde la Release de GitHub; no se ha contratado EAS. El código y su historial están respaldados en el [repositorio público de GitHub](https://github.com/lorenzomenrique-create/Bajario); esto no instala la aplicación en un iPhone ni respalda las olas o fotografías guardadas en el dispositivo.
 
 ## Documentación
 

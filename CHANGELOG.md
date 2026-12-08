@@ -1,9 +1,10 @@
 # Cambios
 
-## 0.2.1 — En preparación — 2026-12-08
+## 0.2.1 — Publicada — 2026-12-08
 
-- Mapa Android: activada la protección frente a la interceptación de gestos del ScrollView padre para permitir arrastre y zoom con dos dedos dentro del formulario. Pendiente de confirmación en teléfono y de nuevo APK.
+- Mapa Android: activada la protección frente a la interceptación de gestos del ScrollView padre para permitir arrastre y zoom con dos dedos dentro del formulario. APK publicado; pendiente confirmar los gestos en teléfono.
 - Versión 0.2.1 y Android versionCode 3 para actualizar la instalación anterior; se mantiene el identificador de aplicación.
+- Compilación, firma compatible con 0.2.0 y SHA-256 comprobados. CI Windows/Linux y exportaciones Android/iOS aprobados.
 
 ## 0.2.0 — Preparación de distribución móvil — 2026-10-20
 

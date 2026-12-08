@@ -1,10 +1,10 @@
-# Instalar Bajario 0.2.0
+# Instalar Bajario 0.2.1
 
-Actualización 0.2.1 en preparación (08/12/2026): incluye la corrección de gestos del mapa Android. Pendientes compilación del APK, comprobación de firma frente a 0.2.0 y publicación. No desinstalar la versión anterior para actualizar.
+Actualización 0.2.1 publicada (08/12/2026): incluye la corrección de gestos del mapa Android. Compilación, firma frente al APK 0.2.0 publicado y SHA-256 comprobados. No desinstalar la versión anterior para actualizar. Pendiente confirmar los gestos en teléfono.
 
 ## Android
 
-La versión se publica en https://github.com/lorenzomenrique-create/Bajario/releases/tag/v0.2.0 y el APK está disponible desde el 21/10/2026. Compilación nativa aprobada y SHA-256 de la descarga comprobado. Descargar el archivo `bajario-0.2.0-android.apk`, no el archivo de bundles ni el código fuente. El repositorio es público desde el 07/12/2026 y permite descargar sin iniciar sesión.
+La versión se publica en https://github.com/lorenzomenrique-create/Bajario/releases/tag/v0.2.1. Descargar el archivo `bajario-0.2.1-android.apk`, no el archivo de bundles ni el código fuente. El repositorio es público desde el 07/12/2026 y permite descargar sin iniciar sesión.
 
 Abrir el APK en Android y aceptar la instalación para ese origen cuando el sistema lo solicite. El APK incluye el código de Bajario y funciona sin Expo Go ni ordenador encendido. Registrar jornadas funciona localmente; mapas y previsiones requieren conexión. La compilación actual cubre Android ARM64.
 
