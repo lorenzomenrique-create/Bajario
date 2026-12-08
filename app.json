@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bajario",
     "slug": "bajario",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "scheme": "bajario",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -35,11 +35,11 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.bajario.mobile",
-      "buildNumber": "2"
+      "buildNumber": "3"
     },
     "android": {
       "package": "app.bajario.mobile",
-      "versionCode": 2,
+      "versionCode": 3,
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",

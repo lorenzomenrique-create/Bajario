@@ -1,5 +1,7 @@
 # Bajario
 
+Versión 0.2.1 en preparación (08/12/2026): corrección de los gestos del mapa dentro del formulario en Android. El APK 0.2.0 no incluye esta corrección; su eficacia requiere prueba en teléfono.
+
 El diario de tus olas. Aplicación móvil React Native + Expo, privada y con almacenamiento local SQLite.
 
 ## Instalación móvil

@@ -15,6 +15,8 @@ export const OsmMap = forwardRef<OsmMapHandle, OsmMapProps>(function OsmMap({
   useEffect(()=>{if(ready)web.current?.injectJavaScript(`window.bajarioUpdate?.(${scriptJson({markers,editable})});true;`);},[markers,editable,ready]);
   return <View style={[{overflow:'hidden',borderRadius:16},style]}>
     <WebView ref={web} source={{html}} originWhitelist={['*']} style={{flex:1}} javaScriptEnabled domStorageEnabled={false}
+      // On Android, keep the parent ScrollView from intercepting Leaflet's drag/pinch gestures.
+      nestedScrollEnabled
       applicationNameForUserAgent="Bajario/0.1.0" cacheEnabled mixedContentMode="never" scrollEnabled={false}
       onError={()=>setError(true)} onContentProcessDidTerminate={()=>{setReady(false);web.current?.reload();}}
       onShouldStartLoadWithRequest={request=>{
